@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu Trivia</title>
+<!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1b6348',
+              'green-dark': '#154e38',
+              cream: '#f8f2e9',
+              track: '#e6ded3',
+              burgundy: '#611a33',
+              'burgundy-light': '#f7ebee',
+              'badge-inactive': '#ede6db',
+              'text-inactive': '#7e7870'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-utilities">
+    /* Subtle touch targets and border styling to match native mobile feel */
+    .option-card {
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 flex items-center justify-center min-h-screen p-0 sm:p-4 font-sans antialiased text-[#222222]">
+<!-- BEGIN: MobileContainer -->
+<!-- Main phone shell container representing the 442x832 viewport structure -->
+<main class="w-full max-w-[420px] bg-brand-cream min-h-screen sm:min-h-[820px] sm:max-h-[860px] sm:rounded-[36px] overflow-hidden flex flex-col justify-between shadow-2xl relative" data-purpose="trivia-screen">
+<!-- Top Content Area -->
+<div class="flex-1 flex flex-col">
+<!-- BEGIN: Header -->
+<header class="bg-brand-green pt-9 pb-7 px-6 text-white" data-purpose="screen-header">
+<!-- Restaurant & Table Subtitle -->
+<p class="text-[13px] font-semibold tracking-wide text-white/85 mb-1.5 opacity-90">
+          Green Leaf Kitchen <span class="mx-1 text-white/60">Â·</span> Table 12
+        </p>
+<!-- Screen Title -->
+<h1 class="font-serif text-[32px] sm:text-[34px] font-bold leading-tight tracking-tight">
+          Menu trivia
+        </h1>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: GameStatusAndQuestion -->
+<section class="px-6 pt-5" data-purpose="trivia-content">
+<!-- Progress Info -->
+<div class="flex justify-between items-center text-[13.5px] font-bold mb-2.5">
+<span class="text-[#6d665d]">Question 1 of 3</span>
+<span class="text-brand-burgundy font-bold">Score: 0</span>
+</div>
+<!-- Progress Bar Indicator (1/3 completed) -->
+<div class="w-full h-[6px] bg-brand-track rounded-full overflow-hidden mb-6" data-purpose="progress-bar">
+<div class="bg-brand-green h-full w-1/3 rounded-full"></div>
+</div>
+<!-- Question Prompt Heading -->
+<h2 class="font-serif text-[26px] sm:text-[27px] font-bold text-[#1f1e1d] leading-[1.25] mb-6 tracking-normal">
+          Paneer Tikka is traditionally cooked in a...
+        </h2>
+<!-- BEGIN: OptionsList -->
+<div aria-label="Trivia answers" class="flex flex-col gap-3.5" data-purpose="options-container" role="radiogroup">
+<!-- Option A (Active/Selected) -->
+<div aria-checked="true" class="option-card flex items-center bg-brand-burgundy-light border-[1.5px] border-brand-burgundy rounded-2xl px-4 py-3.5 cursor-pointer shadow-sm" data-purpose="option-a" role="radio" tabindex="0">
+<span class="w-[30px] h-[30px] rounded-full bg-brand-burgundy text-white flex items-center justify-center font-bold text-xs tracking-tight shrink-0 mr-3.5 shadow-sm">
+              A
+            </span>
+<span class="text-[15.5px] font-bold text-[#2a2426]">
+              Clay oven (tandoor)
+            </span>
+</div>
+<!-- Option B -->
+<div aria-checked="false" class="option-card flex items-center bg-white border border-[#e5decfa3] rounded-2xl px-4 py-3.5 cursor-pointer shadow-sm hover:border-[#d0c6b6]" data-purpose="option-b" role="radio" tabindex="0">
+<span class="w-[30px] h-[30px] rounded-full bg-brand-badge-inactive text-brand-text-inactive flex items-center justify-center font-bold text-xs shrink-0 mr-3.5">
+              B
+            </span>
+<span class="text-[15.5px] font-bold text-[#2d2a26]">
+              Steamer
+            </span>
+</div>
+<!-- Option C -->
+<div aria-checked="false" class="option-card flex items-center bg-white border border-[#e5decfa3] rounded-2xl px-4 py-3.5 cursor-pointer shadow-sm hover:border-[#d0c6b6]" data-purpose="option-c" role="radio" tabindex="0">
+<span class="w-[30px] h-[30px] rounded-full bg-brand-badge-inactive text-brand-text-inactive flex items-center justify-center font-bold text-xs shrink-0 mr-3.5">
+              C
+            </span>
+<span class="text-[15.5px] font-bold text-[#2d2a26]">
+              Deep fryer
+            </span>
+</div>
+<!-- Option D -->
+<div aria-checked="false" class="option-card flex items-center bg-white border border-[#e5decfa3] rounded-2xl px-4 py-3.5 cursor-pointer shadow-sm hover:border-[#d0c6b6]" data-purpose="option-d" role="radio" tabindex="0">
+<span class="w-[30px] h-[30px] rounded-full bg-brand-badge-inactive text-brand-text-inactive flex items-center justify-center font-bold text-xs shrink-0 mr-3.5">
+              D
+            </span>
+<span class="text-[15.5px] font-bold text-[#2d2a26]">
+              Slow cooker
+            </span>
+</div>
+</div>
+<!-- END: OptionsList -->
+</section>
+<!-- END: GameStatusAndQuestion -->
+</div>
+<!-- BEGIN: ActionFooter -->
+<footer class="p-6 pt-4 pb-8" data-purpose="screen-footer">
+<button class="w-full bg-brand-burgundy hover:bg-[#52152a] active:scale-[0.99] text-white font-bold text-[15.5px] py-4 rounded-xl shadow-md transition-all duration-150 flex items-center justify-center" data-purpose="submit-answer-button" type="button">
+        Check answer
+      </button>
+</footer>
+<!-- END: ActionFooter -->
+</main>
+<!-- END: MobileContainer -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

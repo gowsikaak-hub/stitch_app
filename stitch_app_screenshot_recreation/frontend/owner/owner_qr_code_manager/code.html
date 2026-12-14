@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regal Dining - QR Code Manager</title>
+<!-- Tailwind CSS CDN with forms plugin -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts for Playfair Display (Serif) and Inter/Outfit -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#0C372A',
+            'sidebar-active': '#1D5A46',
+            'sidebar-hover': '#164837',
+            cream: '#FAF6EE',
+            'card-bg': '#FFFFFF',
+            'border-subtle': '#EBE3D5',
+            'brand-burgundy': '#5A1B2D',
+            'brand-burgundy-hover': '#471422',
+            'brand-emerald': '#165B42',
+            'danger-red': '#BE2535',
+            'tip-green': '#E2F0EA',
+            'tip-text': '#1D5E47',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-elements">
+    /* Subtle custom styles for precise reproduction */
+    body {
+      background-color: #F8F4EC;
+    }
+    .serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased min-h-screen flex">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 bg-sidebar flex-shrink-0 flex flex-col justify-between min-h-screen text-slate-200 select-none" data-purpose="sidebar-navigation">
+<div class="p-6">
+<!-- Brand Logo / Name -->
+<div class="mb-10 pt-2">
+<h1 class="text-2xl font-bold tracking-normal text-white serif-title">Regal Dining</h1>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1.5">
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_dashboard/code.html">
+          Dashboard
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_menu_management/code.html">
+          Menu
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_brand_customization_studio/code.html">
+          Brand Studio
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_ai_assistant_configuration/code.html">
+          AI Assistant
+        </a>
+<!-- Active Link: QR Codes -->
+<a aria-current="page" class="block px-4 py-2.5 rounded-xl text-[15px] font-medium bg-sidebar-active text-white shadow-sm" href="../owner_qr_code_manager/code.html">
+          QR Codes
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_games_and_rewards/code.html">
+          Games and Rewards
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_music_requests/code.html">
+          Music Requests
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_analytics/code.html">
+          Analytics
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_subscription_and_billing/code.html">
+          Subscription
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_assisted_setup/code.html">
+          Assisted Setup
+        </a>
+<a class="block px-4 py-2.5 rounded-lg text-[15px] font-normal text-emerald-100/80 hover:bg-sidebar-hover transition-colors" href="../owner_settings/code.html">
+          Settings
+        </a>
+</nav>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContentArea -->
+<main class="flex-1 px-12 py-10 overflow-y-auto max-w-7xl" data-purpose="content-area">
+<!-- Header Section -->
+<header class="mb-8" data-purpose="page-header">
+<h2 class="text-4xl font-bold text-gray-900 tracking-tight serif-title">QR Codes</h2>
+<p class="mt-2 text-base text-gray-500 font-normal">Customers scan this code at the table to open your menu.</p>
+</header>
+<!-- Two-column grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- BEGIN: LeftColumn -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Card 1: Where the code goes -->
+<section class="bg-white rounded-2xl border border-stone-200/80 p-7 shadow-xs" data-purpose="destination-settings">
+<h3 class="text-2xl font-bold text-gray-900 mb-6 serif-title">Where the code goes</h3>
+<!-- Destination Field -->
+<div class="mb-6">
+<label class="block text-sm font-semibold text-gray-800 mb-2" for="destination-url">Destination</label>
+<input class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-700 text-sm focus:ring-1 focus:ring-emerald-800 focus:border-emerald-800 shadow-none cursor-default font-mono text-[13px]" id="destination-url" readonly="" type="text" value="maisonmenu.example/r/green-leaf-kitchen (placeholder link)"/>
+</div>
+<!-- Locations and Campaigns Toggles -->
+<div>
+<label class="block text-sm font-semibold text-gray-800 mb-3">Locations and campaigns</label>
+<div class="space-y-3">
+<!-- Item 1: Main dining room -->
+<div class="flex items-center justify-between p-4 bg-white border border-stone-200 rounded-xl">
+<div>
+<div class="text-[15px] font-semibold text-gray-900 leading-tight">Main dining room</div>
+<div class="text-xs text-gray-500 mt-0.5">Tables 1 to 20</div>
+</div>
+<!-- Active Toggle Switch -->
+<button aria-checked="true" class="w-12 h-6 bg-[#165B42] rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none flex items-center justify-end" role="switch" type="button">
+<span class="w-5 h-5 bg-white rounded-full shadow-sm"></span>
+</button>
+</div>
+<!-- Item 2: Takeaway counter -->
+<div class="flex items-center justify-between p-4 bg-white border border-stone-200 rounded-xl">
+<div>
+<div class="text-[15px] font-semibold text-gray-900 leading-tight">Takeaway counter</div>
+<div class="text-xs text-gray-500 mt-0.5">Counter sign</div>
+</div>
+<!-- Active Toggle Switch -->
+<button aria-checked="true" class="w-12 h-6 bg-[#165B42] rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none flex items-center justify-end" role="switch" type="button">
+<span class="w-5 h-5 bg-white rounded-full shadow-sm"></span>
+</button>
+</div>
+<!-- Item 3: Diwali special -->
+<div class="flex items-center justify-between p-4 bg-white border border-stone-200 rounded-xl">
+<div>
+<div class="text-[15px] font-semibold text-gray-900 leading-tight">Diwali special</div>
+<div class="text-xs text-gray-500 mt-0.5">Campaign, ends 5 Nov (sample)</div>
+</div>
+<!-- Inactive Toggle Switch -->
+<button aria-checked="false" class="w-12 h-6 bg-stone-300 rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none flex items-center justify-start" role="switch" type="button">
+<span class="w-5 h-5 bg-white rounded-full shadow-sm"></span>
+</button>
+</div>
+</div>
+<!-- Add Location Button -->
+<button class="mt-4 px-4 py-2 border border-gray-300 rounded-xl text-sm font-semibold text-gray-800 hover:bg-stone-50 transition-colors shadow-2xs" type="button">
+              + Add location or campaign
+            </button>
+</div>
+</section>
+<!-- Card 2: Style -->
+<section class="bg-white rounded-2xl border border-stone-200/80 p-7 shadow-xs" data-purpose="qr-style-customization">
+<h3 class="text-2xl font-bold text-gray-900 mb-6 serif-title">Style</h3>
+<!-- Code Color Selection -->
+<div class="mb-6">
+<span class="block text-sm font-semibold text-gray-800 mb-3">Code color</span>
+<div class="flex items-center space-x-3">
+<!-- Burgundy (Selected) -->
+<button aria-label="Color Burgundy" class="w-8 h-8 rounded-full bg-[#5D162B] ring-2 ring-offset-2 ring-[#5D162B] focus:outline-none flex items-center justify-center" type="button"></button>
+<!-- Emerald Green -->
+<button aria-label="Color Emerald Green" class="w-8 h-8 rounded-full bg-[#124B36] hover:scale-105 transition-transform focus:outline-none" type="button"></button>
+<!-- Black -->
+<button aria-label="Color Black" class="w-8 h-8 rounded-full bg-[#1A1A1A] hover:scale-105 transition-transform focus:outline-none" type="button"></button>
+</div>
+</div>
+<!-- Logo in Center Toggle -->
+<div class="flex items-center justify-between py-2 mb-6">
+<span class="text-sm font-semibold text-gray-800">Show restaurant logo in the center</span>
+<button aria-checked="true" class="w-12 h-6 bg-[#165B42] rounded-full p-0.5 transition-colors duration-200 ease-in-out focus:outline-none flex items-center justify-end" role="switch" type="button">
+<span class="w-5 h-5 bg-white rounded-full shadow-sm"></span>
+</button>
+</div>
+<!-- Frame Selector Segmented Control -->
+<div class="mb-6">
+<span class="block text-sm font-semibold text-gray-800 mb-2">Frame</span>
+<div class="inline-flex p-1 bg-stone-100 rounded-xl border border-stone-200 text-sm">
+<button class="px-5 py-1.5 rounded-lg text-gray-700 hover:text-black font-medium transition" type="button">None</button>
+<button class="px-5 py-1.5 rounded-lg text-gray-700 hover:text-black font-medium transition" type="button">Simple</button>
+<button class="px-5 py-1.5 rounded-lg bg-white font-semibold text-gray-900 shadow-xs" type="button">Table tent</button>
+</div>
+</div>
+<!-- Caption under code input -->
+<div class="mb-6">
+<label class="block text-sm font-semibold text-gray-800 mb-2" for="qr-caption">Caption under the code</label>
+<input class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-800 text-sm focus:ring-1 focus:ring-emerald-800 focus:border-emerald-800 shadow-none font-normal" id="qr-caption" type="text" value="Scan for our menu and allergy information"/>
+</div>
+<!-- Informational Tip Box -->
+<div class="bg-tip-green/70 rounded-xl p-4 text-xs font-medium text-tip-text leading-relaxed">
+            The studio checks that your colors and logo still leave the code scannable before you can download it.
+          </div>
+</section>
+<!-- Card 3: Danger zone -->
+<section class="bg-white rounded-2xl border border-stone-200/80 p-7 shadow-xs" data-purpose="danger-zone">
+<h3 class="text-2xl font-bold text-gray-900 mb-6 serif-title">Danger zone</h3>
+<div class="flex items-center space-x-3 mb-4">
+<button class="px-5 py-2.5 border-1.5 border-danger-red border rounded-xl text-sm font-bold text-danger-red hover:bg-red-50 transition-colors" type="button">
+              Regenerate code
+            </button>
+<button class="px-5 py-2.5 border-1.5 border-danger-red border rounded-xl text-sm font-bold text-danger-red hover:bg-red-50 transition-colors" type="button">
+              Disable code
+            </button>
+</div>
+<p class="text-xs text-gray-500 font-normal">
+            Old printed codes stop working after you regenerate. We will ask you to confirm first.
+          </p>
+</section>
+</div>
+<!-- END: LeftColumn -->
+<!-- BEGIN: RightColumn -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Card 1: Table tent preview -->
+<section class="bg-white rounded-2xl border border-stone-200/80 p-7 shadow-xs" data-purpose="tent-preview-card">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-2xl font-bold text-gray-900 serif-title">Table tent preview</h3>
+<span class="px-2 py-0.5 text-[11px] font-semibold tracking-wider text-amber-800 bg-[#F4E9CD] rounded border border-[#E5D7B3]">
+              PLACEHOLDER
+            </span>
+</div>
+<!-- Preview Frame Inner Display -->
+<div class="border border-stone-800 rounded-2xl p-6 bg-white flex flex-col items-center justify-between aspect-square max-w-[380px] mx-auto mb-5 shadow-xs">
+<!-- Restaurant Title in Tent -->
+<div class="text-center mt-2">
+<h4 class="text-xl font-bold tracking-tight text-[#5D162B] serif-title">Green Leaf Kitchen</h4>
+</div>
+<!-- Stylized Burgundy QR Code Vector graphic -->
+<div class="my-auto py-2 flex items-center justify-center">
+<svg class="w-48 h-48 text-[#5D162B]" fill="currentColor" viewbox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<!-- Top Left Marker -->
+<rect fill="currentColor" height="40" rx="4" width="40" x="10" y="10"></rect>
+<rect fill="white" height="24" rx="2" width="24" x="18" y="18"></rect>
+<rect fill="currentColor" height="12" rx="1" width="12" x="24" y="24"></rect>
+<!-- Top Right Marker -->
+<rect fill="currentColor" height="40" rx="4" width="40" x="110" y="10"></rect>
+<rect fill="white" height="24" rx="2" width="24" x="118" y="18"></rect>
+<rect fill="currentColor" height="12" rx="1" width="12" x="124" y="24"></rect>
+<!-- Bottom Left Marker -->
+<rect fill="currentColor" height="40" rx="4" width="40" x="10" y="110"></rect>
+<rect fill="white" height="24" rx="2" width="24" x="18" y="118"></rect>
+<rect fill="currentColor" height="12" rx="1" width="12" x="24" y="124"></rect>
+<!-- QR Data Matrix Dots & Shapes Simulation -->
+<rect fill="currentColor" height="10" width="10" x="60" y="12"></rect>
+<rect fill="currentColor" height="10" width="18" x="80" y="12"></rect>
+<rect fill="currentColor" height="8" width="16" x="60" y="30"></rect>
+<rect fill="currentColor" height="12" width="14" x="84" y="28"></rect>
+<rect fill="currentColor" height="18" width="10" x="12" y="60"></rect>
+<rect fill="currentColor" height="10" width="18" x="30" y="62"></rect>
+<rect fill="currentColor" height="14" width="14" x="14" y="86"></rect>
+<rect fill="currentColor" height="18" width="12" x="34" y="80"></rect>
+<rect fill="currentColor" height="12" width="14" x="60" y="52"></rect>
+<rect fill="currentColor" height="14" width="16" x="86" y="52"></rect>
+<rect fill="currentColor" height="10" width="18" x="112" y="60"></rect>
+<rect fill="currentColor" height="18" width="10" x="138" y="62"></rect>
+<!-- Center simulated mini emblem container -->
+<rect fill="#5D162B" height="24" rx="4" width="24" x="68" y="68"></rect>
+<circle cx="80" cy="80" fill="white" r="7"></circle>
+<path d="M78 82C78 78 82 78 82 78S82 82 78 82Z" fill="#5D162B"></path>
+<rect fill="currentColor" height="16" width="12" x="60" y="98"></rect>
+<rect fill="currentColor" height="10" width="18" x="80" y="100"></rect>
+<rect fill="currentColor" height="24" width="14" x="110" y="82"></rect>
+<rect fill="currentColor" height="12" width="16" x="132" y="88"></rect>
+<rect fill="currentColor" height="14" width="18" x="60" y="124"></rect>
+<rect fill="currentColor" height="26" width="14" x="86" y="120"></rect>
+<rect fill="currentColor" height="18" width="12" x="110" y="116"></rect>
+<rect fill="currentColor" height="14" width="18" x="130" y="112"></rect>
+<rect fill="currentColor" height="12" width="26" x="118" y="136"></rect>
+</svg>
+</div>
+<!-- Tent Caption -->
+<p class="text-[13px] text-gray-700 font-medium text-center pb-2">
+              Scan for our menu and allergy information
+            </p>
+</div>
+<!-- Disclaimer / Warning Message -->
+<p class="text-xs text-amber-800 leading-normal mb-6 text-left">
+            Placeholder pattern only. This is not a scannable code. A real code is generated when the backend is connected.
+          </p>
+<!-- Export Action Buttons -->
+<div class="flex items-center space-x-3">
+<button class="px-5 py-2.5 bg-brand-burgundy text-white text-xs font-semibold rounded-xl hover:bg-brand-burgundy-hover transition-colors shadow-xs" type="button">
+              Download PNG
+            </button>
+<button class="px-5 py-2.5 bg-white border border-gray-300 text-gray-700 text-xs font-semibold rounded-xl hover:bg-stone-50 transition-colors shadow-2xs" type="button">
+              SVG
+            </button>
+<button class="px-5 py-2.5 bg-white border border-gray-300 text-gray-700 text-xs font-semibold rounded-xl hover:bg-stone-50 transition-colors shadow-2xs" type="button">
+              Print PDF
+            </button>
+</div>
+</section>
+<!-- Card 2: Scan analytics -->
+<section class="bg-white rounded-2xl border border-stone-200/80 p-7 shadow-xs" data-purpose="scan-analytics-card">
+<h3 class="text-2xl font-bold text-gray-900 mb-3 serif-title">Scan analytics</h3>
+<p class="text-xs text-gray-500 leading-relaxed font-normal">
+            Scan counts will show here once real data is connected. Nothing is counted in this prototype.
+          </p>
+</section>
+</div>
+<!-- END: RightColumn -->
+</div>
+</main>
+<!-- END: MainContentArea -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

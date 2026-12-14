@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cancel Subscription Modal</title>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with forms and container plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            modal: {
+              title: '#201e1d',
+              subtitle: '#6b6661',
+              label: '#2c2724',
+              selectBg: '#faf7f2',
+              selectBorder: '#e8decb',
+              selectText: '#756e66',
+              primaryBtn: '#5e1d32',
+              primaryHover: '#50182b',
+              secondaryBorder: '#af2338',
+              secondaryText: '#af2338',
+              secondaryHoverBg: '#fef5f6'
+            }
+          },
+          boxShadow: {
+            'modal': '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Precise Aesthetics -->
+<style data-purpose="custom-styling">
+    /* Custom select styling for arrow positioning and subtle appearance */
+    .custom-select {
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23756e66%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      background-size: 11px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 min-h-screen flex items-center justify-center p-4 antialiased selection:bg-rose-100 selection:text-rose-900">
+<!-- BEGIN: ModalContainer -->
+<!-- Center dialog container representing the subscription cancellation prompt -->
+<main class="w-full max-w-[536px]" data-purpose="modal-wrapper">
+<div aria-labelledby="modal-title" aria-modal="true" class="bg-white rounded-[22px] border border-stone-200/90 shadow-modal px-8 sm:px-10 pt-9 pb-8" role="dialog">
+<!-- BEGIN: HeaderSection -->
+<header class="mb-5">
+<!-- Main dialog title in Playfair Display serif -->
+<h1 class="font-serif text-[28px] sm:text-[31px] leading-[1.2] font-bold text-modal-title tracking-tight mb-3.5" id="modal-title">
+          Cancel your subscription?
+        </h1>
+<!-- Multi-line informative description -->
+<p class="font-sans text-[13.5px] leading-[1.5] text-modal-subtitle max-w-[420px]">
+          Step 1 of 2. Tell us why (optional), then confirm. Sample wording: final billing policy still to be written.
+        </p>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: ReasonFormSection -->
+<section class="mb-7" data-purpose="cancellation-reason-section">
+<form onsubmit="event.preventDefault();">
+<label class="block font-sans text-[13.5px] font-semibold text-modal-label mb-2" for="cancellation-reason">
+            Why are you cancelling?
+          </label>
+<!-- Reason Selection Dropdown -->
+<div class="relative">
+<select class="custom-select w-full bg-modal-selectBg text-modal-selectText border border-modal-selectBorder rounded-xl py-3 px-4 text-[14px] leading-normal font-sans focus:outline-none focus:ring-2 focus:ring-stone-400 focus:border-stone-400 cursor-pointer shadow-sm transition-colors" id="cancellation-reason" name="reason">
+<option disabled="" hidden="" selected="" value="">Choose a reason</option>
+<option value="too-expensive">Too expensive</option>
+<option value="not-using-enough">Not using it enough</option>
+<option value="switching-service">Switching to another service</option>
+<option value="technical-issues">Technical problems</option>
+<option value="other">Other reason</option>
+</select>
+</div>
+</form>
+</section>
+<!-- END: ReasonFormSection -->
+<!-- BEGIN: ActionButtons -->
+<!-- Interactive modal response buttons -->
+<footer class="grid grid-cols-2 gap-3.5 pt-1" data-purpose="modal-actions">
+<!-- Retain membership button (Primary action) -->
+<button class="w-full bg-modal-primaryBtn hover:bg-modal-primaryHover active:scale-[0.99] text-white font-sans font-semibold text-[14px] tracking-wide py-3 px-4 rounded-lg shadow-sm transition duration-150 ease-in-out text-center flex items-center justify-center h-[46px]" type="button">
+          Keep my plan
+        </button>
+<!-- Proceed with cancellation button (Secondary outlined action) -->
+<button class="w-full bg-white hover:bg-modal-secondaryHoverBg active:scale-[0.99] text-modal-secondaryText border-[1.5px] border-modal-secondaryBorder font-sans font-semibold text-[14px] tracking-wide py-3 px-4 rounded-lg transition duration-150 ease-in-out text-center flex items-center justify-center h-[46px]" type="button">
+          Cancel subscription
+        </button>
+</footer>
+<!-- END: ActionButtons -->
+</div>
+</main>
+<!-- END: ModalContainer -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

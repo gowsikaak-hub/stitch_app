@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Song requests</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display (Serif) & Inter/Outfit (Sans) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              burgundy: '#5c1d32',
+              burgundyDeep: '#641e35',
+              burgundyDark: '#501525',
+              burgundyTop: '#481426',
+              bgIvory: '#F7F1E8',
+              inputBg: '#F5ECE1',
+              inputBorder: '#E6DCcf',
+              badgeBorder: '#D8C3A5',
+              badgeBg: '#F3E9DA',
+              badgeText: '#9A6B29',
+              disclaimerBg: '#ECE2D3',
+              disclaimerText: '#6F665C'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-styling">
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #e5e5e5;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4 bg-neutral-200 antialiased selection:bg-[#641e35] selection:text-white">
+<!-- BEGIN: PhoneFrame -->
+<main class="w-full max-w-[442px] bg-[#F7F1E8] shadow-2xl sm:rounded-[44px] overflow-hidden border border-[#E6DACB] flex flex-col min-h-screen sm:min-h-[940px]" data-purpose="mobile-screen-container">
+<!-- BEGIN: HeaderSection -->
+<header class="bg-[#52192b] text-white pt-10 pb-7 px-6 relative" data-purpose="top-header">
+<!-- Back navigation link -->
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-[#C89B95] hover:text-[#e4bcbe] transition-colors focus:outline-none mb-4" data-purpose="back-navigation" href="../green_leaf_kitchen_restaurant_landing/code.html">
+<svg class="h-4 w-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Back</span>
+</a>
+<!-- Page Title -->
+<h1 class="text-[34px] leading-tight font-serif-title font-bold text-white tracking-normal">
+        Song requests
+      </h1>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: MainContent -->
+<div class="px-5 pt-6 pb-8 flex-1 flex flex-col gap-6" data-purpose="content-scroll-area">
+<!-- Intro text -->
+<p class="text-[14.5px] leading-[1.38] text-[#6b6257] font-normal px-0.5">
+        Suggest a song for tonight. We choose what plays, so we cannot promise every song will be played.
+      </p>
+<!-- BEGIN: SuggestionFormCard -->
+<section class="bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)] border border-[#ece4d8]" data-purpose="suggestion-form-card">
+<h2 class="text-[21px] font-bold font-serif-title text-[#1f1a1c] mb-4">
+          Suggest a song
+        </h2>
+<form class="flex flex-col gap-3.5" onsubmit="event.preventDefault();">
+<!-- Song Name Input -->
+<div data-purpose="form-group-song">
+<label class="block text-[13.5px] font-medium text-[#342e2b] mb-1.5" for="songName">
+              Song name
+            </label>
+<input class="w-full bg-[#F5ECE1] border border-[#e6dccf] rounded-xl px-3.5 py-2.5 text-[15px] font-normal text-[#2d2727] focus:ring-1 focus:ring-[#641E35] focus:border-[#641E35] transition duration-150" id="songName" name="songName" type="text" value="Tum Hi Ho"/>
+</div>
+<!-- Artist Input -->
+<div data-purpose="form-group-artist">
+<label class="block text-[13.5px] font-medium text-[#342e2b] mb-1.5" for="artistName">
+              Artist (optional)
+            </label>
+<input class="w-full bg-[#F5ECE1] border border-[#e6dccf] rounded-xl px-3.5 py-2.5 text-[15px] font-normal text-[#2d2727] focus:ring-1 focus:ring-[#641E35] focus:border-[#641E35] transition duration-150" id="artistName" name="artistName" type="text" value="Arijit Singh"/>
+</div>
+<!-- Note Input -->
+<div data-purpose="form-group-note">
+<label class="block text-[13.5px] font-medium text-[#342e2b] mb-1.5" for="note">
+              Note (optional)
+            </label>
+<input class="w-full bg-[#F5ECE1] border border-[#e6dccf] rounded-xl px-3.5 py-2.5 text-[15px] font-normal text-[#2d2727] focus:ring-1 focus:ring-[#641E35] focus:border-[#641E35] transition duration-150" id="note" name="note" type="text" value="For my sister's birthday"/>
+</div>
+<!-- Helper limit text -->
+<p class="text-[12.5px] text-[#6d6459] font-normal mt-0.5">
+            You have 1 suggestion left on this visit.
+          </p>
+<!-- Submit Button -->
+<button class="w-full bg-[#641E35] hover:bg-[#52172a] active:bg-[#431221] text-white font-semibold text-[15px] py-3 rounded-xl transition duration-150 shadow-sm mt-1 focus:outline-none focus:ring-2 focus:ring-[#641E35] focus:ring-offset-1" data-purpose="submit-suggestion-button" type="submit">
+            Send suggestion
+          </button>
+</form>
+</section>
+<!-- END: SuggestionFormCard -->
+<!-- BEGIN: TonightsRequestsSection -->
+<section class="flex flex-col gap-3 pt-1" data-purpose="tonights-requests-container">
+<!-- Section Header with SAMPLE badge -->
+<div class="flex items-center justify-between">
+<h2 class="text-[22px] font-bold font-serif-title text-[#1f1a1c]">
+            Tonight's requests
+          </h2>
+<span class="text-[10px] tracking-wide font-semibold text-[#8a5d24] bg-[#f4ebdc] border border-[#dec9ab] px-2.5 py-1 rounded-[4px] uppercase" data-purpose="sample-badge">
+            SAMPLE
+          </span>
+</div>
+<!-- Song Item 1 -->
+<article class="bg-white rounded-xl px-4 py-3 border border-[#E9DFD2] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="song-item">
+<div class="pr-2 flex flex-col justify-center">
+<h3 class="text-[15px] font-bold text-[#1f1a1c] leading-snug">
+              Raataan Lambiyan
+            </h3>
+<p class="text-[13px] text-[#786d63] mt-0.5 leading-snug">
+              Jubin Nautiyal
+            </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<!-- Heart Icon & Count -->
+<div class="flex items-center gap-1 text-[#641E35] font-semibold text-[14px]">
+<svg class="w-4 h-4 fill-current text-[#641E35]" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+<span>7</span>
+</div>
+<!-- Vote Button -->
+<button class="border border-[#641E35] text-[#641E35] hover:bg-[#641e350a] active:bg-[#641e3518] px-4 py-1.5 rounded-lg text-[13.5px] font-semibold transition focus:outline-none" data-purpose="vote-button" type="button">
+              Vote
+            </button>
+</div>
+</article>
+<!-- Song Item 2 -->
+<article class="bg-white rounded-xl px-4 py-3 border border-[#E9DFD2] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="song-item">
+<div class="pr-2 flex flex-col justify-center">
+<h3 class="text-[15px] font-bold text-[#1f1a1c] leading-snug">
+              Shape of You
+            </h3>
+<p class="text-[13px] text-[#786d63] mt-0.5 leading-snug">
+              Ed Sheeran
+            </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<!-- Heart Icon & Count -->
+<div class="flex items-center gap-1 text-[#641E35] font-semibold text-[14px]">
+<svg class="w-4 h-4 fill-current text-[#641E35]" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+<span>4</span>
+</div>
+<!-- Vote Button -->
+<button class="border border-[#641E35] text-[#641E35] hover:bg-[#641e350a] active:bg-[#641e3518] px-4 py-1.5 rounded-lg text-[13.5px] font-semibold transition focus:outline-none" data-purpose="vote-button" type="button">
+              Vote
+            </button>
+</div>
+</article>
+<!-- User Submitted Item (Tum Hi Ho) -->
+<article class="bg-white rounded-xl px-4 py-3 border border-[#dec9ab] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex items-center justify-between" data-purpose="user-suggestion-item">
+<div class="pr-2 flex flex-col justify-center max-w-[210px] overflow-hidden">
+<h3 class="text-[14.5px] font-bold text-[#1f1a1c] leading-snug truncate">
+              Your suggestion: Tum Hi H
+            </h3>
+<p class="text-[13px] text-[#786d63] mt-0.5 leading-snug">
+              Arijit Singh
+            </p>
+</div>
+<!-- Status Badge -->
+<span class="inline-block bg-[#f4ebdc] border border-[#d8c3a5] text-[#8e6328] font-medium text-[11.5px] px-2.5 py-1.5 rounded-md whitespace-nowrap shrink-0" data-purpose="review-status-badge">
+            Waiting for review
+          </span>
+</article>
+<!-- Info / Disclaimer Box -->
+<footer class="bg-[#ECE2D3] rounded-xl p-3.5 mt-2" data-purpose="restaurant-disclaimer">
+<p class="text-[12.5px] leading-relaxed text-[#6F665C]">
+            Songs show here after the restaurant approves them. Voting does not play a song straight away.
+          </p>
+</footer>
+</section>
+<!-- END: TonightsRequestsSection -->
+</div>
+<!-- END: MainContent -->
+</main>
+<!-- END: PhoneFrame -->
+<script src="../../frontend-api.js"></script></body></html>

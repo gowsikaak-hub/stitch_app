@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regal Dining - Music Requests</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#0c3529',
+            'sidebar-active': '#1e5a48',
+            'sidebar-text': '#8cb3a2',
+            canvas: '#f8f4ed',
+            card: '#ffffff',
+            burgundy: '#5c1d28',
+            'burgundy-hover': '#4c1720',
+            notice: '#fbf3dd',
+            'notice-border': '#ebdcb4',
+            'notice-text': '#855b25',
+            'toggle-green': '#1f6e52'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .font-serif-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-canvas text-gray-900 min-h-screen flex antialiased">
+<!-- BEGIN: Sidebar -->
+<aside class="w-64 bg-sidebar text-white flex-shrink-0 flex flex-col min-h-screen" data-purpose="sidebar-navigation">
+<!-- Brand / Restaurant Name -->
+<div class="px-8 pt-8 pb-10">
+<h1 class="text-2xl font-serif-heading font-semibold text-white tracking-wide">Regal Dining</h1>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="flex-1 px-4 space-y-1 font-medium text-[15px]">
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_dashboard/code.html">
+        Dashboard
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_menu_management/code.html">
+        Menu
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_brand_customization_studio/code.html">
+        Brand Studio
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_ai_assistant_configuration/code.html">
+        AI Assistant
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_qr_code_manager/code.html">
+        QR Codes
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_games_and_rewards/code.html">
+        Games and Rewards
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg bg-sidebar-active text-white font-medium shadow-sm" href="../owner_music_requests/code.html">
+        Music Requests
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_analytics/code.html">
+        Analytics
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_subscription_and_billing/code.html">
+        Subscription
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_assisted_setup/code.html">
+        Assisted Setup
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-[#144335] transition-colors" href="../owner_settings/code.html">
+        Settings
+      </a>
+</nav>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 px-12 py-10 max-w-[1240px]" data-purpose="main-content">
+<!-- Top Header -->
+<header class="flex justify-between items-start mb-6" data-purpose="page-header">
+<div>
+<h2 class="text-3xl font-serif-heading font-bold text-gray-900 tracking-tight">Music Requests</h2>
+<p class="text-gray-600 text-sm mt-1">Let guests suggest songs. You decide what plays.</p>
+</div>
+<div>
+<span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-[#faebd7] text-[#9a6428] border border-[#ecd2b2]">
+          Interactive plan (proposed)
+        </span>
+</div>
+</header>
+<!-- Advisory / Legal Banner -->
+<div class="mb-8 p-4 rounded-lg bg-notice border border-notice-border text-xs leading-relaxed text-notice-text" data-purpose="legal-notice">
+      This page only collects suggestions. It does not play music. Playing music in a restaurant usually needs a public-performance licence, so please check the rules for your area. Guests cannot upload audio.
+    </div>
+<!-- Two-column Section Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- BEGIN: Left Column (Settings & Message) -->
+<div class="lg:col-span-5 space-y-6" data-purpose="settings-column">
+<!-- Settings Card -->
+<section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="settings-card">
+<h3 class="text-xl font-serif-heading font-bold text-gray-900 mb-6">Settings</h3>
+<div class="space-y-5">
+<!-- Toggle: Accept song suggestions -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-gray-800">Accept song suggestions</span>
+<button aria-pressed="true" class="w-11 h-6 bg-toggle-green rounded-full relative inline-flex items-center transition-colors focus:outline-none" type="button">
+<span class="w-5 h-5 bg-white rounded-full transition-transform transform translate-x-5 shadow"></span>
+</button>
+</div>
+<!-- Suggestions per guest selector -->
+<div>
+<label class="block text-sm font-medium text-gray-800 mb-2">Suggestions per guest</label>
+<div class="inline-flex p-1 bg-stone-200/70 rounded-lg text-xs font-medium text-gray-700">
+<button class="px-3.5 py-1.5 rounded-md bg-card font-semibold text-gray-900 shadow-sm">1 per visit</button>
+<button class="px-3.5 py-1.5 rounded-md text-gray-600 hover:text-gray-900">3 per visit</button>
+<button class="px-3.5 py-1.5 rounded-md text-gray-600 hover:text-gray-900">1 per hour</button>
+</div>
+</div>
+<!-- Toggle: I approve each song before guests see it -->
+<div class="flex items-center justify-between pt-1">
+<span class="text-sm font-medium text-gray-800">I approve each song before guests see it</span>
+<button aria-pressed="true" class="w-11 h-6 bg-toggle-green rounded-full relative inline-flex items-center transition-colors focus:outline-none" type="button">
+<span class="w-5 h-5 bg-white rounded-full transition-transform transform translate-x-5 shadow"></span>
+</button>
+</div>
+<!-- Toggle: Hide songs marked explicit -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-gray-800">Hide songs marked explicit</span>
+<button aria-pressed="true" class="w-11 h-6 bg-toggle-green rounded-full relative inline-flex items-center transition-colors focus:outline-none" type="button">
+<span class="w-5 h-5 bg-white rounded-full transition-transform transform translate-x-5 shadow"></span>
+</button>
+</div>
+<!-- Toggle: Pause during live music -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-gray-800">Pause during live music</span>
+<button aria-pressed="false" class="w-11 h-6 bg-stone-300 rounded-full relative inline-flex items-center transition-colors focus:outline-none" type="button">
+<span class="w-5 h-5 bg-white rounded-full transition-transform transform translate-x-0.5 shadow"></span>
+</button>
+</div>
+<!-- Input: Suggestions open -->
+<div class="pt-2">
+<label class="block text-sm font-medium text-gray-800 mb-2" for="suggestions-open">Suggestions open</label>
+<input class="w-full text-sm font-normal text-gray-800 px-3.5 py-2.5 rounded-lg border border-stone-200 focus:ring-1 focus:ring-burgundy focus:border-burgundy outline-none shadow-sm" id="suggestions-open" type="text" value="6:00 pm to 10:00 pm"/>
+</div>
+</div>
+</section>
+<!-- Message guests see Card -->
+<section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="guest-message-card">
+<h3 class="text-xl font-serif-heading font-bold text-gray-900 mb-4">Message guests see</h3>
+<div class="space-y-2">
+<label class="block text-sm font-medium text-gray-800" for="guest-message-box">Message</label>
+<textarea class="w-full text-sm text-gray-700 p-3 rounded-lg border border-stone-200 focus:ring-1 focus:ring-burgundy focus:border-burgundy outline-none resize-none leading-relaxed shadow-sm" id="guest-message-box" rows="3">Suggest a song for tonight. We choose what plays, so we cannot promise every song will be played.</textarea>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex items-center space-x-3 pt-1" data-purpose="settings-actions">
+<button class="px-5 py-2.5 bg-burgundy hover:bg-burgundy-hover text-white rounded-lg text-sm font-medium shadow-sm transition" type="button">
+            Save settings
+          </button>
+<button class="px-5 py-2.5 bg-white border border-stone-300 hover:bg-stone-50 text-gray-700 rounded-lg text-sm font-medium transition" type="button">
+            Reset
+          </button>
+</div>
+</div>
+<!-- END: Left Column -->
+<!-- BEGIN: Right Column (Review Queue & Blocked Words) -->
+<div class="lg:col-span-7 space-y-6" data-purpose="queue-column">
+<!-- Waiting for your review Card -->
+<section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="review-card">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xl font-serif-heading font-bold text-gray-900">Waiting for your review</h3>
+<div class="flex items-center space-x-2">
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#fcedd7] text-[#9a6428]">
+                3 waiting
+              </span>
+<span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-gray-500 border border-stone-200 tracking-wider">
+                SAMPLE DATA
+              </span>
+</div>
+</div>
+<!-- Pending Songs List -->
+<div class="space-y-3">
+<!-- Review Item 1 -->
+<div class="p-4 rounded-xl border border-stone-200/90 flex items-center justify-between">
+<div>
+<h4 class="font-bold text-sm text-gray-900">Tum Hi Ho</h4>
+<p class="text-xs text-gray-600 mt-0.5">Arijit Singh</p>
+<p class="text-xs text-stone-500 mt-0.5">Table 12 Â Â·Â  Note: for my sister's birthday</p>
+</div>
+<div class="flex items-center space-x-2">
+<button class="px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm" type="button">
+                  Approve
+                </button>
+<button class="px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
+                  Decline
+                </button>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="p-4 rounded-xl border border-stone-200/90 flex items-center justify-between">
+<div>
+<h4 class="font-bold text-sm text-gray-900">Perfect</h4>
+<p class="text-xs text-gray-600 mt-0.5">Ed Sheeran</p>
+<p class="text-xs text-stone-500 mt-0.5">Table 5</p>
+</div>
+<div class="flex items-center space-x-2">
+<button class="px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm" type="button">
+                  Approve
+                </button>
+<button class="px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
+                  Decline
+                </button>
+</div>
+</div>
+<!-- Review Item 3 -->
+<div class="p-4 rounded-xl border border-stone-200/90 flex items-center justify-between">
+<div>
+<h4 class="font-bold text-sm text-gray-900">Kun Faya Kun</h4>
+<p class="text-xs text-gray-600 mt-0.5">A. R. Rahman</p>
+<p class="text-xs text-stone-500 mt-0.5">Table 9</p>
+</div>
+<div class="flex items-center space-x-2">
+<button class="px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm" type="button">
+                  Approve
+                </button>
+<button class="px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
+                  Decline
+                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Approved Queue Card -->
+<section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="approved-queue-card">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-serif-heading font-bold text-gray-900">Approved queue</h3>
+<span class="px-3 py-1 rounded-md text-xs font-semibold bg-[#e7f4ee] text-[#1c644d]">
+              Votes from guests
+            </span>
+</div>
+<p class="text-xs text-stone-500 mt-1 mb-4">You choose when to play a song. Guest votes only show what is popular.</p>
+<!-- Queue List -->
+<div class="space-y-3">
+<!-- Queue Item 1 -->
+<div class="p-3.5 rounded-xl border border-stone-200/90 flex items-center justify-between">
+<div class="flex items-center space-x-3.5">
+<div class="w-7 h-7 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  1
+                </div>
+<div>
+<h4 class="font-bold text-sm text-gray-900">Raataan Lambiyan</h4>
+<p class="text-xs text-gray-500">Jubin Nautiyal</p>
+</div>
+</div>
+<div class="flex items-center space-x-5">
+<span class="text-xs font-bold text-gray-900">7 votes</span>
+<div class="flex items-center space-x-2">
+<button class="px-3.5 py-1.5 border border-stone-300 hover:bg-stone-50 text-gray-800 text-xs font-semibold rounded-md transition" type="button">
+                    Mark played
+                  </button>
+<button class="px-3.5 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
+                    Remove
+                  </button>
+</div>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="p-3.5 rounded-xl border border-stone-200/90 flex items-center justify-between">
+<div class="flex items-center space-x-3.5">
+<div class="w-7 h-7 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  2
+                </div>
+<div>
+<h4 class="font-bold text-sm text-gray-900">Shape of You</h4>
+<p class="text-xs text-gray-500">Ed Sheeran</p>
+</div>
+</div>
+<div class="flex items-center space-x-5">
+<span class="text-xs font-bold text-gray-900">4 votes</span>
+<div class="flex items-center space-x-2">
+<button class="px-3.5 py-1.5 border border-stone-300 hover:bg-stone-50 text-gray-800 text-xs font-semibold rounded-md transition" type="button">
+                    Mark played
+                  </button>
+<button class="px-3.5 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
+                    Remove
+                  </button>
+</div>
+</div>
+</div>
+<!-- Queue Item 3 -->
+<div class="p-3.5 rounded-xl border border-stone-200/90 flex items-center justify-between">
+<div class="flex items-center space-x-3.5">
+<div class="w-7 h-7 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  3
+                </div>
+<div>
+<h4 class="font-bold text-sm text-gray-900">Kesariya</h4>
+<p class="text-xs text-gray-500">Arijit Singh</p>
+</div>
+</div>
+<div class="flex items-center space-x-5">
+<span class="text-xs font-bold text-gray-900">3 votes</span>
+<div class="flex items-center space-x-2">
+<button class="px-3.5 py-1.5 border border-stone-300 hover:bg-stone-50 text-gray-800 text-xs font-semibold rounded-md transition" type="button">
+                    Mark played
+                  </button>
+<button class="px-3.5 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
+                    Remove
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Blocked words Card -->
+<section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="blocked-words-card">
+<h3 class="text-xl font-serif-heading font-bold text-gray-900 mb-4">Blocked words</h3>
+<div class="flex items-center space-x-2 mb-4">
+<span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium text-gray-700 bg-stone-100 border border-stone-200">
+              (your list)
+            </span>
+<button class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-700 bg-white border border-stone-300 hover:bg-stone-50 transition" type="button">
+              + Add word
+            </button>
+</div>
+<p class="text-xs text-stone-500">
+            Suggestions containing these words are rejected automatically.
+          </p>
+</section>
+</div>
+<!-- END: Right Column -->
+</div>
+</main>
+<!-- END: Main Content Area -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

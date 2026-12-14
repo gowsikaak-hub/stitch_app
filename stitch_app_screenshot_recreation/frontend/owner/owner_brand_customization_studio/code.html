@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brand Studio</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & Playfair Display -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Custom Config -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              topbar: '#0e2b1f',
+              sidebar: '#faf7f2',
+              previewBg: '#ebe4d8',
+              burgundy: '#481523',
+              burgundyLight: '#641E35',
+              emerald: '#176B4D',
+              tan: '#F7F1E8',
+              tanButton: '#c8a679',
+              goldAccent: '#d29b54'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-tweaks">
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #faf7f2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ded7ce;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="h-full bg-brand-topbar text-slate-800 font-sans flex flex-col antialiased overflow-hidden select-none">
+<!-- BEGIN: TopBar -->
+<header class="h-[64px] bg-[#0c281e] px-6 flex items-center justify-between border-b border-[#163a2c] flex-shrink-0 text-white z-20" data-purpose="topbar">
+<!-- Brand Title & Draft Status -->
+<div class="flex flex-col justify-center">
+<h1 class="font-serif text-xl font-bold tracking-tight text-white leading-tight">Brand Studio</h1>
+<p class="text-[12px] text-emerald-200/60 font-normal">Green Leaf Kitchen Â Â·Â  Draft with unpublished changes</p>
+</div>
+<!-- Actions & View Mode Controls -->
+<div class="flex items-center space-x-3 text-sm">
+<!-- Device View Toggle -->
+<div class="bg-[#071f16] p-1 rounded-md flex items-center border border-[#1d4435] text-xs font-medium">
+<button class="px-3.5 py-1 rounded bg-[#ffffff] text-slate-900 shadow-sm font-semibold transition" type="button">Desktop</button>
+<button class="px-3.5 py-1 rounded text-emerald-100/70 hover:text-white transition" type="button">Mobile</button>
+</div>
+<!-- Undo Action -->
+<button class="px-4 py-1.5 rounded-md border border-[#214c3b] hover:bg-[#163d2e] text-emerald-100 font-normal transition text-xs" type="button">
+        Undo
+      </button>
+<!-- Reset Theme Action -->
+<button class="px-4 py-1.5 rounded-md border border-[#214c3b] hover:bg-[#163d2e] text-emerald-100 font-normal transition text-xs" type="button">
+        Reset theme
+      </button>
+<!-- Save Draft Action -->
+<button class="px-4 py-1.5 rounded-md border border-[#214c3b] hover:bg-[#163d2e] text-emerald-100 font-normal transition text-xs" type="button">
+        Save draft
+      </button>
+<!-- Publish Changes Button -->
+<button class="px-4 py-1.5 rounded-md bg-[#d29b54] hover:bg-[#c28d48] text-slate-900 font-semibold transition text-xs shadow" type="button">
+        Publish changes
+      </button>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: MainContent -->
+<div class="flex-1 flex overflow-hidden">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-[320px] bg-[#faf7f2] border-r border-[#e8e2d8] flex flex-col flex-shrink-0 overflow-y-auto" data-purpose="customization-sidebar">
+<div class="p-5 space-y-6">
+<!-- PRESET THEMES -->
+<section data-purpose="preset-themes">
+<h2 class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase mb-3">Preset Themes</h2>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<!-- Burgundy Luxe (Selected) -->
+<button class="flex items-center space-x-2 px-2.5 py-2 rounded-lg border-2 border-amber-900/60 bg-white shadow-sm font-medium text-slate-800 text-left" type="button">
+<span class="flex items-center -space-x-1 flex-shrink-0">
+<span class="w-3.5 h-3.5 rounded-full bg-[#641E35] border border-white"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-[#d29b54] border border-white"></span>
+</span>
+<span class="truncate text-[11px] font-semibold">Burgundy Luxe</span>
+</button>
+<!-- Emerald Garden -->
+<button class="flex items-center space-x-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:border-slate-300 font-medium text-slate-700 text-left" type="button">
+<span class="flex items-center -space-x-1 flex-shrink-0">
+<span class="w-3.5 h-3.5 rounded-full bg-[#176B4D] border border-white"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-[#3fa87f] border border-white"></span>
+</span>
+<span class="truncate text-[11px]">Emerald Garden</span>
+</button>
+<!-- Modern Minimal -->
+<button class="flex items-center space-x-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:border-slate-300 font-medium text-slate-700 text-left" type="button">
+<span class="flex items-center -space-x-1 flex-shrink-0">
+<span class="w-3.5 h-3.5 rounded-full bg-slate-900 border border-white"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-slate-300 border border-white"></span>
+</span>
+<span class="truncate text-[11px]">Modern Minimal</span>
+</button>
+<!-- Classic Heritage -->
+<button class="flex items-center space-x-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:border-slate-300 font-medium text-slate-700 text-left" type="button">
+<span class="flex items-center -space-x-1 flex-shrink-0">
+<span class="w-3.5 h-3.5 rounded-full bg-[#a37943] border border-white"></span>
+<span class="w-3.5 h-3.5 rounded-full bg-[#e3cdb2] border border-white"></span>
+</span>
+<span class="truncate text-[11px]">Classic Heritage</span>
+</button>
+</div>
+</section>
+<!-- COLORS -->
+<section data-purpose="color-customization">
+<h2 class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase mb-3">Colors</h2>
+<div class="space-y-2.5">
+<!-- Primary Color -->
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center space-x-2.5">
+<div class="w-6 h-6 rounded bg-[#641E35] border border-black/10 shadow-inner flex-shrink-0"></div>
+<span class="text-slate-700 text-xs font-medium">Primary</span>
+</div>
+<span class="px-2.5 py-1 text-[11px] font-mono text-slate-600 bg-white border border-slate-200 rounded">#641E35</span>
+</div>
+<!-- Secondary Color -->
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center space-x-2.5">
+<div class="w-6 h-6 rounded bg-[#176B4D] border border-black/10 shadow-inner flex-shrink-0"></div>
+<span class="text-slate-700 text-xs font-medium">Secondary</span>
+</div>
+<span class="px-2.5 py-1 text-[11px] font-mono text-slate-600 bg-white border border-slate-200 rounded">#176B4D</span>
+</div>
+<!-- Background Color -->
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center space-x-2.5">
+<div class="w-6 h-6 rounded bg-[#F7F1E8] border border-black/10 shadow-inner flex-shrink-0"></div>
+<span class="text-slate-700 text-xs font-medium">Background</span>
+</div>
+<span class="px-2.5 py-1 text-[11px] font-mono text-slate-600 bg-white border border-slate-200 rounded">#F7F1E8</span>
+</div>
+</div>
+</section>
+<!-- TYPOGRAPHY -->
+<section data-purpose="typography-options">
+<h2 class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase mb-3">Typography</h2>
+<div class="space-y-3">
+<div>
+<label class="block text-[11px] text-slate-600 mb-1">Heading font</label>
+<div class="relative">
+<select class="w-full text-xs font-medium border border-slate-200 rounded-lg py-2 pl-3 pr-8 bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-800/50 appearance-none">
+<option selected="">Playfair Display</option>
+<option>Inter</option>
+<option>Merriweather</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+<svg class="h-3 w-3 fill-current" viewbox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path></svg>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-[11px] text-slate-600 mb-1">Body font</label>
+<div class="relative">
+<select class="w-full text-xs font-medium border border-slate-200 rounded-lg py-2 pl-3 pr-8 bg-white text-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-800/50 appearance-none">
+<option selected="">Inter</option>
+<option>Roboto</option>
+<option>System Default</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+<svg class="h-3 w-3 fill-current" viewbox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path></svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BUTTON STYLE -->
+<section data-purpose="button-styling">
+<h2 class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase mb-3">Button Style</h2>
+<div class="grid grid-cols-3 bg-[#e9e3da] p-1 rounded-lg text-xs text-center text-slate-600 font-medium">
+<button class="py-1 rounded text-slate-600 hover:text-slate-900 transition text-[11px]" type="button">Square</button>
+<button class="py-1 rounded-md bg-white text-slate-900 font-semibold shadow-sm text-[11px]" type="button">Rounded</button>
+<button class="py-1 rounded text-slate-600 hover:text-slate-900 transition text-[11px]" type="button">Pill</button>
+</div>
+</section>
+<!-- SECTIONS SHOWN TO CUSTOMERS -->
+<section data-purpose="section-toggles">
+<h2 class="text-[11px] font-bold tracking-wider text-amber-800/60 uppercase mb-3">Sections Shown to Customers</h2>
+<div class="space-y-3">
+<!-- Toggle 1: AI Allergy assistant -->
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-slate-800">AI allergy assistant</span>
+<button class="w-9 h-5 bg-[#176B4D] rounded-full relative p-0.5 transition" type="button">
+<span class="block w-4 h-4 bg-white rounded-full shadow translate-x-4 transition"></span>
+</button>
+</div>
+<!-- Toggle 2: Games -->
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-slate-800">Games</span>
+<button class="w-9 h-5 bg-[#176B4D] rounded-full relative p-0.5 transition" type="button">
+<span class="block w-4 h-4 bg-white rounded-full shadow translate-x-4 transition"></span>
+</button>
+</div>
+<!-- Toggle 3: Rewards (Inactive) -->
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-slate-800">Rewards</span>
+<button class="w-9 h-5 bg-[#ded7ce] rounded-full relative p-0.5 transition" type="button">
+<span class="block w-4 h-4 bg-white rounded-full shadow translate-x-0 transition"></span>
+</button>
+</div>
+</div>
+<!-- Alert / Notice Box -->
+<div class="mt-4 p-3 bg-[#e8f3ee] border border-[#bcdbc9] rounded-lg">
+<p class="text-[11px] leading-relaxed text-[#155a3f]">
+              Allergen information and safety messages are always shown, in every theme.
+            </p>
+</div>
+</section>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: LivePreviewArea -->
+<main class="flex-1 bg-[#ede6da] overflow-y-auto p-8 flex flex-col items-center justify-start" data-purpose="preview-area">
+<!-- Preview Header Notice -->
+<div class="text-[12px] font-medium text-slate-600 tracking-wide uppercase mb-4 flex items-center space-x-1">
+<span class="font-bold tracking-widest text-slate-700">LIVE PREVIEW</span>
+<span class="text-slate-400">Â·</span>
+<span class="lowercase text-slate-500 font-normal">customer website, updates as you edit</span>
+</div>
+<!-- Preview Mock Browser / Container -->
+<div class="w-full max-w-[820px] bg-white rounded-2xl shadow-xl border border-[#ded7cc] overflow-hidden flex flex-col mb-12" data-purpose="mock-website-container">
+<!-- Mock Website Header -->
+<nav class="bg-white px-8 py-5 border-b border-stone-100 flex items-center justify-between" data-purpose="mock-nav">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-[#481523] flex items-center justify-center text-white font-bold text-xs">
+              GL
+            </div>
+<span class="font-serif font-bold text-slate-900 text-lg">Green Leaf Kitchen</span>
+</div>
+<div class="flex items-center space-x-6 text-sm font-medium text-slate-700">
+<a class="hover:text-slate-950 transition" href="../owner_menu_management/code.html">Menu</a>
+<a class="hover:text-slate-950 transition" href="../../customer/customer_rewards/code.html">Games</a>
+<a class="hover:text-slate-950 transition" href="../../customer/green_leaf_kitchen_restaurant_landing/code.html">Contact</a>
+</div>
+</nav>
+<!-- Mock Website Hero Banner -->
+<section class="bg-[#481523] text-white px-10 py-14 relative" data-purpose="mock-hero">
+<p class="text-[10px] uppercase font-bold tracking-widest text-[#d29b54] mb-3">HERO IMAGE PLACEHOLDER</p>
+<h2 class="font-serif text-4xl font-bold tracking-tight text-white mb-3">Green Leaf Kitchen</h2>
+<p class="font-serif italic text-rose-100/80 text-base mb-6 font-normal">Farm-fresh Indian, cooked slowly.</p>
+<div class="flex items-center space-x-3.5">
+<button class="bg-[#c8a679] hover:bg-[#ba9768] text-slate-950 text-xs font-semibold px-5 py-2.5 rounded shadow transition" type="button">
+              Browse menu
+            </button>
+<button class="bg-transparent border border-white text-white hover:bg-white/10 text-xs font-semibold px-5 py-2.5 rounded transition" type="button">
+              Ask about allergens
+            </button>
+</div>
+</section>
+<!-- Mock Website Body / Popular Dishes -->
+<section class="bg-[#f7f5f0] p-8 space-y-6" data-purpose="mock-content">
+<div>
+<h3 class="font-serif text-xl font-bold text-slate-900 mb-4">Popular dishes</h3>
+<!-- Dish Cards Grid -->
+<div class="grid grid-cols-3 gap-4">
+<!-- Dish 1 -->
+<div class="bg-white rounded-lg border border-[#ded8cb] overflow-hidden flex flex-col shadow-sm">
+<div class="h-28 bg-[#ebdcc8]"></div>
+<div class="p-3.5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-xs text-slate-900">Paneer Tikka</h4>
+<p class="font-bold text-xs text-slate-800 mt-0.5">â‚¹320</p>
+<p class="text-[11px] text-slate-500 mt-1">Contains: milk</p>
+</div>
+<div class="mt-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#eaf5ed] text-[#1a6645] border border-[#c4e3cf]">
+                      âœ“ Verified by restaurant
+                    </span>
+</div>
+</div>
+</div>
+<!-- Dish 2 -->
+<div class="bg-white rounded-lg border border-[#ded8cb] overflow-hidden flex flex-col shadow-sm">
+<div class="h-28 bg-[#ebdcc8]"></div>
+<div class="p-3.5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-xs text-slate-900">Dal Makhani</h4>
+<p class="font-bold text-xs text-slate-800 mt-0.5">â‚¹290</p>
+<p class="text-[11px] text-slate-500 mt-1">Contains: milk</p>
+</div>
+<div class="mt-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#eaf5ed] text-[#1a6645] border border-[#c4e3cf]">
+                      âœ“ Verified by restaurant
+                    </span>
+</div>
+</div>
+</div>
+<!-- Dish 3 -->
+<div class="bg-white rounded-lg border border-[#ded8cb] overflow-hidden flex flex-col shadow-sm">
+<div class="h-28 bg-[#ebdcc8]"></div>
+<div class="p-3.5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-xs text-slate-900">Palak Paneer</h4>
+<p class="font-bold text-xs text-slate-800 mt-0.5">â‚¹310</p>
+<p class="text-[11px] text-slate-500 mt-1">Allergens not fully listed</p>
+</div>
+<div class="mt-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-[#fcf4e6] text-[#b3741b] border border-[#fae2bd]">
+                      ! Incomplete information
+                    </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Banners Row -->
+<div class="grid grid-cols-2 gap-3.5 pt-1">
+<!-- Allergy Assistant Banner -->
+<div class="bg-[#591b2e] text-white p-4 rounded-lg flex flex-col justify-center shadow-sm">
+<h5 class="font-serif font-bold text-xs text-white">Allergy assistant</h5>
+<p class="text-[11px] text-rose-100/70 mt-1">Ask about any dish (simulated in this prototype)</p>
+</div>
+<!-- Menu Trivia Banner -->
+<div class="bg-[#176B4D] text-white p-4 rounded-lg flex flex-col justify-center shadow-sm">
+<h5 class="font-sans font-bold text-xs text-white">Menu trivia</h5>
+<p class="text-[11px] text-emerald-100/70 mt-1">Play a quick game and earn points</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- END: LivePreviewArea -->
+</div>
+<!-- END: MainContent -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer - Game finished</title>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#1b6348',
+              darkGreen: '#13543d',
+              accentGreen: '#18684d',
+              mint: '#def0e5',
+              mintText: '#236e4f',
+              cream: '#f8f2e9',
+              noticeBg: '#faebd2',
+              noticeText: '#a47231',
+              burgundy: '#631d34',
+              burgundyHover: '#52172a',
+              goldBorder: '#d4b789',
+              barTrack: '#eedecb'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-styling">
+    body {
+      background-color: #ededed;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4">
+<!-- BEGIN: PhoneFrame -->
+<main class="w-full max-w-[420px] bg-brand-cream rounded-[42px] overflow-hidden shadow-2xl min-h-[810px] flex flex-col justify-between border-[6px] border-white/60">
+<div>
+<!-- BEGIN: HeaderSection -->
+<header class="bg-brand-green pt-9 pb-7 px-6 text-white" data-purpose="header-banner">
+<!-- Subtitle: Restaurant & Table -->
+<p class="text-[12.5px] font-medium tracking-wide text-white/85 mb-1.5 flex items-center gap-1.5">
+<span>Green Leaf Kitchen</span>
+<span class="text-[8px] opacity-70">Â·</span>
+<span>Table 12</span>
+</p>
+<!-- Page Title -->
+<h1 class="font-serif text-[31px] font-bold tracking-tight text-white leading-tight">
+          Menu trivia
+        </h1>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: ContentCards -->
+<div class="px-5 pt-6 flex flex-col gap-3.5">
+<!-- Celebration Result Card -->
+<section class="bg-white rounded-2xl border-[1.5px] border-brand-goldBorder py-7 px-4 text-center shadow-sm" data-purpose="score-summary-card">
+<h2 class="font-serif text-[31px] font-bold text-brand-burgundy tracking-tight leading-tight mb-2">
+            Well played!
+          </h2>
+<p class="text-[17px] font-bold text-gray-900 tracking-tight mb-2.5">
+            2 of 3 correct
+          </p>
+<!-- Badge -->
+<div class="inline-flex items-center justify-center">
+<span class="bg-brand-mint text-brand-mintText text-[13px] font-semibold px-4 py-1.5 rounded-full">
+              +5 points added
+            </span>
+</div>
+</section>
+<!-- Points Progress Card -->
+<section class="bg-white rounded-2xl p-4 shadow-sm border border-black/[0.04]" data-purpose="rewards-progress-card">
+<div class="flex justify-between items-baseline mb-2">
+<span class="text-[13.5px] text-gray-500 font-medium">Your points (demo)</span>
+<span class="text-[14px] text-gray-800 font-bold">145 of 200</span>
+</div>
+<!-- Progress Bar Track -->
+<div class="w-full bg-brand-barTrack h-[7px] rounded-full overflow-hidden mb-3">
+<!-- 145/200 = 72.5% -->
+<div class="bg-brand-accentGreen h-full rounded-full w-[72.5%]"></div>
+</div>
+<p class="text-[13.5px] font-bold text-gray-900 leading-snug">
+            55 more points for a free drink
+          </p>
+</section>
+<!-- Info / Disclaimer Notice -->
+<section class="bg-brand-noticeBg/80 rounded-xl px-4 py-3 border border-[#eedec0]/50" data-purpose="usage-notice">
+<p class="text-[12.5px] leading-[1.4] text-brand-noticeText font-semibold">
+            You have used today's rewarded play. You can still play for fun.
+          </p>
+</section>
+</div>
+<!-- END: ContentCards -->
+</div>
+<!-- BEGIN: BottomActions -->
+<footer class="p-5 pt-8 pb-7 flex flex-col gap-3" data-purpose="action-buttons">
+<!-- Primary Action -->
+<button class="w-full h-[52px] bg-brand-burgundy hover:bg-brand-burgundyHover active:scale-[0.99] transition text-white font-semibold text-[15px] rounded-xl flex items-center justify-center tracking-wide shadow-sm" type="button">
+        See my rewards
+      </button>
+<!-- Secondary Action -->
+<button class="w-full h-[52px] bg-white border border-brand-burgundy text-brand-burgundy hover:bg-brand-burgundy/[0.03] active:scale-[0.99] transition font-semibold text-[15px] rounded-xl flex items-center justify-center tracking-wide" type="button">
+        Back to menu
+      </button>
+</footer>
+<!-- END: BottomActions -->
+</main>
+<!-- END: PhoneFrame -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

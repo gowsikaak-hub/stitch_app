@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regal Dining - Edit Dish</title>
+<!-- Tailwind CSS v3 with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display for elegant serif titles, Inter for clean UI -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              sidebar: '#113c2b',
+              sidebarActive: '#17523b',
+              sidebarHover: '#164835',
+              burgundy: '#5a192f',
+              burgundyHover: '#461324',
+              pageBg: '#fbf9f4',
+              cardBorder: '#f0ece3',
+              tagBg: '#f6eff2',
+              tagBorder: '#e0c9d2',
+              tagText: '#5a192f',
+              warningBg: '#fbf3e5',
+              warningText: '#926127',
+              verifiedBg: '#eef6f0',
+              verifiedBorder: '#bfe2c9',
+              verifiedDot: '#257849',
+              inputBorder: '#e5e0d8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-elements">
+    /* Subtle custom details */
+    body {
+      background-color: #fbf9f4;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-[#113c2b] text-white flex-shrink-0 flex flex-col justify-between min-h-screen select-none" data-purpose="sidebar-nav">
+<div class="p-6">
+<!-- Brand Logo / Name -->
+<div class="mb-8">
+<h1 class="font-serif text-2xl tracking-normal text-white font-bold">Regal Dining</h1>
+</div>
+<!-- Restaurant Selector Box -->
+<div class="mb-8 rounded-lg border border-[#235841] bg-[#0c2f21]/60 px-4 py-3 cursor-pointer hover:bg-[#0c2f21] transition">
+<span class="block text-[11px] font-semibold tracking-wider text-[#79a992] uppercase">Restaurant</span>
+<div class="flex items-center justify-between text-sm font-medium mt-0.5">
+<span class="truncate">Green Leaf Kitchen</span>
+<span class="text-xs ml-2">â–¾</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-1.5 text-sm font-normal text-[#bdd3c7]">
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_dashboard/code.html">Dashboard</a>
+<!-- Active Tab: Menu -->
+<a class="block px-4 py-2.5 rounded-lg bg-[#1a5a41] text-white font-medium shadow-sm transition" href="../owner_menu_management/code.html">Menu</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_brand_customization_studio/code.html">Brand Studio</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_ai_assistant_configuration/code.html">AI Assistant</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_qr_code_manager/code.html">QR Codes</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_games_and_rewards/code.html">Games and Rewards</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_music_requests/code.html">Music Requests</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_analytics/code.html">Analytics</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_subscription_and_billing/code.html">Subscription</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_assisted_setup/code.html">Assisted Setup</a>
+<a class="block px-3 py-2 rounded-md hover:text-white hover:bg-[#164835] transition" href="../owner_settings/code.html">Settings</a>
+</nav>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 px-10 py-8 overflow-y-auto max-w-[1240px]" data-purpose="main-content">
+<!-- Breadcrumb & Page Heading -->
+<header class="mb-8" data-purpose="page-header">
+<nav class="flex items-center space-x-2 text-xs font-medium text-gray-500 mb-2">
+<a class="hover:underline hover:text-gray-700" href="../owner_menu_management/code.html">Menu</a>
+<span>â€º</span>
+<span class="text-gray-400">Edit dish</span>
+</nav>
+<h1 class="font-serif text-4xl text-gray-900 font-bold tracking-tight">Mango Lassi</h1>
+</header>
+<!-- Content Grid (2 Columns) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+<!-- LEFT COLUMN: Dish Details -->
+<section class="lg:col-span-7 bg-white rounded-2xl p-7 border border-[#ede7dc] shadow-sm space-y-6" data-purpose="dish-details-card">
+<h2 class="text-xl font-bold text-gray-900 tracking-tight">Dish details</h2>
+<!-- Dish Name -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Dish name</label>
+<input class="w-full rounded-lg border border-[#e5dfd5] px-4 py-2.5 text-sm text-gray-900 focus:border-[#5a192f] focus:ring-1 focus:ring-[#5a192f] outline-none" type="text" value="Mango Lassi"/>
+</div>
+<!-- Description -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Description</label>
+<textarea class="w-full rounded-lg border border-[#e5dfd5] px-4 py-2.5 text-sm text-gray-800 leading-relaxed focus:border-[#5a192f] focus:ring-1 focus:ring-[#5a192f] outline-none resize-none" rows="3">Chilled yogurt drink blended with ripe mango pulp and a hint of cardamom.</textarea>
+</div>
+<!-- Price & Category Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Price (INR)</label>
+<input class="w-full rounded-lg border border-[#e5dfd5] px-4 py-2.5 text-sm text-gray-900 focus:border-[#5a192f] focus:ring-1 focus:ring-[#5a192f] outline-none" type="text" value="â‚¹ 140"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Category</label>
+<div class="relative">
+<select class="w-full rounded-lg border border-[#e5dfd5] px-4 py-2.5 text-sm text-gray-900 appearance-none bg-white focus:border-[#5a192f] focus:ring-1 focus:ring-[#5a192f] outline-none pr-8">
+<option selected="">Drinks</option>
+<option>Desserts</option>
+<option>Breads</option>
+<option>Starters</option>
+<option>Mains</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-600 text-xs">
+                â–¾
+              </div>
+</div>
+</div>
+</div>
+<!-- Classification (Segmented Control) -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Classification</label>
+<div class="inline-flex bg-[#ebe6dd] p-1 rounded-lg">
+<button class="bg-white text-gray-900 text-xs font-medium px-4 py-1.5 rounded shadow-sm" type="button">Vegetarian</button>
+<button class="text-gray-600 text-xs font-medium px-4 py-1.5 rounded hover:text-gray-900 transition" type="button">Non-vegetarian</button>
+</div>
+</div>
+<!-- Ingredients Chips -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Ingredients</label>
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#f9eef2] text-[#5a192f] border border-[#e8ced7]">Yogurt</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#f9eef2] text-[#5a192f] border border-[#e8ced7]">Mango pulp</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#f9eef2] text-[#5a192f] border border-[#e8ced7]">Sugar</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#f9eef2] text-[#5a192f] border border-[#e8ced7]">Cardamom</span>
+<button class="inline-flex items-center px-3 py-1 rounded-full text-xs font-normal bg-white text-gray-600 border border-gray-300 hover:border-gray-400 hover:text-gray-800 transition" type="button">
+              + Add ingredient
+            </button>
+</div>
+</div>
+<!-- Preparation notes -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Preparation notes (shown to customers)</label>
+<textarea class="w-full rounded-lg border border-[#e5dfd5] px-4 py-2.5 text-sm text-gray-800 focus:border-[#5a192f] focus:ring-1 focus:ring-[#5a192f] outline-none resize-none" rows="2">Made fresh to order. Served chilled.</textarea>
+</div>
+<!-- Spice level (optional) -->
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-gray-700">Spice level (optional)</label>
+<div class="inline-flex bg-[#ebe6dd] p-1 rounded-lg">
+<button class="bg-white text-gray-900 text-xs font-medium px-3.5 py-1.5 rounded shadow-sm" type="button">Not applicable</button>
+<button class="text-gray-600 text-xs font-medium px-3.5 py-1.5 rounded hover:text-gray-900 transition" type="button">Mild</button>
+<button class="text-gray-600 text-xs font-medium px-3.5 py-1.5 rounded hover:text-gray-900 transition" type="button">Medium</button>
+<button class="text-gray-600 text-xs font-medium px-3.5 py-1.5 rounded hover:text-gray-900 transition" type="button">Hot</button>
+</div>
+</div>
+<!-- Available to customers toggle -->
+<div class="pt-2 flex items-center space-x-3" data-purpose="availability-toggle">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[#115b3c] transition-colors duration-200 ease-in-out focus:outline-none" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+<span class="text-sm font-semibold text-gray-900">Available to customers</span>
+</div>
+</section>
+<!-- RIGHT COLUMN: Images, Allergens, Rewards -->
+<section class="lg:col-span-5 space-y-6" data-purpose="secondary-settings">
+<!-- 1. Food Image Card -->
+<div class="bg-white rounded-2xl p-6 border border-[#ede7dc] shadow-sm" data-purpose="food-image-uploader">
+<h2 class="text-lg font-bold text-gray-900 mb-4">Food image</h2>
+<div class="border-2 border-dashed border-[#d1bf9d] bg-[#f5efe4]/60 rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-[#f2ebd8] transition">
+<span class="text-sm font-semibold text-[#5a192f] mb-1">+ Upload food photo</span>
+<span class="text-xs text-gray-500">JPG or PNG, at least 1200 px wide</span>
+</div>
+</div>
+<!-- 2. Allergen Information Card -->
+<div class="bg-white rounded-2xl p-6 border border-[#ede7dc] shadow-sm space-y-5" data-purpose="allergen-information-card">
+<h2 class="text-lg font-bold text-gray-900">Allergen information</h2>
+<!-- Known allergens chips -->
+<div class="space-y-2">
+<span class="block text-xs font-medium text-gray-600">Known allergens in this dish</span>
+<div class="flex flex-wrap gap-2 pt-0.5">
+<!-- Selected allergen -->
+<button class="px-3 py-1 rounded-full text-xs font-medium border border-[#5a192f] text-[#5a192f] bg-transparent" type="button">Milk</button>
+<button class="px-3 py-1 rounded-full text-xs text-gray-600 border border-gray-300 hover:border-gray-400" type="button">Eggs</button>
+<button class="px-3 py-1 rounded-full text-xs text-gray-600 border border-gray-300 hover:border-gray-400" type="button">Peanuts</button>
+<button class="px-3 py-1 rounded-full text-xs text-gray-600 border border-gray-300 hover:border-gray-400" type="button">Tree nuts</button>
+<button class="px-3 py-1 rounded-full text-xs text-gray-600 border border-gray-300 hover:border-gray-400" type="button">Gluten</button>
+<button class="px-3 py-1 rounded-full text-xs text-gray-600 border border-gray-300 hover:border-gray-400" type="button">Sesame</button>
+<button class="px-3 py-1 rounded-full text-xs text-gray-600 border border-gray-300 hover:border-gray-400" type="button">Other</button>
+</div>
+</div>
+<!-- Verification status options -->
+<div class="space-y-2.5">
+<span class="block text-xs font-medium text-gray-600">Verification status (required)</span>
+<!-- Radio 1: Verified (Selected) -->
+<div class="flex items-start p-3 rounded-lg bg-[#eaf3ed] border border-[#bee2ca] cursor-pointer">
+<span class="h-4 w-4 mt-0.5 rounded-full border border-[#2b724c] bg-[#2b724c] flex items-center justify-center mr-3 flex-shrink-0">
+<span class="h-1.5 w-1.5 bg-white rounded-full"></span>
+</span>
+<div>
+<p class="text-xs font-bold text-gray-900">Verified by restaurant</p>
+<p class="text-xs text-gray-500 mt-0.5">I have checked the recipe and kitchen process.</p>
+</div>
+</div>
+<!-- Radio 2: Incomplete -->
+<div class="flex items-start p-3 rounded-lg border border-[#e5dfd5] bg-white cursor-pointer hover:bg-gray-50">
+<span class="h-4 w-4 mt-0.5 rounded-full border border-gray-300 bg-white mr-3 flex-shrink-0"></span>
+<div>
+<p class="text-xs font-semibold text-gray-900">Incomplete information</p>
+<p class="text-xs text-gray-500 mt-0.5">Some ingredients are not confirmed yet.</p>
+</div>
+</div>
+<!-- Radio 3: Requires confirmation -->
+<div class="flex items-start p-3 rounded-lg border border-[#e5dfd5] bg-white cursor-pointer hover:bg-gray-50">
+<span class="h-4 w-4 mt-0.5 rounded-full border border-gray-300 bg-white mr-3 flex-shrink-0"></span>
+<div>
+<p class="text-xs font-semibold text-gray-900">Requires confirmation</p>
+<p class="text-xs text-gray-500 mt-0.5">Needs a check with the kitchen or supplier.</p>
+</div>
+</div>
+</div>
+<!-- Note/Warning alert box -->
+<div class="rounded-lg bg-[#fbf2e3] p-3 text-xs text-[#8f5d22] leading-relaxed">
+            An empty allergen list is never shown as allergen-free. You must choose a status.
+          </div>
+</div>
+<!-- 3. Reward Eligibility Card -->
+<div class="bg-white rounded-2xl p-6 border border-[#ede7dc] shadow-sm space-y-4" data-purpose="reward-eligibility-card">
+<h2 class="text-lg font-bold text-gray-900">Reward eligibility</h2>
+<p class="text-xs text-gray-600 leading-relaxed">
+            Allow this dish to be one of the free reward options customers can redeem with points. Only dishes with verified allergen information can be used.
+          </p>
+<!-- Reward toggle switch -->
+<div class="flex items-center space-x-3 pt-1">
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[#115b3c] transition-colors duration-200 ease-in-out focus:outline-none" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+<span class="text-xs font-semibold text-gray-900">Reward option</span>
+</div>
+</div>
+</section>
+</div>
+<!-- BEGIN: Bottom Actions Footer -->
+<footer class="flex items-center space-x-3 pt-2 pb-12" data-purpose="form-actions">
+<!-- Save draft button -->
+<button class="rounded-lg border border-[#e2dcd1] bg-white px-5 py-2.5 text-xs font-bold text-gray-800 shadow-sm hover:bg-gray-50 transition" type="button">
+        Save draft
+      </button>
+<!-- Publish dish button -->
+<button class="rounded-lg bg-[#5a192f] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#461324] transition" type="button">
+        Publish dish
+      </button>
+<!-- Delete dish button -->
+<button class="rounded-lg border border-[#ca435b] bg-white px-5 py-2.5 text-xs font-bold text-[#b42b44] shadow-sm hover:bg-[#fff5f6] transition" type="button">
+        Delete dish
+      </button>
+</footer>
+<!-- END: Bottom Actions Footer -->
+</main>
+<!-- END: Main Content Area -->
+<script src="../../frontend-api.js"></script>
+</body></html>

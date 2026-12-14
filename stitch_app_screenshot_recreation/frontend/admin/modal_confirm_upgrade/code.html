@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modal - Confirm upgrade</title>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            burgundy: {
+              DEFAULT: '#5d1b32',
+              hover: '#4e1428',
+            },
+            cream: {
+              50: '#fbf8f4',
+              100: '#f7f1e9',
+              200: '#ece3d6',
+            },
+            charcoal: '#211c1d',
+          },
+          boxShadow: {
+            'modal': '0 20px 45px -10px rgba(0, 0, 0, 0.08), 0 8px 20px -6px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom CSS Styles -->
+<style data-purpose="custom-styling">
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f6f4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 text-charcoal antialiased">
+<!-- BEGIN: UpgradeModal -->
+<main aria-labelledby="modal-title" aria-modal="true" class="w-full max-w-[500px] bg-white rounded-3xl p-7 sm:p-9 shadow-modal border border-neutral-200/70" data-purpose="confirm-upgrade-dialog" role="dialog">
+<!-- Modal Header Section -->
+<header class="mb-5">
+<h1 class="font-serif text-[28px] sm:text-[32px] font-bold tracking-tight text-charcoal leading-tight mb-2.5" id="modal-title">
+        Upgrade to Premium?
+      </h1>
+<p class="text-[13.5px] leading-relaxed text-[#68625f] pr-1">
+        Your plan changes from Interactive to Premium. This is a demo: no money is charged.
+      </p>
+</header>
+<!-- Pricing & Benefits Highlights Card -->
+<section aria-label="New plan details" class="bg-cream-50 border border-cream-200 rounded-2xl p-5 sm:p-6 mb-6" data-purpose="plan-details-card">
+<!-- Target Price -->
+<p class="font-bold text-base sm:text-[17px] text-burgundy tracking-tight">
+        New price: â‚¹5,000 per month
+      </p>
+<!-- Features Unlock Header -->
+<h2 class="text-xs sm:text-[13px] text-[#78716c] font-normal mt-4 mb-3">
+        You unlock
+      </h2>
+<!-- Features Checklist -->
+<ul class="space-y-2.5 text-[13.5px] text-[#2c2827]" data-purpose="feature-list">
+<li class="flex items-center gap-2.5">
+<!-- Checkmark Icon -->
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-[#2c2827] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Advanced branding customization</span>
+</li>
+<li class="flex items-center gap-2.5">
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-[#2c2827] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Branded QR experience</span>
+</li>
+<li class="flex items-center gap-2.5">
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-[#2c2827] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Expanded game configuration</span>
+</li>
+<li class="flex items-center gap-2.5">
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-[#2c2827] shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Additional customization options</span>
+</li>
+</ul>
+</section>
+<!-- Modal Footer Actions -->
+<footer class="grid grid-cols-2 gap-3 sm:gap-4" data-purpose="dialog-actions">
+<!-- Dismiss / Cancel Button -->
+<button class="w-full py-3 px-4 rounded-xl border border-[#ded5cb] text-charcoal font-semibold text-[14px] bg-white hover:bg-neutral-50 active:bg-neutral-100 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#ded5cb] focus:ring-offset-2" data-purpose="cancel-button" type="button">
+        Not now
+      </button>
+<!-- Confirm Upgrade Button -->
+<button class="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover active:bg-[#3f0f1f] text-white font-semibold text-[14px] shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-burgundy focus:ring-offset-2" data-purpose="confirm-button" type="button">
+        Confirm upgrade
+      </button>
+</footer>
+</main>
+<!-- END: UpgradeModal -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

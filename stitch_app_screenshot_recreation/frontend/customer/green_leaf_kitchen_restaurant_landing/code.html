@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Green Leaf Kitchen</title>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              900: '#3D1220',
+              850: '#461425',
+              800: '#531B2A',
+              700: '#641E35',
+            },
+            gold: {
+              300: '#D4BC92',
+              400: '#C6A46A',
+              500: '#B99355',
+            },
+            forest: {
+              700: '#1B6B4D',
+              800: '#155B41',
+            },
+            ivory: {
+              50: '#FCF9F4',
+              100: '#F7F1E8',
+              200: '#EFE6D8',
+              300: '#E2D5C3',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom Typography & Layout Fixes -->
+<style data-purpose="custom-styling">
+    body {
+      background-color: #EDE8E1;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+<!-- BEGIN: PhoneFrame -->
+<div class="w-full max-w-[420px] bg-ivold-100 bg-[#F7F1E8] shadow-2xl rounded-[36px] overflow-hidden flex flex-col min-h-screen sm:min-h-0 sm:my-8 border border-neutral-300/40">
+<!-- BEGIN: HeaderSection -->
+<header class="bg-[#461425] text-white pt-10 pb-7 px-6 flex flex-col rounded-b-none" data-purpose="restaurant-hero">
+<!-- Table & Monogram Tag -->
+<div class="flex items-center space-x-2.5 mb-6" data-purpose="table-badge">
+<div class="w-8 h-8 rounded-full bg-[#C6A46A] flex items-center justify-center text-[#461425] font-semibold text-xs tracking-tight">
+          GL
+        </div>
+<span class="text-[#C6A46A] font-semibold text-[11px] tracking-[0.16em] uppercase">
+          TABLE 12
+        </span>
+</div>
+<!-- Hero Subtitle Tag -->
+<div class="text-[#C6A46A] text-[9.5px] font-bold tracking-[0.2em] uppercase mb-3">
+        HERO IMAGE PLACEHOLDER
+      </div>
+<!-- Main Restaurant Heading -->
+<h1 class="font-display text-[2.1rem] leading-[1.15] text-white font-bold tracking-tight mb-2">
+        Green Leaf Kitchen
+      </h1>
+<!-- Restaurant Description -->
+<p class="font-display italic text-[#FCF9F4] text-[15px] leading-relaxed mb-6 font-normal opacity-90">
+        Farm-fresh Indian, cooked slowly.
+      </p>
+<!-- Primary Action: Browse Menu -->
+<button class="w-full bg-[#C6A46A] active:bg-[#B99355] text-[#461425] font-semibold text-[15px] py-3.5 px-6 rounded-lg transition-colors text-center shadow-sm" type="button">
+        Browse menu
+      </button>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 px-5 pt-5 pb-8 flex flex-col space-y-4 bg-[#F7F1E8]" data-purpose="interactive-actions">
+<!-- BEGIN: SearchBar -->
+<div class="w-full" data-purpose="dish-search">
+<div class="relative">
+<input class="w-full bg-white border border-[#DDD5C9] rounded-lg py-3 px-4 text-sm text-neutral-800 placeholder-[#8C827A] focus:outline-none focus:ring-1 focus:ring-[#C6A46A] focus:border-[#C6A46A] shadow-[0_1px_2px_rgba(0,0,0,0.03)]" placeholder="Search dishes or ingredients" type="text"/>
+</div>
+</div>
+<!-- END: SearchBar -->
+<!-- BEGIN: CategoryFilters -->
+<div class="flex items-center space-x-2 overflow-x-auto py-1 scrollbar-none" data-purpose="category-pills">
+<!-- Active Pill -->
+<button class="px-4 py-1.5 bg-[#641E35] text-white text-xs font-medium rounded-full shadow-sm whitespace-nowrap" type="button">
+          Starters
+        </button>
+<!-- Inactive Pills -->
+<button class="px-4 py-1.5 bg-white border border-[#DDD5C9] text-neutral-800 text-xs font-medium rounded-full whitespace-nowrap hover:bg-neutral-50 transition-colors" type="button">
+          Mains
+        </button>
+<button class="px-4 py-1.5 bg-white border border-[#DDD5C9] text-neutral-800 text-xs font-medium rounded-full whitespace-nowrap hover:bg-neutral-50 transition-colors" type="button">
+          Breads
+        </button>
+<button class="px-4 py-1.5 bg-white border border-[#DDD5C9] text-neutral-800 text-xs font-medium rounded-full whitespace-nowrap hover:bg-neutral-50 transition-colors" type="button">
+          Desserts
+        </button>
+</div>
+<!-- END: CategoryFilters -->
+<!-- BEGIN: CardsStack -->
+<div class="flex flex-col space-y-3.5 pt-1">
+<!-- Allergy Assistant Card -->
+<section class="bg-[#641E35] rounded-xl p-5 text-white shadow-sm flex flex-col" data-purpose="allergy-assistant-card">
+<h2 class="font-display font-semibold text-[19px] leading-tight text-white mb-2">
+            Allergy assistant
+          </h2>
+<p class="text-xs text-[#FCF9F4] opacity-90 leading-relaxed mb-4">
+            Ask about ingredients and allergens for any dish. Simulated in prototype.
+          </p>
+<div>
+<button class="inline-block bg-white active:bg-neutral-100 text-[#641E35] text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-xs" type="button">
+              Ask the assistant
+            </button>
+</div>
+</section>
+<!-- Menu Trivia Card -->
+<section class="bg-[#1B6B4D] rounded-xl p-5 text-white shadow-sm flex flex-col" data-purpose="trivia-card">
+<h2 class="font-display font-semibold text-[19px] leading-tight text-white mb-1.5">
+            Menu trivia
+          </h2>
+<p class="text-xs text-white/90 leading-relaxed font-normal">
+            Play a 3-question quiz and earn points.
+          </p>
+</section>
+<!-- Song Requests Card -->
+<section class="bg-white rounded-xl p-5 border border-[#D4BC92] shadow-sm flex flex-col" data-purpose="song-request-card">
+<h2 class="font-display font-semibold text-[19px] leading-tight text-[#641E35] mb-2">
+            Song requests
+          </h2>
+<p class="text-xs text-neutral-600 leading-relaxed mb-4">
+            Suggest a song for tonight. The restaurant chooses what plays.
+          </p>
+<div>
+<button class="inline-block bg-[#641E35] active:bg-[#531B2A] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-xs" type="button">
+              Suggest a song
+            </button>
+</div>
+</section>
+<!-- Contact and Help Card -->
+<section class="bg-[#FAF5EE] rounded-xl p-4 border border-[#E3D9CC] flex flex-col" data-purpose="contact-help-card">
+<h3 class="font-sans font-semibold text-[13px] text-neutral-900 mb-1">
+            Contact and help
+          </h3>
+<p class="text-[11.5px] text-neutral-600 leading-normal">
+            Have a serious allergy? Please tell your server too.<br/>
+            Call the restaurant: +91 00000 00000 (placeholder)
+          </p>
+</section>
+</div>
+<!-- END: CardsStack -->
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- END: PhoneFrame -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

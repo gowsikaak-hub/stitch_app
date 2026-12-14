@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Assisted Setup - Regal Dining</title>
+<!-- Tailwind CSS v3 with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for brand colors & fonts -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#0d382c',
+            'sidebar-hover': '#164839',
+            'sidebar-active': '#1e5e4b',
+            'page-bg': '#f6f1eb',
+            'card-bg': '#ffffff',
+            'accent-burgundy': '#5c1d2e',
+            'accent-burgundy-hover': '#4a1725',
+            'status-green': '#2e7d32',
+            'banner-bg': '#faebd7',
+            'banner-border': '#ebd5ba',
+            'banner-text': '#8c6b3e',
+            'notice-green-bg': '#e5f3eb',
+            'notice-green-text': '#1f6e43',
+            'badge-yellow-bg': '#fef3c7',
+            'badge-yellow-text': '#92400e',
+            'dashed-border': '#cbb69d',
+            'dashed-bg': '#fbf7f2'
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Style Tag for Specific Layout Tweaks -->
+<style data-purpose="custom-overrides">
+    /* Custom checkbox styles */
+    .custom-checkbox {
+      color: #5c1d2e !important;
+      border-color: #d1d5db !important;
+      border-radius: 0.25rem !important;
+    }
+    .custom-checkbox:focus {
+      ring-color: #5c1d2e !important;
+      box-shadow: 0 0 0 2px rgba(92, 29, 46, 0.2) !important;
+    }
+  </style>
+</head>
+<body class="bg-page-bg text-gray-800 font-sans min-h-screen flex antialiased">
+<!-- BEGIN: Sidebar -->
+<aside class="w-64 bg-sidebar flex-shrink-0 flex flex-col min-h-screen text-slate-200" data-purpose="sidebar">
+<!-- Brand Title -->
+<div class="px-7 pt-7 pb-8">
+<h1 class="text-2xl font-serif tracking-normal text-white">Regal Dining</h1>
+</div>
+<!-- Navigation Menu -->
+<nav class="flex-1 px-4 space-y-1 text-sm font-normal" data-purpose="sidebar-nav">
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_dashboard/code.html">
+        Dashboard
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_menu_management/code.html">
+        Menu
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_brand_customization_studio/code.html">
+        Brand Studio
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_ai_assistant_configuration/code.html">
+        AI Assistant
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_qr_code_manager/code.html">
+        QR Codes
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_games_and_rewards/code.html">
+        Games and Rewards
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_music_requests/code.html">
+        Music Requests
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_analytics/code.html">
+        Analytics
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_subscription_and_billing/code.html">
+        Subscription
+      </a>
+<!-- Active Link: Assisted Setup -->
+<a class="flex items-center px-4 py-2.5 rounded-lg text-white bg-sidebar-active font-medium shadow-sm transition-colors" href="../owner_assisted_setup/code.html">
+        Assisted Setup
+      </a>
+<a class="flex items-center px-4 py-2.5 rounded-lg text-emerald-100/70 hover:text-white hover:bg-sidebar-hover transition-colors" href="../owner_settings/code.html">
+        Settings
+      </a>
+</nav>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 p-10 max-w-7xl" data-purpose="main-content">
+<!-- Header Section -->
+<header class="mb-6">
+<h2 class="text-3xl font-serif font-bold text-gray-900 tracking-tight">Assisted setup</h2>
+<p class="text-sm text-gray-600 mt-1">Ask our team to set up your menu, theme and assistant for you.</p>
+</header>
+<!-- Prototype Info Banner -->
+<div class="bg-banner-bg border border-banner-border rounded-lg px-4 py-3 text-xs text-banner-text font-medium mb-6" data-purpose="prototype-banner">
+<span class="font-bold">PROTOTYPE</span> Â· Request status below is sample data. The platform team reviews requests in a future admin area.
+    </div>
+<!-- Stepper / Progress Bar -->
+<section class="bg-card-bg border border-gray-200/80 rounded-xl p-6 mb-7 shadow-sm" data-purpose="stepper">
+<div class="grid grid-cols-5 text-center">
+<!-- Step 1: Request submitted (Completed) -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-status-green text-white flex items-center justify-center mb-2 shadow-sm">
+<svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-xs font-semibold text-gray-800">Request submitted</span>
+</div>
+<!-- Step 2: Information required (Active) -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-accent-burgundy text-white flex items-center justify-center font-semibold text-xs mb-2 shadow-sm">
+            2
+          </div>
+<span class="text-xs font-semibold text-gray-900">Information required</span>
+</div>
+<!-- Step 3: In progress -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-medium text-xs mb-2">
+            3
+          </div>
+<span class="text-xs text-gray-600">In progress</span>
+</div>
+<!-- Step 4: Waiting for your approval -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-medium text-xs mb-2">
+            4
+          </div>
+<span class="text-xs text-gray-600">Waiting for your approval</span>
+</div>
+<!-- Step 5: Completed -->
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-medium text-xs mb-2">
+            5
+          </div>
+<span class="text-xs text-gray-600">Completed</span>
+</div>
+</div>
+</section>
+<!-- Two-Column Grid: Form & Team Message -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+<!-- Left Column: Request Form -->
+<section class="lg:col-span-8 bg-card-bg border border-gray-200/80 rounded-xl p-8 shadow-sm" data-purpose="request-form-card">
+<h3 class="text-xl font-serif font-bold text-gray-900 mb-6">Your request</h3>
+<form class="space-y-6">
+<!-- Text Inputs: Restaurant Name & Wanted Launch Date -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-medium text-gray-700 mb-1.5" for="restaurant-name">Restaurant name</label>
+<input class="w-full text-sm rounded-lg border-gray-300 focus:border-accent-burgundy focus:ring-accent-burgundy py-2 px-3 text-gray-800" id="restaurant-name" type="text" value="Green Leaf Kitchen"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-gray-700 mb-1.5" for="launch-date">Wanted launch date</label>
+<input class="w-full text-sm rounded-lg border-gray-300 focus:border-accent-burgundy focus:ring-accent-burgundy py-2 px-3 text-gray-800" id="launch-date" type="text" value="30 Nov 2026"/>
+</div>
+</div>
+<!-- Upload Areas -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Upload Logo -->
+<button class="h-20 border-2 border-dashed border-dashed-border bg-dashed-bg rounded-lg flex items-center justify-center text-xs font-medium text-gray-800 hover:bg-amber-50/50 transition-colors cursor-pointer" type="button">
+              + Upload logo
+            </button>
+<!-- Upload Menu -->
+<button class="h-20 border-2 border-dashed border-dashed-border bg-dashed-bg rounded-lg flex items-center justify-center text-xs font-medium text-gray-800 hover:bg-amber-50/50 transition-colors cursor-pointer" type="button">
+              + Upload menu (PDF or photo)
+            </button>
+</div>
+<!-- Branding Preferences Textarea -->
+<div>
+<label class="block text-xs font-medium text-gray-700 mb-1.5" for="branding-prefs">Branding preferences</label>
+<textarea class="w-full text-sm rounded-lg border-gray-300 focus:border-accent-burgundy focus:ring-accent-burgundy p-3 text-gray-800" id="branding-prefs" rows="3">Warm, elegant, burgundy and gold. Logo is a leaf.</textarea>
+</div>
+<!-- Scope Checklist -->
+<div>
+<span class="block text-xs font-medium text-gray-700 mb-3">What do you want us to do?</span>
+<div class="space-y-2.5">
+<label class="flex items-center gap-2.5 text-xs text-gray-800 cursor-pointer">
+<input checked="" class="custom-checkbox w-4 h-4 rounded text-accent-burgundy focus:ring-accent-burgundy" type="checkbox"/>
+<span>Enter my menu</span>
+</label>
+<label class="flex items-center gap-2.5 text-xs text-gray-800 cursor-pointer">
+<input checked="" class="custom-checkbox w-4 h-4 rounded text-accent-burgundy focus:ring-accent-burgundy" type="checkbox"/>
+<span>Enter ingredients and allergen information</span>
+</label>
+<label class="flex items-center gap-2.5 text-xs text-gray-800 cursor-pointer">
+<input checked="" class="custom-checkbox w-4 h-4 rounded text-accent-burgundy focus:ring-accent-burgundy" type="checkbox"/>
+<span>Set up my theme</span>
+</label>
+<label class="flex items-center gap-2.5 text-xs text-gray-800 cursor-pointer">
+<input class="custom-checkbox w-4 h-4 rounded text-accent-burgundy focus:ring-accent-burgundy" type="checkbox"/>
+<span>Set up the assistant</span>
+</label>
+<label class="flex items-center gap-2.5 text-xs text-gray-800 cursor-pointer">
+<input class="custom-checkbox w-4 h-4 rounded text-accent-burgundy focus:ring-accent-burgundy" type="checkbox"/>
+<span>Design my QR code</span>
+</label>
+</div>
+</div>
+<!-- Additional Notes Textarea -->
+<div>
+<label class="block text-xs font-medium text-gray-700 mb-1.5" for="additional-notes">Anything else?</label>
+<textarea class="w-full text-sm rounded-lg border-gray-300 focus:border-accent-burgundy focus:ring-accent-burgundy p-3 text-gray-800" id="additional-notes" rows="3">Please call before 6 pm.</textarea>
+</div>
+<!-- Form Action Buttons -->
+<div class="flex items-center gap-3 pt-2">
+<button class="bg-accent-burgundy hover:bg-accent-burgundy-hover text-white text-xs font-medium px-5 py-2.5 rounded-lg shadow-sm transition-colors" type="submit">
+              Submit request
+            </button>
+<button class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-medium px-5 py-2.5 rounded-lg transition-colors" type="button">
+              Save for later
+            </button>
+</div>
+</form>
+</section>
+<!-- Right Column: Message From Team -->
+<section class="lg:col-span-4 bg-card-bg border border-gray-200/80 rounded-xl p-6 shadow-sm" data-purpose="team-message-card">
+<h3 class="text-xl font-serif font-bold text-gray-900 mb-4">Message from the team</h3>
+<!-- Status Badge -->
+<div class="mb-4">
+<span class="inline-flex items-center gap-1 bg-badge-yellow-bg text-badge-yellow-text text-[11px] font-medium px-2.5 py-1 rounded border border-amber-200/70">
+            ! Information required
+          </span>
+</div>
+<!-- Message Body -->
+<p class="text-xs text-gray-700 leading-relaxed mb-5">
+          Please send the allergen information for 6 dishes. We cannot publish a dish as verified until you confirm it. (Sample message)
+        </p>
+<!-- Action Button -->
+<button class="w-auto bg-accent-burgundy hover:bg-accent-burgundy-hover text-white text-xs font-medium px-4 py-2.5 rounded-lg mb-5 transition-colors shadow-sm" type="button">
+          Add allergen information
+        </button>
+<!-- Informational Notice Box -->
+<div class="bg-notice-green-bg rounded-lg p-3.5" data-purpose="allergen-policy-notice">
+<p class="text-xs text-notice-green-text leading-snug">
+            Allergen details always have to be confirmed by the restaurant. Our team cannot mark dishes as verified for you.
+          </p>
+</div>
+</section>
+</div>
+</main>
+<!-- END: MainContent -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

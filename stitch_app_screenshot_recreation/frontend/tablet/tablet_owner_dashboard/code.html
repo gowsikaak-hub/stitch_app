@@ -1,0 +1,258 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tablet - Owner Dashboard</title>
+<!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#16382E',
+            sidebarActive: '#1F4F42',
+            canvas: '#F6F0E7',
+            burgundy: '#651C32',
+            forest: '#1B5E41',
+            gold: '#D6B47C',
+            accentOrange: '#8E4716',
+            cardBorder: '#EADBCC'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for precise alignments and visual details -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #ECE5DC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 md:p-6 text-slate-800">
+<!-- Tablet Frame Container (~820px standard tablet ratio) -->
+<div class="w-full max-w-[820px] min-h-[1180px] bg-canvas flex shadow-2xl overflow-hidden rounded-[28px] border border-[#E4DACD]">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-[74px] shrink-0 bg-sidebar flex flex-col items-center py-6 select-none" data-purpose="sidebar-navigation">
+<!-- Monogram Logo -->
+<div class="mb-8 font-serif font-bold text-[22px] tracking-wide text-gold">
+        RD
+      </div>
+<!-- Navigation Links -->
+<nav class="w-full flex flex-col items-center gap-1.5 text-[11px] font-medium tracking-tight">
+<!-- Home (Active) -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl bg-sidebarActive text-white font-semibold shadow-inner transition-colors" href="../tablet_owner_dashboard/code.html">
+<span>Home</span>
+</a>
+<!-- Menu -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../tablet_owner_menu/code.html">
+<span>Menu</span>
+</a>
+<!-- Brand -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_brand_customization_studio/code.html">
+<span>Brand</span>
+</a>
+<!-- AI -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_ai_assistant_configuration/code.html">
+<span>AI</span>
+</a>
+<!-- QR -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_qr_code_manager/code.html">
+<span>QR</span>
+</a>
+<!-- Games -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_games_and_rewards/code.html">
+<span>Games</span>
+</a>
+<!-- Music -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_music_requests/code.html">
+<span>Music</span>
+</a>
+<!-- Stats -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_analytics/code.html">
+<span>Stats</span>
+</a>
+<!-- Plan -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_subscription_and_billing/code.html">
+<span>Plan</span>
+</a>
+<!-- More -->
+<a class="w-[58px] py-2 flex flex-col items-center justify-center rounded-xl text-[#92B3A6] hover:text-white hover:bg-[#1C473B] transition-colors" href="../../owner/owner_settings/code.html">
+<span>More</span>
+</a>
+</nav>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 px-8 py-7 flex flex-col gap-6 overflow-y-auto custom-scroll" data-purpose="dashboard-content">
+<!-- Header Section -->
+<section data-purpose="header-section">
+<div class="flex items-start justify-between">
+<div>
+<h1 class="font-serif text-[32px] font-bold text-[#1E232A] leading-tight tracking-tight">
+              Welcome back, Anita
+            </h1>
+<p class="text-[13px] text-[#6E7378] mt-1 font-medium">
+              Green Leaf Kitchen
+            </p>
+</div>
+<!-- Website Status Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#E0EFE7] border border-[#C6E4D4] text-[#1E7453] text-[12px] font-semibold tracking-normal mt-1">
+<span class="w-2 h-2 rounded-full bg-[#1E7453]"></span>
+<span>Website published</span>
+</div>
+</div>
+<!-- Demo Data Banner -->
+<div class="mt-5 px-4 py-2.5 rounded-lg bg-[#F8EED9] border border-[#E9D7B8] text-[12px] text-[#865E24] font-medium tracking-wide">
+<span class="font-semibold tracking-wider">DEMO DATA</span> Â Â·Â  Sample numbers, not real results.
+        </div>
+<!-- Quick Action Buttons Row -->
+<div class="flex items-center gap-3 mt-5">
+<button class="px-5 py-2.5 rounded-lg bg-burgundy hover:bg-[#521628] text-white text-[13px] font-semibold shadow-sm transition-colors">
+            + Add dish
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-white border border-[#DDD3C7] hover:bg-[#FAF7F2] text-[#22272E] text-[13px] font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors">
+            Customize website
+          </button>
+<button class="px-5 py-2.5 rounded-lg bg-white border border-[#DDD3C7] hover:bg-[#FAF7F2] text-[#22272E] text-[13px] font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors">
+            Download QR
+          </button>
+</div>
+</section>
+<!-- BEGIN: MetricsGrid -->
+<section class="grid grid-cols-2 gap-4" data-purpose="metrics-summary">
+<!-- Metric Card 1: Menu Items -->
+<div class="bg-white/80 backdrop-blur-xs rounded-xl border border-cardBorder p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold tracking-wider text-[#696F78] uppercase">Menu items</span>
+<span class="text-[10px] font-bold tracking-widest text-[#B06B3B] uppercase">Sample</span>
+</div>
+<div class="mt-3 font-serif text-[38px] font-bold text-burgundy leading-none">
+            24
+          </div>
+</div>
+<!-- Metric Card 2: QR Scans -->
+<div class="bg-white/80 backdrop-blur-xs rounded-xl border border-cardBorder p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold tracking-wider text-[#696F78] uppercase">Qr scans</span>
+<span class="text-[10px] font-bold tracking-widest text-[#B06B3B] uppercase">Sample</span>
+</div>
+<div class="mt-3 font-serif text-[38px] font-bold text-burgundy leading-none">
+            1,284
+          </div>
+</div>
+<!-- Metric Card 3: Chatbot Chats -->
+<div class="bg-white/80 backdrop-blur-xs rounded-xl border border-cardBorder p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold tracking-wider text-[#696F78] uppercase">Chatbot chats</span>
+<span class="text-[10px] font-bold tracking-widest text-[#B06B3B] uppercase">Sample</span>
+</div>
+<div class="mt-3 font-serif text-[38px] font-bold text-burgundy leading-none">
+            312
+          </div>
+</div>
+<!-- Metric Card 4: Game Plays -->
+<div class="bg-white/80 backdrop-blur-xs rounded-xl border border-cardBorder p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold tracking-wider text-[#696F78] uppercase">Game plays</span>
+<span class="text-[10px] font-bold tracking-widest text-[#B06B3B] uppercase">Sample</span>
+</div>
+<div class="mt-3 font-serif text-[38px] font-bold text-burgundy leading-none">
+            96
+          </div>
+</div>
+</section>
+<!-- END: MetricsGrid -->
+<!-- BEGIN: AllergenCard -->
+<section class="bg-white/80 rounded-xl border border-cardBorder p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]" data-purpose="allergen-information">
+<h2 class="font-serif text-[18px] font-bold text-[#1E232A]">
+          Allergen information completeness
+        </h2>
+<!-- Progress Description -->
+<div class="flex items-center justify-between mt-3 text-[12px]">
+<span class="text-[#3F454F] font-medium">18 of 24 dishes verified by the restaurant</span>
+<span class="font-bold text-forest text-[13px]">75%</span>
+</div>
+<!-- Progress Bar Container -->
+<div class="w-full h-2 rounded-full bg-[#E8DDD1] overflow-hidden mt-2">
+<div class="h-full bg-forest rounded-full" style="width: 75%;"></div>
+</div>
+<!-- Dish Status List -->
+<div class="mt-4 flex flex-col gap-2.5">
+<!-- Dish 1 -->
+<div class="flex items-center justify-between py-1 border-b border-[#F5EFE8] last:border-none">
+<span class="text-[13px] font-semibold text-[#1C2024]">Butter Chicken</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-[#FBE7E9] border border-[#F2CAD0] text-[#9A253A] text-[11px] font-semibold">
+              ? Â Requires confirmation
+            </span>
+</div>
+<!-- Dish 2 -->
+<div class="flex items-center justify-between py-1 border-b border-[#F5EFE8] last:border-none">
+<span class="text-[13px] font-semibold text-[#1C2024]">Palak Paneer</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-[#FBF0D9] border border-[#EED7A9] text-[#925C17] text-[11px] font-semibold">
+              ! Â Incomplete information
+            </span>
+</div>
+<!-- Dish 3 -->
+<div class="flex items-center justify-between py-1">
+<span class="text-[13px] font-semibold text-[#1C2024]">Gulab Jamun</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-[#FBF0D9] border border-[#EED7A9] text-[#925C17] text-[11px] font-semibold">
+              ! Â Incomplete information
+            </span>
+</div>
+</div>
+</section>
+<!-- END: AllergenCard -->
+<!-- BEGIN: StatusCard -->
+<section class="bg-white/80 rounded-xl border border-cardBorder p-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)] mb-4" data-purpose="status-summary">
+<h2 class="font-serif text-[18px] font-bold text-[#1E232A] mb-3">
+          Status
+        </h2>
+<div class="flex flex-col gap-2.5 text-[13px]">
+<!-- Row 1 -->
+<div class="flex items-center justify-between">
+<span class="text-[#727883] font-normal">Customer website</span>
+<span class="text-[#191D23] font-bold">Published</span>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between">
+<span class="text-[#727883] font-normal">QR code</span>
+<span class="text-[#191D23] font-bold">Active</span>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between">
+<span class="text-[#727883] font-normal">Chatbot</span>
+<span class="text-[#191D23] font-bold">Enabled</span>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between">
+<span class="text-[#727883] font-normal">Plan</span>
+<span class="text-[#191D23] font-bold">Interactive</span>
+</div>
+</div>
+</section>
+<!-- END: StatusCard -->
+</main>
+<!-- END: MainContent -->
+</div>
+  <script src="../../frontend-api.js"></script>
+</body></html>

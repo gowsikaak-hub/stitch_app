@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regal Dining - Subscription and Billing</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts for Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#0d3b2e',
+            sidebarActive: '#1a5040',
+            bgWarm: '#f8f4ec',
+            cardBg: '#fcfbf8',
+            burgundyText: '#5e1b2f',
+            burgundyBtn: '#5a1d2f',
+            burgundyHover: '#4a1525',
+            bannerBg: '#f8edd4',
+            bannerBorder: '#f1dfb8',
+            bannerText: '#926122',
+            badgeBg: '#f2e8d4',
+            badgeText: '#7d5c31',
+            statusGreen: '#16a34a',
+            statusGreenBg: '#eaf6ed',
+            statusTextGreen: '#15803d',
+            cancelBorder: '#8a2b3b',
+            cancelText: '#7a1e2f',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            brand: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-overrides">
+    body {
+      background-color: #f7f3ec;
+      color: #2b2b2b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(0,0,0,0.1);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#f7f3ec] text-[#2c3033] antialiased">
+<!-- BEGIN: Sidebar -->
+<aside class="w-64 bg-[#0e3b2e] flex-shrink-0 flex flex-col justify-between select-none" data-purpose="main-navigation">
+<div>
+<!-- Brand Logo / Name -->
+<div class="px-8 pt-9 pb-8">
+<h1 class="text-white text-[23px] font-serif tracking-normal font-semibold">Regal Dining</h1>
+</div>
+<!-- Navigation Menu Items -->
+<nav class="space-y-[2px] px-3">
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_dashboard/code.html">
+          Dashboard
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_menu_management/code.html">
+          Menu
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_brand_customization_studio/code.html">
+          Brand Studio
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_ai_assistant_configuration/code.html">
+          AI Assistant
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_qr_code_manager/code.html">
+          QR Codes
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_games_and_rewards/code.html">
+          Games and Rewards
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_music_requests/code.html">
+          Music Requests
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_analytics/code.html">
+          Analytics
+        </a>
+<!-- Active link: Subscription -->
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-medium text-white bg-[#1a5040] rounded-xl shadow-sm" href="../owner_subscription_and_billing/code.html">
+          Subscription
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_assisted_setup/code.html">
+          Assisted Setup
+        </a>
+<a class="flex items-center px-5 py-2.5 text-[14.5px] font-normal text-emerald-100/75 hover:text-white transition-colors rounded-lg" href="../owner_settings/code.html">
+          Settings
+        </a>
+</nav>
+</div>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 overflow-y-auto px-10 py-9 max-w-7xl">
+<!-- Title & Subtitle -->
+<header class="mb-5">
+<h1 class="text-[34px] font-bold text-[#1f2226] tracking-tight font-serif-title">Subscription and billing</h1>
+<p class="text-[13.5px] text-[#696f79] mt-1 tracking-tight">Compare plans, upgrade, downgrade or cancel. Billing is monthly in INR.</p>
+</header>
+<!-- Demo Notice Banner -->
+<div class="mb-6 bg-[#fbf2e1] border border-[#f2e1bd] rounded-xl px-4 py-2.5 text-[13px] text-[#93662e] leading-snug">
+<span class="font-semibold tracking-wide">DEMO</span> Â· Proposed plans and sample data. No real payment is taken. In the real product the server decides which features you can use. Hiding a button is not enough.
+    </div>
+<!-- BEGIN: Current Subscription Strip -->
+<section class="bg-[#fcfbf9] border border-[#ebe6dc] rounded-2xl px-7 py-5 mb-7 shadow-[0_1px_3px_rgba(0,0,0,0.02)]" data-purpose="current-subscription-status">
+<div class="flex items-center justify-between flex-wrap gap-4">
+<!-- Current Plan -->
+<div class="space-y-1">
+<p class="text-[10px] tracking-wider uppercase font-semibold text-[#8a8f98]">CURRENT PLAN</p>
+<p class="text-[15.5px] font-semibold text-[#661b30]">Interactive</p>
+</div>
+<!-- Price -->
+<div class="space-y-1">
+<p class="text-[10px] tracking-wider uppercase font-semibold text-[#8a8f98]">PRICE</p>
+<p class="text-[15.5px] font-semibold text-[#202328]">â‚¹2,500 / month</p>
+</div>
+<!-- Billing Period -->
+<div class="space-y-1">
+<p class="text-[10px] tracking-wider uppercase font-semibold text-[#8a8f98]">BILLING PERIOD</p>
+<p class="text-[15.5px] font-semibold text-[#202328]">Monthly</p>
+</div>
+<!-- Next Renewal -->
+<div class="space-y-1">
+<p class="text-[10px] tracking-wider uppercase font-semibold text-[#8a8f98]">NEXT RENEWAL</p>
+<p class="text-[15.5px] font-semibold text-[#202328]">15 Nov 2026 (sample)</p>
+</div>
+<!-- Payment Method -->
+<div class="space-y-1">
+<p class="text-[10px] tracking-wider uppercase font-semibold text-[#8a8f98]">PAYMENT METHOD</p>
+<p class="text-[15.5px] font-semibold text-[#202328]">Card (placeholder)</p>
+</div>
+<!-- Status Badge -->
+<div class="flex items-center self-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-medium bg-[#eaf7ee] text-[#1c8141] border border-[#d2edd9]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#20964d]"></span>
+            Active
+          </span>
+</div>
+</div>
+</section>
+<!-- END: Current Subscription Strip -->
+<!-- BEGIN: Pricing Tiers Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-7" data-purpose="pricing-plans-grid">
+<!-- Tier 1: Basic Plan -->
+<article class="bg-[#fcfbf9] border border-[#ebe6dc] rounded-2xl p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]" data-purpose="plan-card-basic">
+<div>
+<!-- Plan Name -->
+<h2 class="text-[23px] font-bold text-[#1f2226] font-serif-title mb-2.5">Basic</h2>
+<!-- Price -->
+<div class="flex items-baseline gap-1.5 mb-2">
+<span class="text-[28px] font-bold text-[#621d30] font-serif">â‚¹1,000</span>
+<span class="text-[13px] text-[#717782] font-normal">per month</span>
+</div>
+<!-- Plan Subtitle -->
+<p class="text-[13px] text-[#636974] leading-relaxed pb-4 border-b border-[#eeeae2]">Everything you need to put your menu online.</p>
+<!-- Feature List -->
+<ul class="py-5 space-y-3.5 text-[13px] text-[#343a40]">
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Digital menu</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Standard QR code</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Basic branding</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Menu ingredient and allergen information</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Basic dashboard</span>
+</li>
+</ul>
+</div>
+<!-- Action Button -->
+<div class="pt-3">
+<button class="w-full py-2.5 px-4 rounded-xl text-[13.5px] font-semibold text-[#282d33] bg-[#fcfbf9] border border-[#d6cfc5] hover:bg-[#f5f1e8] transition-colors shadow-2xs" type="button">
+            Downgrade to Basic
+          </button>
+</div>
+</article>
+<!-- Tier 2: Interactive Plan (Current Active Plan) -->
+<article class="bg-[#fcfbf9] border-2 border-[#5e192f] rounded-2xl p-6 flex flex-col justify-between relative shadow-sm" data-purpose="plan-card-interactive">
+<div>
+<!-- Plan Header & Badge -->
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="text-[23px] font-bold text-[#1f2226] font-serif-title">Interactive</h2>
+<span class="bg-[#ede4d2] text-[#7d5d2e] text-[11px] font-semibold px-2.5 py-1 rounded-md">Current plan</span>
+</div>
+<!-- Price -->
+<div class="flex items-baseline gap-1.5 mb-2">
+<span class="text-[28px] font-bold text-[#621d30] font-serif">â‚¹2,500</span>
+<span class="text-[13px] text-[#717782] font-normal">per month</span>
+</div>
+<!-- Plan Subtitle -->
+<p class="text-[13px] text-[#636974] leading-relaxed pb-4 border-b border-[#eeeae2]">Add a chatbot, games and rewards.</p>
+<!-- Feature List -->
+<ul class="py-5 space-y-3.5 text-[13px] text-[#343a40]">
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Everything in Basic</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Expanded theme customization</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Configurable menu chatbot</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>QR-based games</span>
+</li>
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Basic rewards and engagement features</span>
+</li>
+</ul>
+</div>
+<!-- Action Button (Disabled/Current) -->
+<div class="pt-3">
+<button class="w-full py-2.5 px-4 rounded-xl text-[13.5px] font-semibold text-[#5a5f67] bg-[#eee7dc] cursor-default text-center" disabled="" type="button">
+            Your current plan
+          </button>
+</div>
+</article>
+<!-- Tier 3: Premium Plan -->
+<article class="bg-[#fcfbf9] border border-[#ebe6dc] rounded-2xl p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]" data-purpose="plan-card-premium">
+<div>
+<!-- Plan Name -->
+<h2 class="text-[23px] font-bold text-[#1f2226] font-serif-title mb-2.5">Premium</h2>
+<!-- Price -->
+<div class="flex items-baseline gap-1.5 mb-2">
+<span class="text-[28px] font-bold text-[#621d30] font-serif">â‚¹5,000</span>
+<span class="text-[13px] text-[#717782] font-normal">per month</span>
+</div>
+<!-- Plan Subtitle -->
+<p class="text-[13px] text-[#636974] leading-relaxed pb-4 border-b border-[#eeeae2]">Full control over branding and games.</p>
+<!-- Feature List with Locked Badges -->
+<ul class="py-5 space-y-3.5 text-[13px] text-[#343a40]">
+<li class="flex items-start gap-2.5">
+<svg class="w-4 h-4 text-[#1d8244] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Everything in Interactive</span>
+</li>
+<!-- Feature 2: Locked -->
+<li class="space-y-1">
+<div class="flex items-start gap-2.5 text-[#515760]">
+<span class="text-base leading-none text-[#757a82] mt-0.5">âˆ’</span>
+<span>Advanced branding customization</span>
+</div>
+<div class="pl-4">
+<span class="inline-block bg-[#f1ecdf] text-[#6e685f] text-[10.5px] font-medium px-2 py-0.5 rounded">Locked on your plan</span>
+</div>
+</li>
+<!-- Feature 3: Locked -->
+<li class="space-y-1">
+<div class="flex items-start gap-2.5 text-[#515760]">
+<span class="text-base leading-none text-[#757a82] mt-0.5">âˆ’</span>
+<span>Branded QR experience</span>
+</div>
+<div class="pl-4">
+<span class="inline-block bg-[#f1ecdf] text-[#6e685f] text-[10.5px] font-medium px-2 py-0.5 rounded">Locked on your plan</span>
+</div>
+</li>
+<!-- Feature 4: Locked -->
+<li class="space-y-1">
+<div class="flex items-start gap-2.5 text-[#515760]">
+<span class="text-base leading-none text-[#757a82] mt-0.5">âˆ’</span>
+<span>Expanded game configuration</span>
+</div>
+<div class="pl-4">
+<span class="inline-block bg-[#f1ecdf] text-[#6e685f] text-[10.5px] font-medium px-2 py-0.5 rounded">Locked on your plan</span>
+</div>
+</li>
+<!-- Feature 5: Locked -->
+<li class="space-y-1">
+<div class="flex items-start gap-2.5 text-[#515760]">
+<span class="text-base leading-none text-[#757a82] mt-0.5">âˆ’</span>
+<span>Additional customization options</span>
+</div>
+<div class="pl-4">
+<span class="inline-block bg-[#f1ecdf] text-[#6e685f] text-[10.5px] font-medium px-2 py-0.5 rounded">Locked on your plan</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- Action Button (Upgrade) -->
+<div class="pt-3">
+<button class="w-full py-2.5 px-4 rounded-xl text-[13.5px] font-semibold text-white bg-[#5a1c2e] hover:bg-[#4d1626] transition-colors shadow-sm" type="button">
+            Upgrade to Premium
+          </button>
+</div>
+</article>
+</section>
+<!-- END: Pricing Tiers Grid -->
+<!-- BEGIN: Bottom Section (Payment History & Cancel) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start" data-purpose="billing-management-row">
+<!-- Payment History (Spans 2 columns) -->
+<section class="lg:col-span-2 bg-[#fcfbf9] border border-[#ebe6dc] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.02)]" data-purpose="payment-history-card">
+<!-- Card Header -->
+<div class="flex items-center justify-between pb-4 mb-1">
+<h2 class="text-[21px] font-bold text-[#1f2226] font-serif-title">Payment history</h2>
+<span class="bg-[#f0e8d7] text-[#7a5c31] text-[11px] font-semibold px-2.5 py-0.5 rounded-md tracking-wider">SAMPLE DATA</span>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-[13px]" data-purpose="invoices-table">
+<thead>
+<tr class="text-[10.5px] font-semibold tracking-wider text-[#8b919a] uppercase border-b border-[#eeeae2]">
+<th class="py-2.5 font-semibold">DATE</th>
+<th class="py-2.5 font-semibold">DESCRIPTION</th>
+<th class="py-2.5 font-semibold">AMOUNT</th>
+<th class="py-2.5 font-semibold">STATUS</th>
+<th class="py-2.5 font-semibold">INVOICE (DEMO)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#eeeae2]">
+<!-- Row 1 -->
+<tr>
+<td class="py-3.5 text-[#373b40] font-normal">15 Oct 2026</td>
+<td class="py-3.5 text-[#373b40] font-normal">Interactive, monthly</td>
+<td class="py-3.5 text-[#373b40] font-normal">â‚¹2,500</td>
+<td class="py-3.5 text-[#1b7f42] font-medium">Paid</td>
+<td class="py-3.5 text-[#631e31] font-medium hover:underline cursor-pointer">Download</td>
+</tr>
+<!-- Row 2 -->
+<tr>
+<td class="py-3.5 text-[#373b40] font-normal">15 Sep 2026</td>
+<td class="py-3.5 text-[#373b40] font-normal">Interactive, monthly</td>
+<td class="py-3.5 text-[#373b40] font-normal">â‚¹2,500</td>
+<td class="py-3.5 text-[#1b7f42] font-medium">Paid</td>
+<td class="py-3.5 text-[#631e31] font-medium hover:underline cursor-pointer">Download</td>
+</tr>
+<!-- Row 3 -->
+<tr>
+<td class="py-3.5 text-[#373b40] font-normal">15 Aug 2026</td>
+<td class="py-3.5 text-[#373b40] font-normal">Interactive, monthly</td>
+<td class="py-3.5 text-[#373b40] font-normal">â‚¹2,500</td>
+<td class="py-3.5 text-[#1b7f42] font-medium">Paid</td>
+<td class="py-3.5 text-[#631e31] font-medium hover:underline cursor-pointer">Download</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Cancel Subscription Card (Spans 1 column) -->
+<section class="bg-[#fcfbf9] border border-[#ebe6dc] rounded-2xl p-6 shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between" data-purpose="cancel-subscription-card">
+<div>
+<!-- Title -->
+<h2 class="text-[21px] font-bold text-[#1f2226] font-serif-title mb-3">Cancel subscription</h2>
+<!-- Explanation Paragraph -->
+<p class="text-[13px] text-[#696f79] leading-relaxed mb-6">
+            You can cancel at any time. We will ask you to confirm first. What happens to your website and QR code after you cancel will follow the final billing policy.
+          </p>
+</div>
+<!-- Cancel Outline Button -->
+<button class="w-full py-2.5 px-4 rounded-xl text-[13.5px] font-medium text-[#7a1e2f] border border-[#862b3a] bg-transparent hover:bg-[#faebee] transition-colors" type="button">
+          Cancel subscription
+        </button>
+</section>
+</div>
+<!-- END: Bottom Section -->
+</main>
+<!-- END: Main Content Area -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

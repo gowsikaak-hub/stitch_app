@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tablet - Owner Menu</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#113a30',
+            sidebarActive: '#176b50',
+            bgCream: '#f8f2e9',
+            burgundy: '#5c1d33',
+            burgundyHover: '#4e172a',
+            gold: '#cbb085',
+            cardBorder: '#e8decb',
+            placeholderBeige: '#e5d3ba',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Precise Tablet Simulation and Fine Details -->
+<style data-purpose="custom-styling">
+    body {
+      background-color: #e5e5e5;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-start min-h-screen p-0 sm:py-6">
+<!-- Main Tablet Container (~820px width for 1:1 tablet reproduction) -->
+<div class="w-full max-w-[820px] min-h-[1180px] bg-bgCream flex shadow-2xl overflow-hidden rounded-none sm:rounded-2xl border border-stone-300">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-[72px] bg-sidebar flex flex-col items-center py-6 shrink-0 select-none z-10">
+<!-- Top Brand Monogram -->
+<div class="mb-8" data-purpose="brand-logo">
+<span class="font-serif font-bold text-xl text-gold tracking-tight select-none">RD</span>
+</div>
+<!-- Navigation Items Stack -->
+<nav class="flex flex-col items-center w-full space-y-4 text-[13px] font-medium" data-purpose="sidebar-nav">
+<!-- Home -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../tablet_owner_dashboard/code.html">
+          Home
+        </a>
+<!-- Menu (Active State) -->
+<div class="w-full px-2 flex justify-center">
+<a class="w-full py-1.5 text-center bg-sidebarActive text-white rounded-lg font-medium shadow-sm transition-colors" href="../tablet_owner_menu/code.html">
+            Menu
+          </a>
+</div>
+<!-- Brand -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_brand_customization_studio/code.html">
+          Brand
+        </a>
+<!-- AI -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_ai_assistant_configuration/code.html">
+          AI
+        </a>
+<!-- QR -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_qr_code_manager/code.html">
+          QR
+        </a>
+<!-- Games -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_games_and_rewards/code.html">
+          Games
+        </a>
+<!-- Music -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_music_requests/code.html">
+          Music
+        </a>
+<!-- Stats -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_analytics/code.html">
+          Stats
+        </a>
+<!-- Plan -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_subscription_and_billing/code.html">
+          Plan
+        </a>
+<!-- More -->
+<a class="text-stone-300/80 hover:text-white transition-colors duration-150 py-1" href="../../owner/owner_settings/code.html">
+          More
+        </a>
+</nav>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col px-7 py-7 bg-bgCream custom-scrollbar overflow-y-auto min-h-full">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-5" data-purpose="screen-header">
+<h1 class="text-4xl font-serif font-extrabold text-stone-900 tracking-tight">Menu</h1>
+<!-- Add Dish Primary Action Button -->
+<button class="bg-burgundy hover:bg-burgundyHover transition-colors duration-200 text-white font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center shadow-sm">
+          + Add dish
+        </button>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex items-center space-x-2.5 mb-5" data-purpose="category-tabs">
+<!-- All 24 (Active) -->
+<button class="bg-burgundy text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
+          All 24
+        </button>
+<!-- Starters -->
+<button class="bg-white text-stone-700 text-xs font-medium px-4 py-1.5 rounded-full border border-stone-200 hover:border-stone-300 transition-colors">
+          Starters
+        </button>
+<!-- Mains -->
+<button class="bg-white text-stone-700 text-xs font-medium px-4 py-1.5 rounded-full border border-stone-200 hover:border-stone-300 transition-colors">
+          Mains
+        </button>
+<!-- Breads -->
+<button class="bg-white text-stone-700 text-xs font-medium px-4 py-1.5 rounded-full border border-stone-200 hover:border-stone-300 transition-colors">
+          Breads
+        </button>
+<!-- Drinks -->
+<button class="bg-white text-stone-700 text-xs font-medium px-4 py-1.5 rounded-full border border-stone-200 hover:border-stone-300 transition-colors">
+          Drinks
+        </button>
+</div>
+<!-- Search Field Input -->
+<div class="relative w-full mb-6" data-purpose="search-bar">
+<input class="w-full bg-white border border-[#dfd5c4] rounded-lg px-4 py-2.5 text-sm text-stone-800 placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-burgundy focus:border-burgundy transition shadow-[0_1px_2px_rgba(0,0,0,0.02)]" placeholder="Search dishes" type="text"/>
+</div>
+<!-- Dishes Vertical Grid / Stack (2 columns or narrow cards matching original view) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 max-w-xl pb-12" data-purpose="dishes-list">
+<!-- CARD 1: Paneer Tikka -->
+<article class="bg-white rounded-xl border border-cardBorder p-3.5 flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
+<div class="flex items-center space-x-3.5 overflow-hidden">
+<!-- Thumbnail Placeholder -->
+<div class="w-14 h-14 rounded-lg bg-placeholderBeige shrink-0"></div>
+<!-- Details -->
+<div class="flex flex-col min-w-0">
+<h2 class="font-serif font-bold text-stone-900 text-sm tracking-tight truncate">Paneer Tikka</h2>
+<span class="text-[11px] text-stone-500 mb-1 font-normal">Starters Â· Veg</span>
+<!-- Status Badge -->
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-medium bg-[#eaf5ed] text-[#247c43] border border-[#d2ecd7] w-fit">
+                âœ“ Verified
+              </span>
+</div>
+</div>
+<!-- Card Actions -->
+<div class="flex flex-col items-end space-y-0.5 shrink-0 pl-2">
+<button class="text-burgundy font-semibold text-xs hover:underline">Edit</button>
+<button class="text-stone-500 text-[11px] hover:text-stone-800">More</button>
+</div>
+</article>
+<!-- CARD 2: Butter Chicken -->
+<article class="bg-white rounded-xl border border-cardBorder p-3.5 flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
+<div class="flex items-center space-x-3.5 overflow-hidden">
+<!-- Thumbnail Placeholder -->
+<div class="w-14 h-14 rounded-lg bg-placeholderBeige shrink-0"></div>
+<!-- Details -->
+<div class="flex flex-col min-w-0">
+<h2 class="font-serif font-bold text-stone-900 text-sm tracking-tight truncate">Butter Chicken</h2>
+<span class="text-[11px] text-stone-500 mb-1 font-normal">Mains Â· Non-veg</span>
+<!-- Status Badge -->
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-medium bg-[#fdeef0] text-[#c93b51] border border-[#fad5dc] w-fit">
+                ? Requires
+              </span>
+</div>
+</div>
+<!-- Card Actions -->
+<div class="flex flex-col items-end space-y-0.5 shrink-0 pl-2">
+<button class="text-burgundy font-semibold text-xs hover:underline">Edit</button>
+<button class="text-stone-500 text-[11px] hover:text-stone-800">More</button>
+</div>
+</article>
+<!-- CARD 3: Palak Paneer -->
+<article class="bg-white rounded-xl border border-cardBorder p-3.5 flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
+<div class="flex items-center space-x-3.5 overflow-hidden">
+<!-- Thumbnail Placeholder -->
+<div class="w-14 h-14 rounded-lg bg-placeholderBeige shrink-0"></div>
+<!-- Details -->
+<div class="flex flex-col min-w-0">
+<h2 class="font-serif font-bold text-stone-900 text-sm tracking-tight truncate">Palak Paneer</h2>
+<span class="text-[11px] text-stone-500 mb-1 font-normal">Mains Â· Veg</span>
+<!-- Status Badge -->
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-medium bg-[#fef5e7] text-[#b46b14] border border-[#fde4bc] w-fit">
+                ! Incomplete
+              </span>
+</div>
+</div>
+<!-- Card Actions -->
+<div class="flex flex-col items-end space-y-0.5 shrink-0 pl-2">
+<button class="text-burgundy font-semibold text-xs hover:underline">Edit</button>
+<button class="text-stone-500 text-[11px] hover:text-stone-800">More</button>
+</div>
+</article>
+<!-- CARD 4: Mango Lassi -->
+<article class="bg-white rounded-xl border border-cardBorder p-3.5 flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
+<div class="flex items-center space-x-3.5 overflow-hidden">
+<!-- Thumbnail Placeholder -->
+<div class="w-14 h-14 rounded-lg bg-placeholderBeige shrink-0"></div>
+<!-- Details -->
+<div class="flex flex-col min-w-0">
+<h2 class="font-serif font-bold text-stone-900 text-sm tracking-tight truncate">Mango Lassi</h2>
+<span class="text-[11px] text-stone-500 mb-1 font-normal">Drinks Â· Veg</span>
+<!-- Status Badge -->
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-medium bg-[#eaf5ed] text-[#247c43] border border-[#d2ecd7] w-fit">
+                âœ“ Verified
+              </span>
+</div>
+</div>
+<!-- Card Actions -->
+<div class="flex flex-col items-end space-y-0.5 shrink-0 pl-2">
+<button class="text-burgundy font-semibold text-xs hover:underline">Edit</button>
+<button class="text-stone-500 text-[11px] hover:text-stone-800">More</button>
+</div>
+</article>
+<!-- CARD 5: Gulab Jamun -->
+<article class="bg-white rounded-xl border border-cardBorder p-3.5 flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
+<div class="flex items-center space-x-3.5 overflow-hidden">
+<!-- Thumbnail Placeholder -->
+<div class="w-14 h-14 rounded-lg bg-placeholderBeige shrink-0"></div>
+<!-- Details -->
+<div class="flex flex-col min-w-0">
+<h2 class="font-serif font-bold text-stone-900 text-sm tracking-tight truncate">Gulab Jamun</h2>
+<span class="text-[11px] text-stone-500 mb-1 font-normal">Desserts Â· Veg</span>
+<!-- Status Badge -->
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9.5px] font-medium bg-[#fef5e7] text-[#b46b14] border border-[#fde4bc] w-fit">
+                ! Incomplete
+              </span>
+</div>
+</div>
+<!-- Card Actions -->
+<div class="flex flex-col items-end space-y-0.5 shrink-0 pl-2">
+<button class="text-burgundy font-semibold text-xs hover:underline">Edit</button>
+<button class="text-stone-500 text-[11px] hover:text-stone-800">More</button>
+</div>
+</article>
+</div>
+</main>
+<!-- END: MainContent -->
+</div>
+  <script src="../../frontend-api.js"></script>
+</body></html>

@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regal Dining - Games and Rewards</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sidebar: '#14382c',
+            'sidebar-active': '#1c523f',
+            cream: {
+              50: '#FAF6F0',
+              100: '#F5EFE6',
+              200: '#EBDDC9',
+              300: '#DFCAAC'
+            },
+            burgundy: {
+              DEFAULT: '#5e1b2d',
+              hover: '#4e1424'
+            },
+            emeraldBrand: {
+              50: '#E8F5EE',
+              600: '#1c6f4a',
+              700: '#165c3d'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts for Playfair Display & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-styling">
+    body {
+      background-color: #F7F1E8;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-playfair {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom Toggle Switch styling */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #1c6f4a;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #1c6f4a;
+    }
+  </style>
+</head>
+<body class="text-stone-800 antialiased min-h-screen flex">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-sidebar min-h-screen text-stone-200 flex flex-col flex-shrink-0 select-none" data-purpose="sidebar-navigation">
+<!-- Brand Title -->
+<div class="px-7 pt-9 pb-8">
+<h1 class="text-2xl font-playfair font-bold tracking-wide text-white">Regal Dining</h1>
+</div>
+<!-- Navigation Menu Items -->
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_dashboard/code.html">
+        Dashboard
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_menu_management/code.html">
+        Menu
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_brand_customization_studio/code.html">
+        Brand Studio
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_ai_assistant_configuration/code.html">
+        AI Assistant
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_qr_code_manager/code.html">
+        QR Codes
+      </a>
+<!-- Active Section: Games and Rewards -->
+<a class="flex items-center px-4 py-2.5 bg-sidebar-active text-white rounded-lg text-sm font-semibold tracking-wide" href="../owner_games_and_rewards/code.html">
+        Games and Rewards
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_music_requests/code.html">
+        Music Requests
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_analytics/code.html">
+        Analytics
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_subscription_and_billing/code.html">
+        Subscription
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_assisted_setup/code.html">
+        Assisted Setup
+      </a>
+<a class="flex items-center px-4 py-2.5 text-stone-300 hover:text-white rounded-lg text-sm font-medium transition-colors" href="../owner_settings/code.html">
+        Settings
+      </a>
+</nav>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: Main Dashboard Content -->
+<main class="flex-1 px-12 py-9 overflow-y-auto max-w-[1300px]">
+<!-- BEGIN: Top Header Bar -->
+<header class="flex items-start justify-between pb-7">
+<div>
+<h2 class="text-[34px] font-playfair font-bold text-stone-900 leading-tight">Games and Rewards</h2>
+<p class="text-stone-500 text-sm mt-1">Set how customers earn points and which free dish they can redeem.</p>
+</div>
+<!-- Plan Tier Pill Badge -->
+<span class="inline-flex items-center px-3.5 py-1.5 rounded-md border border-[#c5a982] text-[#865d2c] text-xs font-medium bg-[#fcf8f2]">
+        Interactive plan: included
+      </span>
+</header>
+<!-- END: Top Header Bar -->
+<!-- BEGIN: Dashboard Grid Layout -->
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN -->
+<div class="col-span-12 lg:col-span-7 space-y-8">
+<!-- BEGIN: Free Reward Dish Card -->
+<section class="bg-white rounded-2xl p-7 border border-[#e8dfd5] shadow-sm" data-purpose="reward-dishes-card">
+<h3 class="text-xl font-bold font-playfair text-stone-900">Free reward dish</h3>
+<p class="text-stone-500 text-xs mt-2 leading-relaxed">
+            You choose three dishes. A customer who reaches the points goal picks one of these three for free. They cannot choose anything else.
+          </p>
+<!-- Points selection toggle -->
+<div class="mt-5">
+<label class="block text-xs font-semibold text-stone-800 mb-2">Points needed to redeem</label>
+<div class="inline-flex p-1 bg-[#ede6dc] rounded-lg text-xs font-semibold">
+<button class="px-4 py-1.5 bg-white text-stone-900 rounded-md shadow-sm" type="button">
+                200 points
+              </button>
+<button class="px-4 py-1.5 text-stone-600 hover:text-stone-900" type="button">
+                250 points
+              </button>
+</div>
+</div>
+<!-- Reward Dish Options List -->
+<div class="mt-6">
+<h4 class="text-xs font-semibold text-stone-800 mb-3">Your 3 reward options</h4>
+<div class="space-y-3">
+<!-- Dish 1: Mango Lassi -->
+<div class="flex items-center justify-between p-3 border border-[#ebe4db] rounded-xl bg-white hover:border-[#dbcbb9] transition-all">
+<div class="flex items-center space-x-3.5">
+<span class="w-6 h-6 rounded-full bg-burgundy text-white text-xs font-semibold flex items-center justify-center flex-shrink-0">1</span>
+<div class="w-12 h-12 rounded-lg bg-[#e4cfb6] flex-shrink-0"></div>
+<div>
+<h5 class="text-sm font-bold text-stone-900">Mango Lassi</h5>
+<p class="text-xs text-stone-500 mt-0.5">Menu price â‚¹140 Â· free as reward</p>
+</div>
+</div>
+<div class="flex items-center space-x-3.5">
+<span class="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-[#e4f3eb] px-2.5 py-1 rounded">
+                    âœ“ Verified by restaurant
+                  </span>
+<button class="text-xs font-bold text-burgundy hover:underline" type="button">Change</button>
+</div>
+</div>
+<!-- Dish 2: Buttermilk -->
+<div class="flex items-center justify-between p-3 border border-[#ebe4db] rounded-xl bg-white hover:border-[#dbcbb9] transition-all">
+<div class="flex items-center space-x-3.5">
+<span class="w-6 h-6 rounded-full bg-burgundy text-white text-xs font-semibold flex items-center justify-center flex-shrink-0">2</span>
+<div class="w-12 h-12 rounded-lg bg-[#e4cfb6] flex-shrink-0"></div>
+<div>
+<h5 class="text-sm font-bold text-stone-900">Buttermilk</h5>
+<p class="text-xs text-stone-500 mt-0.5">Menu price â‚¹90 Â· free as reward</p>
+</div>
+</div>
+<div class="flex items-center space-x-3.5">
+<span class="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-[#e4f3eb] px-2.5 py-1 rounded">
+                    âœ“ Verified by restaurant
+                  </span>
+<button class="text-xs font-bold text-burgundy hover:underline" type="button">Change</button>
+</div>
+</div>
+<!-- Dish 3: Rose Milk -->
+<div class="flex items-center justify-between p-3 border border-[#ebe4db] rounded-xl bg-white hover:border-[#dbcbb9] transition-all">
+<div class="flex items-center space-x-3.5">
+<span class="w-6 h-6 rounded-full bg-burgundy text-white text-xs font-semibold flex items-center justify-center flex-shrink-0">3</span>
+<div class="w-12 h-12 rounded-lg bg-[#e4cfb6] flex-shrink-0"></div>
+<div>
+<h5 class="text-sm font-bold text-stone-900">Rose Milk</h5>
+<p class="text-xs text-stone-500 mt-0.5">Menu price â‚¹120 Â· free as reward</p>
+</div>
+</div>
+<div class="flex items-center space-x-3.5">
+<span class="inline-flex items-center text-[11px] font-semibold text-emerald-800 bg-[#e4f3eb] px-2.5 py-1 rounded">
+                    âœ“ Verified by restaurant
+                  </span>
+<button class="text-xs font-bold text-burgundy hover:underline" type="button">Change</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Ineligibility Notice -->
+<div class="mt-4 p-3.5 bg-[#f0eae1] rounded-xl text-xs text-stone-600 leading-normal">
+<span class="font-bold text-stone-800 block mb-0.5">Not eligible as rewards</span>
+            Gulab Jamun and Palak Paneer: allergen information is incomplete. Verify it in the dish editor first.
+          </div>
+<!-- Confirmation Checkbox -->
+<div class="mt-5 flex items-center space-x-2.5">
+<input checked="" class="w-4 h-4 rounded border-stone-300 text-burgundy focus:ring-burgundy" id="allergen-confirmation" type="checkbox"/>
+<label class="text-xs font-semibold text-stone-800 cursor-pointer" for="allergen-confirmation">
+              I confirm all three dishes are available and their allergen information is verified.
+            </label>
+</div>
+<!-- Action Button & Context Note -->
+<div class="mt-4 flex items-center space-x-4">
+<button class="px-5 py-2.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-bold rounded-lg transition-colors" type="button">
+              Confirm reward dishes
+            </button>
+<span class="text-[11px] text-stone-500">
+              Customers only see these options after you confirm all three.
+            </span>
+</div>
+</section>
+<!-- END: Free Reward Dish Card -->
+<!-- BEGIN: Reels Waiting for Approval Card -->
+<section class="bg-white rounded-2xl p-7 border border-[#e8dfd5] shadow-sm" data-purpose="reels-approval-card">
+<div class="flex items-center justify-between mb-5">
+<h3 class="text-xl font-bold font-playfair text-stone-900">Reels waiting for your approval</h3>
+<span class="text-xs font-medium text-[#8f5d2b] bg-[#f9f1e4] px-2.5 py-1 rounded-md">
+              2 waiting
+            </span>
+</div>
+<div class="space-y-3.5">
+<!-- Reel Request 1 -->
+<div class="flex items-center justify-between p-3.5 border border-[#ece4da] rounded-xl">
+<div class="flex items-center space-x-3.5">
+<div class="w-14 h-14 rounded-lg bg-[#e4cfb6] flex-shrink-0"></div>
+<div>
+<h4 class="text-xs font-bold text-stone-900">Customer 1042 (Table 12)</h4>
+<p class="text-[11px] text-stone-500 mt-0.5">Tagged: Mango Lassi Â· 14 sec</p>
+<p class="text-[11px] text-stone-400 mt-0.5">Visible to others only after approval</p>
+</div>
+</div>
+<div class="flex items-center space-x-2.5">
+<button class="px-4 py-2 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-bold rounded-lg transition-colors" type="button">
+                  Approve (+5 points)
+                </button>
+<button class="px-4 py-2 border border-burgundy text-burgundy hover:bg-[#faf4f4] text-xs font-bold rounded-lg transition-colors" type="button">
+                  Reject
+                </button>
+</div>
+</div>
+<!-- Reel Request 2 -->
+<div class="flex items-center justify-between p-3.5 border border-[#ece4da] rounded-xl">
+<div class="flex items-center space-x-3.5">
+<div class="w-14 h-14 rounded-lg bg-[#e4cfb6] flex-shrink-0"></div>
+<div>
+<h4 class="text-xs font-bold text-stone-900">Customer 1038 (Table 5)</h4>
+<p class="text-[11px] text-stone-500 mt-0.5">Tagged: Paneer Tikka Â· 9 sec</p>
+<p class="text-[11px] text-stone-400 mt-0.5">Visible to others only after approval</p>
+</div>
+</div>
+<div class="flex items-center space-x-2.5">
+<button class="px-4 py-2 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-bold rounded-lg transition-colors" type="button">
+                  Approve (+5 points)
+                </button>
+<button class="px-4 py-2 border border-burgundy text-burgundy hover:bg-[#faf4f4] text-xs font-bold rounded-lg transition-colors" type="button">
+                  Reject
+                </button>
+</div>
+</div>
+</div>
+<p class="text-[11px] text-stone-500 mt-4">
+            Points go to the customer only after you approve. Rejected reels earn nothing.
+          </p>
+</section>
+<!-- END: Reels Waiting for Approval Card -->
+</div>
+<!-- RIGHT COLUMN -->
+<div class="col-span-12 lg:col-span-5 space-y-8">
+<!-- BEGIN: How Customers Earn Points Card -->
+<section class="bg-white rounded-2xl p-7 border border-[#e8dfd5] shadow-sm" data-purpose="earning-rules-card">
+<h3 class="text-xl font-bold font-playfair text-stone-900 mb-4">How customers earn points</h3>
+<!-- Sub-section: Post a reel -->
+<div>
+<h4 class="text-xs font-bold text-stone-900">Post a reel</h4>
+<p class="text-[11px] text-stone-500 mt-0.5">Points are added only after you approve the reel.</p>
+<div class="mt-3.5 space-y-3">
+<!-- Points per approved reel -->
+<div class="flex items-center justify-between text-xs">
+<span class="text-stone-700 font-medium">Points per approved reel</span>
+<div class="flex items-center bg-[#ede6dc] p-1 rounded-lg">
+<span class="px-3 py-1 bg-white font-semibold text-stone-900 rounded shadow-xs">5</span>
+<span class="px-3 py-1 font-medium text-stone-600">10</span>
+</div>
+</div>
+<!-- Rewarded reels per customer -->
+<div class="flex items-center justify-between text-xs">
+<span class="text-stone-700 font-medium">Rewarded reels per customer</span>
+<div class="flex items-center bg-[#ede6dc] p-1 rounded-lg">
+<span class="px-3 py-1 bg-white font-semibold text-stone-900 rounded shadow-xs">3 / week</span>
+<span class="px-3 py-1 font-medium text-stone-600">1 / day</span>
+</div>
+</div>
+</div>
+</div>
+<hr class="my-5 border-stone-200"/>
+<!-- Sub-section: Play menu trivia -->
+<div>
+<h4 class="text-xs font-bold text-stone-900">Play menu trivia</h4>
+<p class="text-[11px] text-stone-500 mt-0.5">Customers get points for finishing a quiz about your menu.</p>
+<div class="mt-3.5 space-y-3">
+<!-- Points per finished quiz -->
+<div class="flex items-center justify-between text-xs">
+<span class="text-stone-700 font-medium">Points per finished quiz</span>
+<div class="border border-stone-300 rounded-lg px-4 py-1.5 bg-white font-semibold text-stone-900 text-center min-w-[54px]">
+                  5
+                </div>
+</div>
+<!-- Rewarded plays per customer -->
+<div class="flex items-center justify-between text-xs">
+<span class="text-stone-700 font-medium">Rewarded plays per customer</span>
+<div class="border border-stone-300 rounded-lg px-4 py-1.5 bg-white font-semibold text-stone-900 text-center min-w-[70px]">
+                  1 / day
+                </div>
+</div>
+</div>
+</div>
+<!-- Information Callout Box -->
+<div class="mt-5 p-4 rounded-xl border border-[#e8d5b8] bg-[#fbf5eb] text-xs">
+<h5 class="font-bold text-[#80501a] mb-1.5 text-xs">What your limits mean</h5>
+<p class="text-stone-700 text-[11px] leading-relaxed">
+              Most a customer can earn: 15 points a week from reels and 35 from trivia, 50 in total.
+            </p>
+<p class="text-stone-900 font-bold text-[11px] mt-1.5">
+              Fastest time to reach 200 points: about 4 weeks.
+            </p>
+<p class="text-stone-500 text-[11px] mt-1.5">
+              Calculated from your limits. Change a limit and this updates.
+            </p>
+</div>
+</section>
+<!-- END: How Customers Earn Points Card -->
+<!-- BEGIN: Game Library Card -->
+<section class="bg-white rounded-2xl p-7 border border-[#e8dfd5] shadow-sm" data-purpose="game-library-card">
+<h3 class="text-xl font-bold font-playfair text-stone-900 mb-4">Game library</h3>
+<!-- Games List with toggles -->
+<div class="space-y-4">
+<!-- Toggle 1: Menu trivia (ON) -->
+<div class="flex items-center justify-between">
+<div>
+<h4 class="text-xs font-bold text-stone-900">Menu trivia</h4>
+<p class="text-[11px] text-stone-500">Questions about your dishes</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1c6f4a]"></div>
+</label>
+</div>
+<!-- Toggle 2: Ingredient quiz (ON) -->
+<div class="flex items-center justify-between">
+<div>
+<h4 class="text-xs font-bold text-stone-900">Ingredient quiz</h4>
+<p class="text-[11px] text-stone-500">Guess the ingredient</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1c6f4a]"></div>
+</label>
+</div>
+<!-- Toggle 3: Restaurant quiz (OFF) -->
+<div class="flex items-center justify-between">
+<div>
+<h4 class="text-xs font-bold text-stone-900">Restaurant quiz</h4>
+<p class="text-[11px] text-stone-500">Story and chef questions</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#e3ded8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1c6f4a]"></div>
+</label>
+</div>
+</div>
+<!-- Allergen Safety Notice -->
+<div class="mt-6 p-3.5 bg-[#eaf4ed] rounded-xl text-[11px] text-[#1c6f4a] font-medium leading-relaxed">
+            Games never reward ignoring allergies. Allergen information stays visible in every game.
+          </div>
+</section>
+<!-- END: Game Library Card -->
+</div>
+</div>
+<!-- END: Dashboard Grid Layout -->
+</main>
+<!-- END: Main Dashboard Content -->
+  <script src="../../frontend-api.js"></script>
+</body></html>

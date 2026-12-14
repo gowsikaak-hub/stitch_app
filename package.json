@@ -1,0 +1,12 @@
+{
+  "name": "regal-dining-workspace",
+  "private": true,
+  "workspaces": [
+    "stitch_app_screenshot_recreation/backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=regal-dining-backend",
+    "start": "npm run start --workspace=regal-dining-backend",
+    "seed": "npm run seed --workspace=regal-dining-backend"
+  }
+}

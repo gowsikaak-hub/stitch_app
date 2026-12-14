@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Green Leaf Kitchen - Menu Trivia</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Playfair Display for Serif Headings & Inter for Body -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-typography">
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-sans-body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+<style data-purpose="app-shell">
+    /* iOS frame simulation & smooth scrolling */
+    body {
+      background-color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .mobile-container {
+      width: 100%;
+      max-width: 442px;
+      min-height: 832px;
+      background-color: #F7F1E8;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body class="font-sans-body antialiased selection:bg-emerald-900 selection:text-white">
+<!-- BEGIN: MobileDeviceFrame -->
+<div class="mobile-container flex flex-col justify-between" data-purpose="mobile-frame">
+<!-- Top Content Area -->
+<div class="flex-1 flex flex-col">
+<!-- BEGIN: HeaderSection -->
+<header class="bg-[#186447] text-white pt-10 pb-7 px-6 rounded-b-[0px]" data-purpose="page-header">
+<!-- Subheading / Breadcrumb -->
+<p class="text-[13px] font-medium tracking-wide text-white/90 mb-1.5" data-purpose="header-metadata">
+          Green Leaf Kitchen <span class="mx-1 opacity-70">Â·</span> Table 12
+        </p>
+<!-- Main Title -->
+<h1 class="font-serif-title text-[34px] leading-tight font-bold tracking-tight text-white" data-purpose="header-title">
+          Menu trivia
+        </h1>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: MainContent -->
+<main class="px-6 pt-7 pb-4 flex flex-col gap-6" data-purpose="trivia-intro-content">
+<!-- Section Title & Subtitle -->
+<div>
+<h2 class="font-serif-title text-[28px] font-bold leading-tight text-[#1C1C1C] mb-3">
+            Test your menu knowledge
+          </h2>
+<p class="text-[15px] leading-[22px] text-[#55524E]">
+            Answer 3 quick questions about our dishes. Finish the quiz to earn 5 points toward a free drink.
+          </p>
+</div>
+<!-- Trivia Info Card -->
+<div class="bg-white rounded-2xl p-5 border border-[#E9E3DA]/80 shadow-[0_2px_8px_rgba(0,0,0,0.02)]" data-purpose="quiz-details-card">
+<ul class="space-y-3.5 text-[#1C1C1C] text-[15px] font-semibold">
+<!-- Bullet item 1 -->
+<li class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1C1C1C] shrink-0 ml-1"></span>
+<span>3 questions</span>
+</li>
+<!-- Bullet item 2 -->
+<li class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1C1C1C] shrink-0 ml-1"></span>
+<span>About 1 minute</span>
+</li>
+<!-- Bullet item 3 -->
+<li class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1C1C1C] shrink-0 ml-1"></span>
+<span>+5 points for finishing</span>
+</li>
+<!-- Bullet item 4 -->
+<li class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1C1C1C] shrink-0 ml-1"></span>
+<span>1 rewarded play per day</span>
+</li>
+</ul>
+</div>
+<!-- Disclaimer / Allergen Callout Banner -->
+<div class="bg-[#E4F1E9] rounded-xl px-4 py-3.5 border border-[#D5E8DC]" data-purpose="allergen-disclaimer">
+<p class="text-[13px] leading-[18px] text-[#1E5C3D] font-medium">
+            Games are just for fun. Always check each dish's allergen information before you order.
+          </p>
+</div>
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- BEGIN: BottomAction -->
+<footer class="p-6 pt-2 pb-8" data-purpose="action-footer">
+<button class="w-full bg-[#641E35] active:bg-[#4E1729] hover:bg-[#581A2E] text-white font-medium text-[16px] py-4 rounded-xl shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#641E35] focus:ring-offset-2 flex items-center justify-center cursor-pointer" data-purpose="start-quiz-button" type="button">
+        Start game
+      </button>
+</footer>
+<!-- END: BottomAction -->
+</div>
+<!-- END: MobileDeviceFrame -->
+  <script src="../../frontend-api.js"></script>
+</body></html>
