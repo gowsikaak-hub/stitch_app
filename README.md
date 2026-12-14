@@ -22,3 +22,12 @@ Demo login:
 
 - Email: `owner@test.com`
 - Password: `Test@1234`
+
+## Deployment
+
+The backend requires `MONGODB_URI` and `JWT_SECRET` to be set in your hosting
+provider's environment-variable settings. Use a reachable MongoDB deployment
+such as MongoDB Atlas; do not commit database credentials to this repository.
+For Vercel, add both variables under **Project Settings → Environment Variables**
+for each environment you deploy, then redeploy. Set `FRONTEND_ORIGIN` as well
+if the frontend is hosted on a different origin.
