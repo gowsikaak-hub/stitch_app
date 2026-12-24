@@ -3,17 +3,9 @@ const mongoose = require('mongoose');
 const ReelSubmission = require('../models/ReelSubmission');
 const Restaurant = require('../models/Restaurant');
 const requireAuth = require('../middleware/auth');
+const { requireTable } = require('../middleware/table');
 
 const router = express.Router();
-
-async function findRestaurant(restaurantId) {
-  if (restaurantId && mongoose.isValidObjectId(restaurantId)) {
-    return Restaurant.findById(restaurantId).lean();
-  }
-  return (await Restaurant.findOne({ name: 'Regal Dining' }).lean())
-    || (await Restaurant.findOne({ name: 'Green Leaf Kitchen' }).lean())
-    || Restaurant.findOne().sort({ createdAt: 1 }).lean();
-}
 
 router.get('/', requireAuth, async (req, res, next) => {
   try {
@@ -23,16 +15,14 @@ router.get('/', requireAuth, async (req, res, next) => {
   }
 });
 
-router.post('/', async (req, res, next) => {
+router.post('/', requireTable, async (req, res, next) => {
   try {
-    const { dishName, caption, mediaUrl, restaurantId } = req.body;
+    const { dishName, caption, mediaUrl } = req.body;
     if (typeof dishName !== 'string' || !dishName.trim()) {
       return res.status(400).json({ message: 'Dish name is required' });
     }
-    const restaurant = await findRestaurant(restaurantId);
-    if (!restaurant) return res.status(404).json({ message: 'Restaurant not found' });
     const created = await ReelSubmission.create({
-      restaurant: restaurant._id,
+      restaurant: req.restaurant._id,
       dishName: dishName.trim(),
       caption: typeof caption === 'string' ? caption.trim() : '',
       mediaUrl: typeof mediaUrl === 'string' ? mediaUrl.trim() : ''

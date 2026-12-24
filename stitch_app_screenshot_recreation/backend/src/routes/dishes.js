@@ -6,7 +6,7 @@ const { validateDish } = require('../utils/validation');
 
 const router = express.Router();
 const validId = (id) => mongoose.isValidObjectId(id);
-const allowedFields = ['name', 'description', 'price', 'category', 'isAvailable', 'image'];
+const allowedFields = ['name', 'description', 'price', 'category', 'isAvailable', 'image', 'allergens', 'verificationStatus', 'classification'];
 
 function getDishUpdates(body) {
   const updates = {};
@@ -31,6 +31,8 @@ router.post('/', requireAuth, async (req, res, next) => {
   try {
     const updates = getDishUpdates(req.body || {});
     const errors = validateDish(updates);
+    // Without this, a dish sent with no choice would be stored as Vegetarian.
+    if (updates.classification === undefined) errors.push('classification is required');
     if (errors.length) return res.status(400).json({ message: 'Invalid dish', errors });
     return res.status(201).json(await Dish.create({ ...updates, price: Number(updates.price), restaurant: req.auth.restaurantId }));
   } catch (error) {

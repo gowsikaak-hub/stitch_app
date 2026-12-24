@@ -5,9 +5,13 @@
   "description": "Regal Dining Express and MongoDB backend",
   "main": "src/server.js",
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "node src/server.js",
-    "seed": "node src/seed.js"
+    "dev": "node scripts/local-db.js && nodemon src/server.js",
+    "start": "node scripts/local-db.js && node src/server.js",
+    "db": "node scripts/local-db.js",
+    "db:stop": "node scripts/local-db.js stop",
+    "seed": "node scripts/local-db.js && node src/seed.js",
+    "make-admin": "node src/make-admin.js",
+    "qr-links": "node src/qr-links.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

@@ -7,6 +7,10 @@
   "scripts": {
     "dev": "npm run dev --workspace=regal-dining-backend",
     "start": "npm run start --workspace=regal-dining-backend",
-    "seed": "npm run seed --workspace=regal-dining-backend"
+    "db": "npm run db --workspace=regal-dining-backend",
+    "db:stop": "npm run db:stop --workspace=regal-dining-backend",
+    "seed": "npm run seed --workspace=regal-dining-backend",
+    "make-admin": "npm run make-admin --workspace=regal-dining-backend --",
+    "qr-links": "npm run qr-links --workspace=regal-dining-backend --"
   }
 }

@@ -1,6 +1,7 @@
 const express = require('express');
 const Restaurant = require('../models/Restaurant');
 const requireAuth = require('../middleware/auth');
+const { createQrCode } = require('../utils/qrCodes');
 
 const router = express.Router();
 
@@ -111,12 +112,11 @@ router.get('/me/qr', requireAuth, async (req, res, next) => {
 
 router.post('/me/qr', requireAuth, async (req, res, next) => {
   try {
-    const { label, tableCode, frameStyle } = req.body;
+    const { label, frameStyle } = req.body;
     if (typeof label !== 'string' || !label.trim()) return res.status(400).json({ message: 'QR location label is required' });
     const restaurant = await Restaurant.findById(req.auth.restaurantId);
     if (!restaurant) return res.status(404).json({ message: 'Restaurant not found' });
-    const code = (typeof tableCode === 'string' && tableCode.trim()) ? tableCode.trim() : `QR-${Date.now().toString().slice(-5)}`;
-    restaurant.qrLocations.push({ label: label.trim(), tableCode: code, frameStyle: frameStyle || 'Simple', active: true });
+    restaurant.qrLocations.push({ label: label.trim(), tableCode: createQrCode(), frameStyle: frameStyle || 'Simple', active: true });
     await restaurant.save();
     return res.status(201).json(restaurant.qrLocations[restaurant.qrLocations.length - 1]);
   } catch (error) {
@@ -133,7 +133,7 @@ router.patch('/me/qr/:qrId', requireAuth, async (req, res, next) => {
     if (typeof req.body.label === 'string' && req.body.label.trim()) qr.label = req.body.label.trim();
     if (typeof req.body.frameStyle === 'string') qr.frameStyle = req.body.frameStyle;
     if (typeof req.body.active === 'boolean') qr.active = req.body.active;
-    if (req.body.regenerate) qr.tableCode = `QR-${Date.now().toString().slice(-5)}`;
+    if (req.body.regenerate) qr.tableCode = createQrCode();
     await restaurant.save();
     return res.json(qr);
   } catch (error) {

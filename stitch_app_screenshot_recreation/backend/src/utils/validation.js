@@ -1,3 +1,6 @@
+const CLASSIFICATIONS = ['Vegetarian', 'Non-vegetarian'];
+const VERIFICATION_STATUSES = ['verified', 'incomplete', 'requires_confirmation'];
+
 function isNonEmptyString(value, maxLength) {
   return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= maxLength;
 }
@@ -18,6 +21,15 @@ function validateDish(payload) {
   if (payload.imageUrl !== undefined && (typeof payload.imageUrl !== 'string' || payload.imageUrl.length > 2000)) errors.push('imageUrl must be text up to 2000 characters');
   if (payload.ingredients !== undefined && (!Array.isArray(payload.ingredients) || payload.ingredients.some((item) => typeof item !== 'string'))) {
     errors.push('ingredients must be an array of text values');
+  }
+  if (payload.allergens !== undefined && (!Array.isArray(payload.allergens) || payload.allergens.some((item) => !isNonEmptyString(item, 60)))) {
+    errors.push('allergens must be an array of text values');
+  }
+  if (payload.classification !== undefined && !CLASSIFICATIONS.includes(payload.classification)) {
+    errors.push(`classification must be one of: ${CLASSIFICATIONS.join(', ')}`);
+  }
+  if (payload.verificationStatus !== undefined && !VERIFICATION_STATUSES.includes(payload.verificationStatus)) {
+    errors.push(`verificationStatus must be one of: ${VERIFICATION_STATUSES.join(', ')}`);
   }
   return errors;
 }
