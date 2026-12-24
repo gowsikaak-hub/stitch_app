@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const SetupRequest = require('../models/SetupRequest');
 const requireAuth = require('../middleware/auth');
+const requireAdmin = require('../middleware/admin');
 
 const router = express.Router();
 
@@ -28,7 +29,7 @@ router.post('/', requireAuth, async (req, res, next) => {
   }
 });
 
-router.patch('/:id', async (req, res, next) => {
+router.patch('/:id', requireAdmin, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: 'Invalid setup request id' });
     const { status } = req.body;

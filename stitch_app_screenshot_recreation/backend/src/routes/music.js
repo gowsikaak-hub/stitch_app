@@ -2,24 +2,15 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Song = require('../models/Song');
 const SongRequest = require('../models/SongRequest');
-const Restaurant = require('../models/Restaurant');
 const requireAuth = require('../middleware/auth');
+const { requireTable, publicRestaurant } = require('../middleware/table');
 
 const router = express.Router();
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-async function findRestaurant(query) {
-  if (query.restaurantId && mongoose.isValidObjectId(query.restaurantId)) return Restaurant.findById(query.restaurantId).lean();
-  return (await Restaurant.findOne({ name: 'Regal Dining' }).lean())
-    || (await Restaurant.findOne({ name: 'Green Leaf Kitchen' }).lean())
-    || Restaurant.findOne().sort({ createdAt: 1 }).lean();
-}
-
-router.get('/songs', async (req, res, next) => {
+router.get('/songs', requireTable, async (req, res, next) => {
   try {
-    const restaurant = await findRestaurant(req.query);
-    if (!restaurant) return res.status(404).json({ message: 'Restaurant not found' });
-    const filter = { restaurant: restaurant._id, approved: true };
+    const filter = { restaurant: req.restaurant._id, approved: true };
     if (req.query.search) {
       const search = escapeRegex(req.query.search);
       filter.$or = [
@@ -31,21 +22,19 @@ router.get('/songs', async (req, res, next) => {
     if (req.query.mood) filter.moods = new RegExp(`^${req.query.mood}$`, 'i');
     if (req.query.climate) filter.climates = new RegExp(`^${req.query.climate}$`, 'i');
     const songs = await Song.find(filter).sort({ language: 1, title: 1 }).lean();
-    return res.json({ restaurant, songs });
+    return res.json({ restaurant: publicRestaurant(req.restaurant), songs });
   } catch (error) {
     return next(error);
   }
 });
 
-router.post('/requests', async (req, res, next) => {
+router.post('/requests', requireTable, async (req, res, next) => {
   try {
-    const { title, artist, note, mood, climate, restaurantId } = req.body;
+    const { title, artist, note, mood, climate } = req.body;
     if (typeof title !== 'string' || title.trim().length < 1 || title.trim().length > 200) {
       return res.status(400).json({ message: 'Song title is required' });
     }
-    const restaurant = await findRestaurant({ restaurantId });
-    if (!restaurant) return res.status(404).json({ message: 'Restaurant not found' });
-    const request = await SongRequest.create({ restaurant: restaurant._id, title, artist, note, mood, climate });
+    const request = await SongRequest.create({ restaurant: req.restaurant._id, table: req.table.label, title, artist, note, mood, climate });
     return res.status(201).json(request);
   } catch (error) {
     return next(error);
@@ -103,10 +92,10 @@ router.delete('/requests/:id', requireAuth, async (req, res, next) => {
   }
 });
 
-router.post('/requests/:id/vote', async (req, res, next) => {
+router.post('/requests/:id/vote', requireTable, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: 'Invalid request id' });
-    const updated = await SongRequest.findByIdAndUpdate(req.params.id, { $inc: { votes: 1 } }, { new: true });
+    const updated = await SongRequest.findOneAndUpdate({ _id: req.params.id, restaurant: req.restaurant._id }, { $inc: { votes: 1 } }, { new: true });
     if (!updated) return res.status(404).json({ message: 'Song request not found' });
     return res.json(updated);
   } catch (error) {

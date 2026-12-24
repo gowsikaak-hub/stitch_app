@@ -1,8 +1,9 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env') });
 const bcrypt = require('bcrypt');
 const mongoose = require('mongoose');
 const connectDatabase = require('./config/db');
 const Owner = require('./models/Owner');
+const { createQrCode } = require('./utils/qrCodes');
 const Restaurant = require('./models/Restaurant');
 const Dish = require('./models/Dish');
 const Song = require('./models/Song');
@@ -22,12 +23,13 @@ const DEFAULT_RESTAURANT = {
   address: '1 Garden Road, Chennai',
   phone: '+91 90000 00000',
   contactEmail: 'owner@test.com',
-  logoUrl: '',
-  qrLocations: [
-    { label: 'Main Dining - Table 1', tableCode: 'GLK-T01', frameStyle: 'Table tent', active: true },
-    { label: 'Patio - Table 4', tableCode: 'GLK-P04', frameStyle: 'Simple', active: true }
-  ]
+  logoUrl: ''
 };
+
+const SAMPLE_QR_LOCATIONS = [
+  { label: 'Main Dining - Table 1', frameStyle: 'Table tent' },
+  { label: 'Patio - Table 4', frameStyle: 'Simple' }
+];
 
 const SAMPLE_DISHES = [
   {
@@ -166,6 +168,10 @@ async function seed() {
   let restaurant = owner ? await Restaurant.findById(owner.restaurant) : null;
   if (!restaurant) restaurant = new Restaurant(DEFAULT_RESTAURANT);
   else restaurant.set(DEFAULT_RESTAURANT);
+  // Existing codes are kept: replacing them would stop printed QR codes from working.
+  if (!restaurant.qrLocations.length) {
+    restaurant.qrLocations = SAMPLE_QR_LOCATIONS.map((location) => ({ ...location, tableCode: createQrCode() }));
+  }
   await restaurant.save();
 
   const passwordHash = await bcrypt.hash(DEFAULT_OWNER.password, 12);

@@ -8,7 +8,9 @@ Requirements: Node.js 18+ and MongoDB. On first run, create the backend environm
 Copy-Item .\stitch_app_screenshot_recreation\backend\.env.example .\stitch_app_screenshot_recreation\backend\.env
 ```
 
-Set `MONGODB_URI` and a strong `JWT_SECRET` in that file. Then run these commands from this directory:
+Set `MONGODB_URI` and a strong `JWT_SECRET` in that file. For a local database, also set
+`MONGOD_PATH` to your `mongod` program: the app then starts it by itself and keeps the data in
+`.mongodb-data`. `npm run db:stop` stops it. Then run these commands from this directory:
 
 ```powershell
 npm install
@@ -17,6 +19,12 @@ npm run dev
 ```
 
 Open **http://localhost:5000/**.
+
+Customer pages need a table's QR code. To print the link for each table:
+
+```powershell
+npm run qr-links
+```
 
 Demo login:
 

@@ -6,7 +6,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  </head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[26px]">eco</span><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Green Leaf Kitchen</span><h1 class="font-headline-sm text-headline-sm text-primary leading-none">Ai Allergy Assistant</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Search menu" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full pb-4">
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[26px]">eco</span><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold" data-visit="name"></span><h1 class="font-headline-sm text-headline-sm text-primary leading-none">Ai Allergy Assistant</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Search menu" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full pb-4">
 <!-- Wine / Burgundy Top Context Header matching reference -->
 <div class="bg-primary-container px-margin pt-4 pb-5 rounded-b-2xl shadow-sm">
 <div class="flex items-center justify-between mb-2">
@@ -19,7 +19,7 @@
 <div class="flex items-center gap-2 mt-2">
 <div class="inline-flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-full text-surface-bright">
 <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">restaurant</span>
-<span class="font-label-md text-label-md tracking-normal">Asking about: <strong class="font-semibold text-white">Paneer Tikka</strong></span>
+<span class="font-label-md text-label-md tracking-normal">Asking about: <strong class="font-semibold text-white" id="assistant-dish">our menu</strong></span>
 </div>
 <button class="text-surface-variant hover:text-white transition-colors p-1" title="Change dish">
 <span class="material-symbols-outlined text-[18px]">swap_horiz</span>
@@ -35,98 +35,24 @@
 </div>
 <!-- Chat Content Scrollable Stream -->
 <div class="px-margin pt-4 flex flex-col gap-4" id="chat-stream">
-<!-- Dish preview context card -->
-<div class="flex items-center gap-3 p-2.5 bg-surface-container-lowest rounded-xl shadow-xs">
-<img class="w-14 h-14 rounded-lg object-cover shrink-0 shadow-xs" data-alt="Culinary close-up photo of artisanal Paneer Tikka cubes grilled with rich Indian spices, charred edges, bell peppers, fresh mint sprigs on handcrafted ceramic tableware warm moody dining lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLMKtV7IDjuySyv4AY4w8Oy6E_-06EVmSP74qf4ekgLM3PK7v2r3my4jJ8SMC3x7ADWvoBcrQGjUJ6ZaPYWOKURFt05szRwjuCic541cwir_TAqNyhMhe7Ls02z4R3rPY9RBAQb8NYGT5FQRrBk99rXE-pTUpBPryUTbi1x1mVdlNDvNVrwzbnNFGoHkGAni_D6RPQ8naqL5WbUOlA9JrK_6s_OendiMmaFYzoRR2QjR4HstEr6DxQ"/>
-<div class="flex-1 min-w-0">
-<div class="flex items-baseline justify-between">
-<h4 class="font-headline-sm text-[16px] text-on-surface truncate">Clay Oven Paneer Tikka</h4>
-<span class="font-label-md text-primary font-bold ml-2">$18.50</span>
-</div>
-<p class="font-body-md text-[12px] text-on-surface-variant truncate">Cottage cheese, spiced marinade, tandoori peppers</p>
-</div>
-</div>
-<!-- User Message 1 -->
-<div class="flex justify-end">
-<div class="max-w-[85%] bg-primary-container text-white px-4 py-3 rounded-2xl rounded-tr-xs shadow-sm">
-<p class="font-body-md text-body-md leading-relaxed text-surface-bright">
-          I'm allergic to milk. Does this dish contain milk?
-        </p>
-<span class="block text-right font-label-sm text-[10px] text-surface-variant/70 mt-1">7:42 PM</span>
-</div>
-</div>
-<!-- Assistant Response Card 1 -->
-<div class="flex justify-start">
-<div class="max-w-[92%] bg-surface-container-lowest rounded-2xl rounded-tl-xs p-4 shadow-sm flex flex-col gap-3">
-<!-- Verified Status Chip -->
-<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">
-<span class="material-symbols-outlined text-[16px] font-bold">check</span>
-<span class="font-label-sm text-label-sm font-semibold">Based on restaurant-verified ingredients</span>
-</div>
-<!-- Assistant Explanation -->
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          This dish is listed as containing <strong class="font-semibold text-primary">paneer</strong> and <strong class="font-semibold text-primary">heavy cream</strong>, which are milk-derived ingredients. Based on the restaurant's listed ingredients, you should avoid it if you have a milk allergy.
-        </p>
-<!-- Secondary safety note -->
-<div class="bg-surface-container-low p-2.5 rounded-lg flex items-start gap-2">
-<span class="material-symbols-outlined text-[18px] text-outline shrink-0 mt-0.5">warning</span>
-<p class="font-body-md text-[12px] text-on-surface-variant leading-normal">
-            Please contact the restaurant to confirm kitchen preparation protocols and potential cross-contact risks on shared tandoor grills.
-          </p>
-</div>
-<!-- Action Button -->
-<div class="pt-1">
-<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md tracking-wider uppercase font-bold hover:bg-surface-variant active:scale-[0.98] transition-all">
-<span class="material-symbols-outlined text-[18px]">support_agent</span>
-            Contact restaurant
-          </button>
-</div>
-</div>
-</div>
-<!-- User Message 2 -->
-<div class="flex justify-end">
-<div class="max-w-[85%] bg-primary-container text-white px-4 py-3 rounded-2xl rounded-tr-xs shadow-sm">
-<p class="font-body-md text-body-md leading-relaxed text-surface-bright">
-          What about the Palak Paneer?
-        </p>
-<span class="block text-right font-label-sm text-[10px] text-surface-variant/70 mt-1">7:43 PM</span>
-</div>
-</div>
-<!-- Assistant Response Card 2 (Incomplete info alert) -->
-<div class="flex justify-start">
-<div class="max-w-[92%] bg-surface-container-lowest rounded-2xl rounded-tl-xs p-4 shadow-sm flex flex-col gap-3">
-<!-- Incomplete Status Chip -->
-<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-container">
-<span class="material-symbols-outlined text-[16px] font-bold">priority_high</span>
-<span class="font-label-sm text-label-sm font-semibold">Incomplete information</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-          The restaurant has not verified all the sub-ingredients or dairy butter finishes needed to answer this safely. Please contact the kitchen directly before ordering.
-        </p>
-<!-- Solid Deep Burgundy Action Button -->
-<div class="pt-1">
-<button class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md tracking-wider uppercase font-semibold shadow-xs hover:bg-primary-container active:scale-[0.98] transition-all">
-<span class="material-symbols-outlined text-[18px]">call</span>
-            Contact restaurant
-          </button>
-</div>
-</div>
-</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Ask about allergens, ingredients or spice level. To ask about another dish, include its name.
+      </p>
 <!-- Quick Suggestion Action Chips -->
 <div class="pt-2">
 <p class="font-label-sm text-label-sm text-on-surface-variant mb-2 font-medium">Suggested queries:</p>
 <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
 <button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container-lowest shadow-xs text-on-surface font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-all" onclick="handleQuickPrompt('Is it spicy?')">
-          ðŸŒ¶ï¸ Is it spicy?
+          🌶️ Is it spicy?
         </button>
 <button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container-lowest shadow-xs text-on-surface font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-all" onclick="handleQuickPrompt('Full ingredients list?')">
-          ðŸ“‹ Ingredients?
+          📋 Ingredients?
         </button>
 <button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container-lowest shadow-xs text-on-surface font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-all" onclick="handleQuickPrompt('Does it have nuts or tree nuts?')">
-          ðŸ¥œ Any nuts?
+          🥜 Any nuts?
         </button>
 <button class="shrink-0 px-3.5 py-2 rounded-full bg-surface-container-lowest shadow-xs text-on-surface font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-all" onclick="handleQuickPrompt('Is it gluten-free?')">
-          ðŸŒ¾ Gluten-free?
+          🌾 Gluten-free?
         </button>
 </div>
 </div>
@@ -153,7 +79,7 @@
     }
   }
 
-  function handleSend(e) {
+  async function handleSend(e) {
     e.preventDefault();
     const input = document.getElementById('user-input');
     const text = input ? input.value.trim() : '';
@@ -176,30 +102,28 @@
     stream.insertBefore(userWrap, formContainer.previousElementSibling);
     input.value = '';
 
-    // Simulate smart restaurant assistant reply
-    setTimeout(() => {
-      const botWrap = document.createElement('div');
-      botWrap.className = 'flex justify-start';
-      botWrap.innerHTML = `
-        <div class="max-w-[92%] bg-surface-container-lowest rounded-2xl rounded-tl-xs p-4 shadow-sm flex flex-col gap-2.5 animate-fade-in">
-          <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant">
-            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
-            <span class="font-label-sm text-label-sm font-semibold">Kitchen Verified</span>
-          </div>
-          <p class="font-body-md text-body-md text-on-surface leading-relaxed">
-            We've logged your inquiry regarding <em>"${escapeHtml(text)}"</em> for Chef Aarav's team. For this recipe, fenugreek, cumin, and cold-pressed mustard oil are used; no peanuts are present in the tandoor station marinade.
-          </p>
-          <div class="pt-1">
-            <button class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold hover:bg-surface-variant transition-all">
-              <span class="material-symbols-outlined text-[16px]">call</span>
-              Confirm with Server
-            </button>
-          </div>
+    // Only the restaurant's own answer is shown; any failure tells the customer to ask the restaurant.
+    let reply;
+    try {
+      reply = await window.askAllergyAssistant(text);
+    } catch {
+      reply = { answer: 'I could not check this right now. Please contact the restaurant before ordering.' };
+    }
+    const verified = reply.verificationStatus === 'verified';
+    const botWrap = document.createElement('div');
+    botWrap.className = 'flex justify-start';
+    botWrap.innerHTML = `
+      <div class="max-w-[92%] bg-surface-container-lowest rounded-2xl rounded-tl-xs p-4 shadow-sm flex flex-col gap-2.5 animate-fade-in">
+        <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full ${verified ? 'bg-secondary-fixed text-on-secondary-fixed-variant' : 'bg-tertiary-fixed text-on-tertiary-fixed-variant'}">
+          <span class="material-symbols-outlined text-[16px] font-bold">${verified ? 'check' : 'priority_high'}</span>
+          <span class="font-label-sm text-label-sm font-semibold">${verified ? 'Verified by restaurant' : 'Contact the restaurant'}</span>
         </div>
-      `;
-      stream.insertBefore(botWrap, formContainer.previousElementSibling);
-      botWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 600);
+        <p class="font-body-md text-body-md text-on-surface leading-relaxed">${escapeHtml(reply.answer || 'Please contact the restaurant before ordering.')}</p>
+        ${!verified && reply.phone ? `<a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold" href="tel:${escapeHtml(reply.phone.replace(/[^\d+]/g, ''))}"><span class="material-symbols-outlined text-[18px]">call</span>Call ${escapeHtml(reply.phone)}</a>` : ''}
+      </div>
+    `;
+    stream.insertBefore(botWrap, formContainer.previousElementSibling);
+    botWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function escapeHtml(str) {

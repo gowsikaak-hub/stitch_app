@@ -5,7 +5,8 @@ async function connectDatabase() {
     throw new Error('MONGODB_URI is not configured');
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  // Fail in 5 seconds instead of leaving every request hanging for 30.
+  await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
   console.log('MongoDB connected');
 }
 

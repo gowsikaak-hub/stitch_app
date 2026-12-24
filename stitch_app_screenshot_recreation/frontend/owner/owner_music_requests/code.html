@@ -190,65 +190,12 @@
 <div class="flex items-center justify-between mb-4">
 <h3 class="text-xl font-serif-heading font-bold text-gray-900">Waiting for your review</h3>
 <div class="flex items-center space-x-2">
-<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#fcedd7] text-[#9a6428]">
-                3 waiting
-              </span>
-<span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold text-gray-500 border border-stone-200 tracking-wider">
-                SAMPLE DATA
-              </span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#fcedd7] text-[#9a6428]" id="pending-song-count">
+</span>
 </div>
 </div>
 <!-- Pending Songs List -->
-<div class="space-y-3">
-<!-- Review Item 1 -->
-<div class="p-4 rounded-xl border border-stone-200/90 flex items-center justify-between">
-<div>
-<h4 class="font-bold text-sm text-gray-900">Tum Hi Ho</h4>
-<p class="text-xs text-gray-600 mt-0.5">Arijit Singh</p>
-<p class="text-xs text-stone-500 mt-0.5">Table 12 Â Â·Â  Note: for my sister's birthday</p>
-</div>
-<div class="flex items-center space-x-2">
-<button class="px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm" type="button">
-                  Approve
-                </button>
-<button class="px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
-                  Decline
-                </button>
-</div>
-</div>
-<!-- Review Item 2 -->
-<div class="p-4 rounded-xl border border-stone-200/90 flex items-center justify-between">
-<div>
-<h4 class="font-bold text-sm text-gray-900">Perfect</h4>
-<p class="text-xs text-gray-600 mt-0.5">Ed Sheeran</p>
-<p class="text-xs text-stone-500 mt-0.5">Table 5</p>
-</div>
-<div class="flex items-center space-x-2">
-<button class="px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm" type="button">
-                  Approve
-                </button>
-<button class="px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
-                  Decline
-                </button>
-</div>
-</div>
-<!-- Review Item 3 -->
-<div class="p-4 rounded-xl border border-stone-200/90 flex items-center justify-between">
-<div>
-<h4 class="font-bold text-sm text-gray-900">Kun Faya Kun</h4>
-<p class="text-xs text-gray-600 mt-0.5">A. R. Rahman</p>
-<p class="text-xs text-stone-500 mt-0.5">Table 9</p>
-</div>
-<div class="flex items-center space-x-2">
-<button class="px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm" type="button">
-                  Approve
-                </button>
-<button class="px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
-                  Decline
-                </button>
-</div>
-</div>
-</div>
+<div class="space-y-3 text-sm text-stone-600" id="pending-songs">Sign in to see song requests.</div>
 </section>
 <!-- Approved Queue Card -->
 <section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="approved-queue-card">
@@ -260,77 +207,7 @@
 </div>
 <p class="text-xs text-stone-500 mt-1 mb-4">You choose when to play a song. Guest votes only show what is popular.</p>
 <!-- Queue List -->
-<div class="space-y-3">
-<!-- Queue Item 1 -->
-<div class="p-3.5 rounded-xl border border-stone-200/90 flex items-center justify-between">
-<div class="flex items-center space-x-3.5">
-<div class="w-7 h-7 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                  1
-                </div>
-<div>
-<h4 class="font-bold text-sm text-gray-900">Raataan Lambiyan</h4>
-<p class="text-xs text-gray-500">Jubin Nautiyal</p>
-</div>
-</div>
-<div class="flex items-center space-x-5">
-<span class="text-xs font-bold text-gray-900">7 votes</span>
-<div class="flex items-center space-x-2">
-<button class="px-3.5 py-1.5 border border-stone-300 hover:bg-stone-50 text-gray-800 text-xs font-semibold rounded-md transition" type="button">
-                    Mark played
-                  </button>
-<button class="px-3.5 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
-                    Remove
-                  </button>
-</div>
-</div>
-</div>
-<!-- Queue Item 2 -->
-<div class="p-3.5 rounded-xl border border-stone-200/90 flex items-center justify-between">
-<div class="flex items-center space-x-3.5">
-<div class="w-7 h-7 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                  2
-                </div>
-<div>
-<h4 class="font-bold text-sm text-gray-900">Shape of You</h4>
-<p class="text-xs text-gray-500">Ed Sheeran</p>
-</div>
-</div>
-<div class="flex items-center space-x-5">
-<span class="text-xs font-bold text-gray-900">4 votes</span>
-<div class="flex items-center space-x-2">
-<button class="px-3.5 py-1.5 border border-stone-300 hover:bg-stone-50 text-gray-800 text-xs font-semibold rounded-md transition" type="button">
-                    Mark played
-                  </button>
-<button class="px-3.5 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
-                    Remove
-                  </button>
-</div>
-</div>
-</div>
-<!-- Queue Item 3 -->
-<div class="p-3.5 rounded-xl border border-stone-200/90 flex items-center justify-between">
-<div class="flex items-center space-x-3.5">
-<div class="w-7 h-7 rounded-full bg-burgundy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                  3
-                </div>
-<div>
-<h4 class="font-bold text-sm text-gray-900">Kesariya</h4>
-<p class="text-xs text-gray-500">Arijit Singh</p>
-</div>
-</div>
-<div class="flex items-center space-x-5">
-<span class="text-xs font-bold text-gray-900">3 votes</span>
-<div class="flex items-center space-x-2">
-<button class="px-3.5 py-1.5 border border-stone-300 hover:bg-stone-50 text-gray-800 text-xs font-semibold rounded-md transition" type="button">
-                    Mark played
-                  </button>
-<button class="px-3.5 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition" type="button">
-                    Remove
-                  </button>
-</div>
-</div>
-</div>
-</div>
+<div class="space-y-3 text-sm text-stone-600" id="approved-songs">Sign in to see the queue.</div>
 </section>
 <!-- Blocked words Card -->
 <section class="bg-card rounded-2xl p-6 shadow-sm border border-stone-200/80" data-purpose="blocked-words-card">

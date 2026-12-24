@@ -3,10 +3,11 @@ const Restaurant = require('../models/Restaurant');
 const Owner = require('../models/Owner');
 const Dish = require('../models/Dish');
 const SetupRequest = require('../models/SetupRequest');
+const requireAdmin = require('../middleware/admin');
 
 const router = express.Router();
 
-router.get('/overview', async (req, res, next) => {
+router.get('/overview', requireAdmin, async (req, res, next) => {
   try {
     const [restaurantsCount, ownersCount, dishesCount, setupRequests, restaurants] = await Promise.all([
       Restaurant.countDocuments(),

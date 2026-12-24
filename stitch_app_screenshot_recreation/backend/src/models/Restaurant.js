@@ -33,7 +33,7 @@ const restaurantSchema = new mongoose.Schema(
     qrLocations: {
       type: [{
         label: { type: String, required: true, trim: true, maxlength: 100 },
-        tableCode: { type: String, required: true, trim: true, maxlength: 60 },
+        tableCode: { type: String, required: true, trim: true, maxlength: 60, index: true },
         frameStyle: { type: String, default: 'Simple' },
         active: { type: Boolean, default: true }
       }],

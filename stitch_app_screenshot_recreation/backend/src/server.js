@@ -1,6 +1,7 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env') });
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 const path = require('path');
 const connectDatabase = require('./config/db');
 const authRoutes = require('./routes/auth');
@@ -49,9 +50,19 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api', (req, res, next) => {
-  ensureDatabaseConnection().then(() => next()).catch(next);
+  ensureDatabaseConnection().then(() => next()).catch((error) => {
+    console.error('Database unavailable:', error.message);
+    res.status(503).json({ message: 'The database is unavailable. Please try again shortly.' });
+  });
 });
-app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/api/health', async (req, res) => {
+  try {
+    await mongoose.connection.db.admin().ping();
+    return res.json({ status: 'ok' });
+  } catch {
+    return res.status(503).json({ status: 'database unavailable' });
+  }
+});
 app.use('/api/auth', authRoutes);
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/dishes', dishRoutes);
@@ -69,6 +80,11 @@ app.get('/', (req, res, next) => {
     if (error) next(error);
   });
 });
+// The link inside every printed QR code. The page checks the code, so a disabled one never opens a menu.
+app.get('/q/:code', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.redirect(`/customer/green_leaf_kitchen_restaurant_landing/code.html?table=${encodeURIComponent(req.params.code)}`);
+});
 app.use(express.static(frontendDirectory));
 app.use((error, req, res, next) => {
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
@@ -77,17 +93,24 @@ app.use((error, req, res, next) => {
   if (error.name === 'CastError') return res.status(400).json({ message: 'Invalid resource ID format' });
   if (error.name === 'ValidationError') return res.status(400).json({ message: 'Validation failed', errors: Object.values(error.errors).map((item) => item.message) });
   if (error.code === 11000) return res.status(409).json({ message: 'A record with that value already exists' });
+  if (['MongoServerSelectionError', 'MongoNetworkError', 'MongoNetworkTimeoutError', 'MongooseServerSelectionError', 'MongoNotConnectedError'].includes(error.name)) {
+    console.error('Database unavailable:', error.message);
+    return res.status(503).json({ message: 'The database is unavailable. Please try again shortly.' });
+  }
   console.error(error);
   return res.status(500).json({ message: 'Internal server error' });
 });
 
 if (require.main === module) {
-  ensureDatabaseConnection()
-    .then(() => app.listen(port, () => console.log(`Regal Dining API listening on http://localhost:${port}`)))
-    .catch((error) => {
-      console.error('Unable to start server:', error.message);
-      process.exitCode = 1;
+  app.listen(port, () => console.log(`Regal Dining API listening on http://localhost:${port}`))
+    .on('error', (error) => {
+      console.error(error.code === 'EADDRINUSE'
+        ? `Port ${port} is already in use. The app may already be running; otherwise set another PORT in backend/.env.`
+        : `Unable to start server: ${error.message}`);
+      process.exit(1);
     });
+  // Keep serving if the database is down: each request tries to connect again, so it recovers by itself.
+  ensureDatabaseConnection().catch((error) => console.error('Database unavailable:', error.message));
 }
 
 module.exports = app;

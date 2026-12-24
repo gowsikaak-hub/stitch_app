@@ -1,6 +1,8 @@
 (function () {
   const API_BASE = window.REGAL_API_BASE || (window.location.port === '8000' ? 'http://localhost:5000/api' : '/api');
   const TOKEN_KEY = 'regalDiningToken';
+  // Per tab, so two tabs can show two restaurants and closing the tab ends the visit.
+  const TABLE_KEY = 'regalDiningTable';
   const FRONTEND_BASE = document.currentScript && document.currentScript.src
     ? new URL('.', document.currentScript.src).href
     : new URL('../../', window.location.href).href;
@@ -55,10 +57,18 @@
     const headers = { 'Content-Type': 'application/json', ...(config.headers || {}) };
     const token = getToken();
     if (token) headers.Authorization = 'Bearer ' + token;
+    const tableCode = sessionStorage.getItem(TABLE_KEY);
+    if (tableCode) headers['X-Table-Code'] = encodeURIComponent(tableCode);
 
     const response = await fetch(`${API_BASE}${path}`, { ...config, headers });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) {
+      if (body.code === 'SCAN_REQUIRED') {
+        showScanMessage();
+        const scanError = new Error(body.message);
+        scanError.silent = true;
+        throw scanError;
+      }
       if (response.status === 401) {
         localStorage.removeItem(TOKEN_KEY);
         if (!window.location.pathname.includes('/owner_login/')) {
@@ -76,6 +86,72 @@
   function notify(message) {
     if (!message || message.silent) return;
     window.alert(message);
+  }
+
+  // Customer pages show one restaurant only: the one whose QR code was scanned in this tab.
+  function isCustomerPage() {
+    return window.location.pathname.includes('/customer/') || getCurrentFolder() === 'tablet_customer_menu';
+  }
+
+  function saveScannedCode() {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('table')) return;
+    sessionStorage.setItem(TABLE_KEY, url.searchParams.get('table'));
+    url.searchParams.delete('table');
+    window.history.replaceState(null, '', url);
+  }
+
+  function showScanMessage() {
+    if (document.querySelector('#scan-message')) return;
+    // Hide instead of remove: other page code may still be updating these elements.
+    Array.from(document.body.children).forEach((element) => { element.style.display = 'none'; });
+    const message = document.createElement('div');
+    message.id = 'scan-message';
+    message.setAttribute('role', 'alert');
+    message.className = 'min-h-screen w-full flex flex-col items-center justify-center text-center px-6';
+    message.innerHTML = '<h1 class="text-2xl font-bold mb-2">Please scan the QR code at your table</h1><p>If you already did, ask a member of staff for the menu and allergen information.</p>';
+    document.body.appendChild(message);
+  }
+
+  async function wireVisitDetails() {
+    let visit;
+    try {
+      visit = await request('/public/table');
+    } catch {
+      return; // The names stay blank: a wrong restaurant or table would be worse.
+    }
+    const { restaurant, table } = visit;
+    const values = {
+      name: restaurant.name,
+      table,
+      place: `${restaurant.name} · ${table}`,
+      initials: restaurant.name.split(/\s+/).map((word) => word[0]).slice(0, 2).join('').toUpperCase(),
+      tagline: restaurant.tagline,
+      phone: restaurant.phone
+    };
+    document.querySelectorAll('[data-visit]').forEach((element) => { element.textContent = values[element.dataset.visit]; });
+    if (getCurrentFolder() === 'green_leaf_kitchen_restaurant_landing') document.title = restaurant.name;
+    if (restaurant.phone) {
+      document.querySelectorAll('[data-call-restaurant]').forEach((link) => {
+        link.href = `tel:${restaurant.phone.replace(/[^\d+]/g, '')}`;
+        link.classList.remove('hidden');
+      });
+    }
+  }
+
+  // Lets an owner open the customer pages without scanning, using one of their own codes.
+  async function previewAsCustomer(page) {
+    try {
+      const location = (await request('/restaurants/me/qr')).find((item) => item.active);
+      if (!location) {
+        notify('Add a QR location first, then you can preview your menu.');
+        return;
+      }
+      sessionStorage.setItem(TABLE_KEY, location.tableCode);
+      redirectTo(page);
+    } catch (error) {
+      notify(error.message);
+    }
   }
 
   function requireOwnerSession() {
@@ -243,10 +319,103 @@
     };
   }
 
+  // Makes the allergen chips and verification options on the dish editor interactive.
+  function createAllergenEditor(card) {
+    const chipBox = card.querySelector('[data-allergen-chips]');
+    const options = Array.from(card.querySelectorAll('[data-status]'));
+    const chipClass = (selected) => `px-3 py-1 rounded-full text-xs border ${selected
+      ? 'font-medium border-[#5a192f] text-[#5a192f] bg-[#f9eef2]'
+      : 'text-gray-600 border-gray-300 hover:border-gray-400'}`;
+    let status = null;
+
+    const setChip = (chip, selected) => {
+      chip.className = chipClass(selected);
+      chip.setAttribute('aria-pressed', String(selected));
+    };
+    const addChip = (name) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = name;
+      chipBox.appendChild(chip);
+      return chip;
+    };
+    const chips = () => Array.from(chipBox.querySelectorAll('button'));
+
+    const setStatus = (value) => {
+      status = value;
+      options.forEach((option, index) => {
+        const selected = option.dataset.status === value;
+        option.className = `flex items-start p-3 rounded-lg border cursor-pointer ${selected ? 'bg-[#eaf3ed] border-[#bee2ca]' : 'bg-white border-[#e5dfd5] hover:bg-gray-50'}`;
+        option.setAttribute('aria-checked', String(selected));
+        option.tabIndex = selected || (!value && index === 0) ? 0 : -1;
+        const dot = option.querySelector('span');
+        dot.className = `h-4 w-4 mt-0.5 rounded-full border flex items-center justify-center mr-3 flex-shrink-0 ${selected ? 'border-[#2b724c] bg-[#2b724c]' : 'border-gray-300 bg-white'}`;
+        dot.innerHTML = selected ? '<span class="h-1.5 w-1.5 bg-white rounded-full"></span>' : '';
+      });
+    };
+
+    chipBox.addEventListener('click', (event) => {
+      const chip = event.target.closest('button');
+      if (chip) setChip(chip, chip.getAttribute('aria-pressed') !== 'true');
+    });
+    options.forEach((option, index) => {
+      option.setAttribute('role', 'radio');
+      option.addEventListener('click', () => setStatus(option.dataset.status));
+      option.addEventListener('keydown', (event) => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, ' ': 0, Enter: 0 }[event.key];
+        if (step === undefined) return;
+        event.preventDefault();
+        const next = options[(index + step + options.length) % options.length];
+        setStatus(next.dataset.status);
+        next.focus();
+      });
+    });
+
+    const editor = {
+      load(dish) {
+        const allergens = dish.allergens || [];
+        const known = chips().map((chip) => chip.textContent.trim());
+        // Keep allergens that have no standard chip, so saving never drops them.
+        allergens.filter((name) => !known.includes(name)).forEach(addChip);
+        chips().forEach((chip) => setChip(chip, allergens.includes(chip.textContent.trim())));
+        setStatus(dish.verificationStatus || null);
+      },
+      values() {
+        return {
+          allergens: chips().filter((chip) => chip.getAttribute('aria-pressed') === 'true').map((chip) => chip.textContent.trim()),
+          verificationStatus: status
+        };
+      }
+    };
+    // Clear the sample selection; a status must come from the saved dish or the owner.
+    editor.load({});
+    return editor;
+  }
+
+  // Nothing is selected until the owner chooses or a saved dish loads, so meat is never saved as Vegetarian by default.
+  function createClassificationPicker(group) {
+    const buttons = Array.from(group.querySelectorAll('button'));
+    let selected = '';
+    const select = (value) => {
+      selected = value;
+      buttons.forEach((button) => {
+        const active = button.textContent === value;
+        button.setAttribute('aria-pressed', String(active));
+        ['bg-white', 'text-gray-900', 'shadow-sm'].forEach((name) => button.classList.toggle(name, active));
+        button.classList.toggle('text-gray-600', !active);
+      });
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => select(button.textContent)));
+    return { select, value: () => selected };
+  }
+
   async function wireDishEditor() {
     const details = document.querySelector('[data-purpose="dish-details-card"]');
     const footer = document.querySelector('[data-purpose="form-actions"]');
-    if (!details || !footer) return;
+    const allergenCard = document.querySelector('[data-purpose="allergen-information-card"]');
+    if (!details || !footer || !allergenCard) return;
+    const allergenEditor = createAllergenEditor(allergenCard);
+    const classification = createClassificationPicker(details.querySelector('[data-purpose="classification"]'));
 
     let id = new URLSearchParams(window.location.search).get('id');
     const pageTitle = document.querySelector('[data-purpose="page-header"] h1');
@@ -261,6 +430,8 @@
         if (details.querySelector('textarea')) details.querySelector('textarea').value = dish.description || '';
         if (details.querySelector('select')) details.querySelector('select').value = dish.category;
         details.dataset.imageUrl = dish.imageUrl || '';
+        allergenEditor.load(dish);
+        classification.select(dish.classification);
         if (pageTitle) pageTitle.textContent = dish.name;
         if (breadcrumbTitle) breadcrumbTitle.textContent = 'Edit dish';
       } catch (error) {
@@ -279,10 +450,19 @@
     }
 
     const save = async (published) => {
+      const allergenValues = allergenEditor.values();
+      if (!allergenValues.verificationStatus) {
+        notify('Choose an allergen verification status before saving.');
+        return;
+      }
+      if (!classification.value()) {
+        notify('Choose Vegetarian or Non-vegetarian before saving.');
+        return;
+      }
       const button = published ? footer.querySelector('button:nth-child(2)') : footer.querySelector('button:nth-child(1)');
       setBusy(button, true);
       try {
-        const payload = { ...getDishPayload(details), isAvailable: published };
+        const payload = { ...getDishPayload(details), ...allergenValues, classification: classification.value(), isAvailable: published };
         const dish = await request(id ? `/dishes/${encodeURIComponent(id)}` : '/dishes', {
           method: id ? 'PUT' : 'POST',
           body: JSON.stringify(payload)
@@ -319,6 +499,12 @@
     });
   }
 
+  const STATUS_LABELS = {
+    verified: '✓ Verified by restaurant',
+    incomplete: '! Incomplete information',
+    requires_confirmation: '? Requires confirmation'
+  };
+
   function createDishRow(template, dish) {
     const row = template.cloneNode(true);
     const cells = row.querySelectorAll('td');
@@ -328,7 +514,7 @@
     cells[1].textContent = dish.category;
     cells[2].textContent = `₹${dish.price}`;
     cells[3].textContent = dish.available ? '● Available' : '○ Hidden';
-    cells[4].textContent = dish.verificationStatus === 'verified' ? '✓ Verified by restaurant' : '! Incomplete information';
+    cells[4].textContent = STATUS_LABELS[dish.verificationStatus] || STATUS_LABELS.incomplete;
     const actions = cells[5].querySelector('div');
     actions.innerHTML = '';
     ['Edit', 'Delete'].forEach((label) => {
@@ -389,6 +575,57 @@
     }
   }
 
+  // Replaces the sample rows in a [data-allergen-list] with the dishes that are not verified.
+  // The first two sample rows are reused as the styling for each unverified status.
+  function renderAllergenList(card, dishes) {
+    const list = card?.querySelector('[data-allergen-list]');
+    if (!list || list.children.length < 2) return;
+    const templates = {
+      requires_confirmation: list.children[0].cloneNode(true),
+      incomplete: list.children[1].cloneNode(true)
+    };
+    const unverified = dishes.filter((dish) => dish.verificationStatus !== 'verified');
+    list.innerHTML = '';
+    unverified.forEach((dish) => {
+      const row = (templates[dish.verificationStatus] || templates.incomplete).cloneNode(true);
+      row.querySelector('span').textContent = dish.name;
+      row.querySelector('button')?.addEventListener('click', () => redirectTo(`owner_add_or_edit_dish?id=${encodeURIComponent(dish._id)}`));
+      list.appendChild(row);
+    });
+    const note = card.querySelector('[data-allergen-note]');
+    if (unverified.length) {
+      if (note) note.textContent = `${unverified.length} ${unverified.length === 1 ? 'dish' : 'dishes'} will get the “contact the restaurant” answer until you verify the allergen information.`;
+      return;
+    }
+    const message = dishes.length ? 'No dishes need allergen review.' : 'No dishes on the menu yet.';
+    if (note) {
+      note.textContent = message;
+    } else {
+      const empty = document.createElement('p');
+      empty.className = 'text-xs text-stone-500';
+      empty.textContent = message;
+      list.appendChild(empty);
+    }
+  }
+
+  // Tablet dashboard and AI assistant pages; the desktop dashboard is handled by wireDashboard.
+  async function wireAllergenCards() {
+    const card = document.querySelector('[data-purpose="allergen-information"], [data-purpose="data-completion-status"]');
+    if (!card || !card.querySelector('[data-allergen-list]') || !getToken()) return;
+    try {
+      const { dishes, metrics } = await request('/dashboard');
+      const total = metrics.totalMenuItems;
+      const percentage = total ? Math.round((metrics.verifiedDishes / total) * 100) : 0;
+      const labels = card.querySelectorAll('.justify-between > span');
+      if (card.dataset.purpose === 'allergen-information') labels[0].textContent = `${metrics.verifiedDishes} of ${total} dishes verified by the restaurant`;
+      labels[1].textContent = `${percentage}%`;
+      card.querySelector('[style*="width"]').style.width = `${percentage}%`;
+      renderAllergenList(card, dishes);
+    } catch (error) {
+      notify(error.message);
+    }
+  }
+
   async function wireDashboard() {
     const dashboard = document.querySelector('[data-purpose="main-dashboard-body"]');
     if (!dashboard || !getToken()) return;
@@ -416,6 +653,7 @@
         completeness.querySelector('.text-emerald-700').textContent = `${percentage}%`;
         completeness.querySelector('.bg-emeraldCustom').style.width = `${percentage}%`;
         completeness.querySelector('.flex.justify-between span').textContent = `${metrics.verifiedDishes} of ${total} dishes verified by the restaurant`;
+        renderAllergenList(completeness, result.dishes);
       }
     } catch (error) {
       notify(error.message);
@@ -446,15 +684,6 @@
     });
   }
 
-  function restaurantQuery() {
-    try {
-      const restaurant = JSON.parse(localStorage.getItem('regalDiningRestaurant') || 'null');
-      return restaurant && restaurant._id ? `?restaurantId=${encodeURIComponent(restaurant._id)}` : '';
-    } catch {
-      return '';
-    }
-  }
-
   function createCustomerDishCard(dish) {
     const card = document.createElement('article');
     card.className = 'dish-card bg-surface-container-lowest rounded-xl p-space-md flex gap-space-md shadow-sm transition-transform active:scale-[0.99]';
@@ -481,27 +710,6 @@
     if (!list) return;
 
     const attachMenuInteractions = () => {
-      const search = document.querySelector('#dish-search');
-      const clear = document.querySelector('#clear-search');
-      const filter = () => {
-        const query = (search?.value || '').trim().toLowerCase();
-        list.querySelectorAll('.dish-card').forEach((card) => {
-          const text = (card.dataset.name || card.textContent || '').toLowerCase();
-          card.classList.toggle('hidden', Boolean(query) && !text.includes(query));
-        });
-        if (clear) clear.classList.toggle('hidden', !query);
-      };
-      search?.addEventListener('input', filter);
-      clear?.addEventListener('click', () => { search.value = ''; filter(); search.focus(); });
-
-      document.querySelectorAll('.category-pill').forEach((pill) => pill.addEventListener('click', () => {
-        const category = (pill.dataset.category || pill.textContent || 'all').trim().toLowerCase();
-        list.querySelectorAll('.dish-card').forEach((card) => {
-          const cardCat = (card.dataset.category || '').toLowerCase();
-          card.classList.toggle('hidden', category !== 'all' && cardCat && cardCat !== category);
-        });
-      }));
-
       list.querySelectorAll('.dish-card').forEach((card) => {
         card.style.cursor = 'pointer';
         card.addEventListener('click', () => {
@@ -520,15 +728,203 @@
     };
 
     try {
-      const result = await request(`/public/menu${restaurantQuery()}`);
-      if (result && Array.isArray(result.dishes) && result.dishes.length) {
-        list.innerHTML = '';
-        result.dishes.forEach((dish) => list.appendChild(createCustomerDishCard(dish)));
-      }
+      const result = await request(`/public/menu`);
+      if (result.dishes.length) list.replaceChildren(...result.dishes.map(createCustomerDishCard));
+      else document.querySelector('#menu-message').textContent = 'No dishes on the menu yet.';
     } catch {
-      // Keep static menu cards when backend is offline or unauthenticated.
+      // Never show sample dishes: their allergens could be mistaken for the real menu.
+      document.querySelector('#menu-message').textContent = MENU_ERROR;
+      return;
     }
     attachMenuInteractions();
+  }
+
+  async function wireDishDetails() {
+    const content = document.querySelector('#dish-content');
+    if (!content) return;
+    const message = document.querySelector('#dish-message');
+    const name = new URLSearchParams(window.location.search).get('dish');
+    if (!name) {
+      message.textContent = 'Choose a dish from the menu to see its details.';
+      return;
+    }
+    const setText = (id, text) => { document.querySelector(id).textContent = text; };
+    const fillChips = (id, items, className, emptyText) => {
+      const box = document.querySelector(id);
+      box.textContent = items.length ? '' : emptyText;
+      items.forEach((item) => {
+        const chip = document.createElement('span');
+        chip.className = `px-3 py-1 rounded-full ${className}`;
+        chip.textContent = item;
+        box.appendChild(chip);
+      });
+    };
+
+    try {
+      const { dish } = await request(`/public/dishes/${encodeURIComponent(name)}`);
+      const verified = dish.verificationStatus === 'verified';
+      const nonVeg = dish.classification === 'Non-vegetarian';
+      document.title = `${dish.name} - Dish Details`;
+      setText('#dish-name', dish.name);
+      setText('#dish-price', `₹${dish.price}`);
+      setText('#dish-classification', dish.classification);
+      document.querySelector('#dish-classification-dot').classList.add(nonVeg ? 'bg-error' : 'bg-secondary');
+      setText('#dish-category', dish.category);
+      setText('#dish-description', dish.description || '');
+
+      const status = document.querySelector('#dish-status');
+      status.textContent = STATUS_LABELS[dish.verificationStatus] || STATUS_LABELS.incomplete;
+      status.className = `px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold ${verified ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container'}`;
+      document.querySelector('#dish-unverified').classList.toggle('hidden', verified);
+      fillChips('#dish-allergens', dish.allergens || [], 'bg-error-container text-on-error-container font-semibold',
+        verified ? 'None listed by the restaurant' : 'Not confirmed');
+      fillChips('#dish-ingredients', dish.ingredients || [], 'bg-surface-container text-on-surface', 'Not listed. Please ask the restaurant.');
+      setText('#dish-preparation', dish.preparationNotes || 'No preparation notes provided.');
+      setText('#dish-spice', `Spice level: ${dish.spiceLevel}`);
+
+      if (dish.imageUrl) {
+        const image = document.querySelector('#dish-image');
+        image.querySelector('img').src = dish.imageUrl;
+        image.querySelector('img').alt = dish.name;
+        image.classList.remove('hidden');
+      }
+      message.classList.add('hidden');
+      content.classList.replace('hidden', 'flex');
+    } catch {
+      // Never fall back to sample details: they could be mistaken for this dish's allergens.
+      message.textContent = `We couldn't load the details for ${name}. Please contact the restaurant about allergens before ordering.`;
+    }
+  }
+
+  const MENU_ERROR = "We couldn't load the menu. Please ask the restaurant for dishes and allergen information.";
+
+  function dishDetailsPath(dish) {
+    return `dish_details_paneer_tikka?dish=${encodeURIComponent(dish.name)}`;
+  }
+
+  function createTabletDishCard(dish) {
+    const badges = {
+      verified: 'bg-[#E2F2E5] border-[#BDE0C3] text-[#1E6835]',
+      incomplete: 'bg-[#FEF4DC] border-[#F1D79E] text-[#7C4910]',
+      requires_confirmation: 'bg-[#FCE6E8] border-[#F6C0C5] text-[#9A2131]'
+    };
+    const status = badges[dish.verificationStatus] ? dish.verificationStatus : 'incomplete';
+    const card = document.createElement('article');
+    card.className = 'bg-white rounded-2xl border border-[#DECFC0] overflow-hidden flex flex-col shadow-sm cursor-pointer';
+    card.innerHTML = `<div class="h-44 bg-[#E8D9C8] w-full" data-field="image"></div>
+      <div class="p-5 flex flex-col flex-1">
+      <div class="flex justify-between items-start mb-1"><h2 class="text-[19px] font-semibold text-gray-900 leading-snug"></h2><span class="text-[19px] font-bold text-[#561B2E] ml-2" data-field="price"></span></div>
+      <p class="text-[13px] text-gray-500 mb-1 font-normal" data-field="classification"></p>
+      <p class="text-[13.5px] text-gray-600 mb-2 leading-tight" data-field="ingredients"></p>
+      <p class="text-[13.5px] font-semibold text-gray-800 mb-3.5" data-field="allergens"></p>
+      <div class="mt-auto"><span class="inline-flex items-center px-3 py-1 rounded-md border text-[12.5px] font-medium ${badges[status]}" data-field="status"></span></div></div>`;
+    const field = (name) => card.querySelector(`[data-field="${name}"]`);
+    const allergens = dish.allergens || [];
+    card.querySelector('h2').textContent = dish.name;
+    field('price').textContent = `₹${dish.price}`;
+    field('classification').textContent = dish.classification;
+    field('ingredients').textContent = (dish.ingredients || []).join(', ') || dish.description || '';
+    if (allergens.length) field('allergens').textContent = `Contains: ${allergens.join(', ')}`;
+    else field('allergens').textContent = status === 'verified' ? 'No allergens listed by the restaurant' : 'Allergens not confirmed';
+    field('status').textContent = STATUS_LABELS[status];
+    if (dish.imageUrl) {
+      const image = document.createElement('img');
+      image.className = 'w-full h-full object-cover';
+      image.alt = dish.name;
+      image.src = dish.imageUrl;
+      field('image').appendChild(image);
+    }
+    card.addEventListener('click', () => redirectTo(dishDetailsPath(dish)));
+    return card;
+  }
+
+  async function wireTabletMenu() {
+    const grid = document.querySelector('#tablet-dishes');
+    if (!grid) return;
+    const message = document.querySelector('#tablet-message');
+    const search = document.querySelector('#tablet-search');
+    const bar = document.querySelector('#tablet-categories');
+    let dishes;
+    try {
+      ({ dishes } = await request(`/public/menu`));
+    } catch {
+      message.textContent = MENU_ERROR;
+      return;
+    }
+
+    let category = 'All';
+    const render = () => {
+      const query = search.value.trim().toLowerCase();
+      const visible = dishes.filter((dish) => (category === 'All' || dish.category === category)
+        && [dish.name, dish.description, ...(dish.ingredients || [])].join(' ').toLowerCase().includes(query));
+      grid.replaceChildren(...visible.map(createTabletDishCard));
+      message.textContent = visible.length ? '' : 'No dishes found.';
+      bar.querySelectorAll('button').forEach((button) => {
+        const selected = button.textContent === category;
+        button.setAttribute('aria-selected', String(selected));
+        button.className = `px-5 h-11 rounded-full text-[15px] font-medium flex items-center justify-center shadow-sm transition-colors ${selected
+          ? 'bg-[#561B2E] text-white hover:bg-[#431423]'
+          : 'bg-white border border-[#D8CCBD] text-[#332A24] hover:bg-stone-50'}`;
+      });
+    };
+    ['All', ...new Set(dishes.map((dish) => dish.category))].forEach((name) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('role', 'tab');
+      button.textContent = name;
+      button.addEventListener('click', () => { category = name; render(); });
+      bar.appendChild(button);
+    });
+    search.addEventListener('input', render);
+    render();
+  }
+
+  // An unverified dish never passes: a missing allergen there may just not be recorded yet.
+  function hasNoListedNuts(dish) {
+    const nuts = /nut|almond|cashew|pistachio|pecan|praline|marzipan/i;
+    return dish.verificationStatus === 'verified'
+      && ![dish.name, dish.description, dish.preparationNotes, ...(dish.allergens || []), ...(dish.ingredients || [])].some((text) => nuts.test((text || '').replace(/nut[\s-]?free/gi, '')));
+  }
+
+  async function wireChefPicks() {
+    const list = document.querySelector('#picks-list');
+    if (!list) return;
+    const message = document.querySelector('#picks-message');
+    let dishes;
+    try {
+      ({ dishes } = await request(`/public/menu`));
+    } catch {
+      message.textContent = MENU_ERROR;
+      return;
+    }
+
+    const filters = {
+      all: () => true,
+      veg: (dish) => dish.classification === 'Vegetarian',
+      'nut-free': hasNoListedNuts,
+      mild: (dish) => ['Mild', 'Not applicable'].includes(dish.spiceLevel)
+    };
+    const chips = document.querySelectorAll('.filter-chip');
+    const render = (category) => {
+      const visible = dishes.filter(filters[category]);
+      list.replaceChildren(...visible.map((dish) => {
+        const card = createCustomerDishCard(dish);
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => redirectTo(dishDetailsPath(dish)));
+        return card;
+      }));
+      if (!visible.length) message.textContent = 'No dishes match this filter.';
+      else message.textContent = category === 'nut-free'
+        ? 'Verified dishes with no nuts listed. This is not a nut-free guarantee: if you have a nut allergy, confirm with the restaurant.'
+        : '';
+      chips.forEach((chip) => {
+        const selected = chip.dataset.category === category;
+        ['bg-primary', 'text-on-primary', 'shadow-sm'].forEach((name) => chip.classList.toggle(name, selected));
+        ['bg-surface-container-high', 'text-on-surface-variant', 'hover:bg-surface-variant'].forEach((name) => chip.classList.toggle(name, !selected));
+      });
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => render(chip.dataset.category)));
+    render('all');
   }
 
   function addRecommendationControls(main) {
@@ -542,7 +938,7 @@
     controls.querySelector('#recommendation-submit').addEventListener('click', async () => {
       const budget = Number(controls.querySelector('#recommendation-budget').value);
       try {
-        const result = await request(`/recommendations?budget=${encodeURIComponent(budget)}${restaurantQuery() ? `&${restaurantQuery().slice(1)}` : ''}`);
+        const result = await request(`/recommendations?budget=${encodeURIComponent(budget)}`);
         const output = controls.querySelector('#recommendation-results');
         output.innerHTML = '';
         result.dishes.forEach((dish) => {
@@ -589,7 +985,6 @@
       if (search) params.set('search', search);
       if (mood) params.set('mood', mood);
       if (climate) params.set('climate', climate);
-      if (restaurantQuery()) params.set('restaurantId', new URLSearchParams(restaurantQuery().slice(1)).get('restaurantId'));
       const result = await request(`/music/songs?${params.toString()}`);
       const output = controls.querySelector('#music-results');
       output.innerHTML = '';
@@ -623,8 +1018,7 @@
             artist: form.querySelector('#artistName').value.trim(),
             note: form.querySelector('#note').value.trim(),
             mood: controls.querySelector('#music-mood').value.trim(),
-            climate: controls.querySelector('#music-climate').value.trim(),
-            restaurantId: new URLSearchParams(restaurantQuery().slice(1)).get('restaurantId')
+            climate: controls.querySelector('#music-climate').value.trim()
           })
         });
       } catch {
@@ -715,21 +1109,19 @@
 
       case 'dish_details_paneer_tikka':
         wireButtonByText('arrow_back', 'digital_menu', true);
-        wireButtonByText('Ask the assistant about this dish', 'ai_allergy_assistant', false);
+        {
+          const dish = new URLSearchParams(window.location.search).get('dish');
+          wireButtonByText('Ask the assistant about this dish', `ai_allergy_assistant${dish ? `?dish=${encodeURIComponent(dish)}` : ''}`, false);
+        }
         break;
 
       case 'food_recommendations':
-        wireButtonByText('View Pairing Details', 'dish_details_paneer_tikka', false);
         wireButtonByText('Explore', 'dish_details_paneer_tikka', true);
         break;
 
       case 'customer_rewards':
         wireButtonByText('Post', 'customer_post_a_reel', true);
         wireButtonByText('Play', 'menu_trivia_start', true);
-        break;
-
-      case 'customer_post_a_reel':
-        wireButtonByText('Submit for approval', 'customer_rewards', false);
         break;
 
       case 'menu_trivia_start':
@@ -748,13 +1140,6 @@
       case 'customer_song_suggestion_sent':
         wireButtonByText('Back to requests', 'customer_song_requests', true);
         wireButtonByText('Back to menu', 'digital_menu', true);
-        break;
-
-      case 'tablet_customer_menu':
-        document.querySelectorAll('article, [data-purpose="dish-card"]').forEach((card) => {
-          card.style.cursor = 'pointer';
-          card.addEventListener('click', () => redirectTo('dish_details_paneer_tikka'));
-        });
         break;
 
       case 'owner_dashboard':
@@ -783,8 +1168,8 @@
         break;
 
       case 'owner_brand_customization_studio':
-        wireButtonByText('Browse menu', 'digital_menu', true);
-        wireButtonByText('Ask about allergens', 'ai_allergy_assistant', true);
+        bindButtonAction('Browse menu', () => previewAsCustomer('digital_menu'), true);
+        bindButtonAction('Ask about allergens', () => previewAsCustomer('ai_allergy_assistant'), true);
         break;
 
       case 'owner_subscription_and_billing':
@@ -825,6 +1210,141 @@
         btn.addEventListener('click', (e) => handler(e, btn));
       }
     });
+  }
+
+  const PRIMARY_BUTTON = 'px-4 py-1.5 bg-burgundy hover:bg-burgundy-hover text-white text-xs font-semibold rounded-md transition shadow-sm';
+  const OUTLINE_BUTTON = 'px-4 py-1.5 border border-burgundy text-burgundy hover:bg-red-50 text-xs font-semibold rounded-md transition';
+
+  // One row per saved record. Each button acts on the record its own row was built from.
+  function createApprovalRow(title, details, actions, reload) {
+    const row = document.createElement('div');
+    row.className = 'p-4 rounded-xl border border-stone-200/90 flex items-center justify-between gap-3';
+    row.innerHTML = '<div class="min-w-0"><h4 class="font-bold text-sm text-gray-900 break-words"></h4></div><div class="flex items-center space-x-2 shrink-0"></div>';
+    row.querySelector('h4').textContent = title;
+    details.filter(Boolean).forEach((text) => {
+      const line = document.createElement('p');
+      line.className = 'text-xs text-stone-500 mt-0.5 break-words';
+      line.textContent = text;
+      row.firstElementChild.appendChild(line);
+    });
+    actions.forEach(({ label, className, run }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.textContent = label;
+      button.addEventListener('click', async () => {
+        const buttons = row.querySelectorAll('button');
+        buttons.forEach((item) => { item.disabled = true; });
+        try {
+          const message = await run();
+          if (message) notify(message);
+        } catch (error) {
+          notify(error.message);
+        }
+        buttons.forEach((item) => { item.disabled = false; });
+        await reload();
+      });
+      row.lastElementChild.appendChild(button);
+    });
+    return row;
+  }
+
+  function fillApprovalList(list, rows, emptyText) {
+    if (rows.length) list.replaceChildren(...rows);
+    else list.textContent = emptyText;
+  }
+
+  async function wireSongApprovals() {
+    const pendingList = document.querySelector('#pending-songs');
+    const approvedList = document.querySelector('#approved-songs');
+    const count = document.querySelector('#pending-song-count');
+    const setStatus = (song, status) => async () => {
+      await request(`/music/requests/${song._id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      return `"${song.title}" marked ${status}.`;
+    };
+    const load = async () => {
+      let songs;
+      try {
+        songs = await request('/music/requests');
+      } catch {
+        count.textContent = '';
+        pendingList.textContent = 'Could not load song requests.';
+        approvedList.textContent = 'Could not load the queue.';
+        return;
+      }
+      const pending = songs.filter((song) => song.status === 'pending');
+      const approved = songs.filter((song) => song.status === 'approved').sort((a, b) => b.votes - a.votes);
+      count.textContent = `${pending.length} waiting`;
+      fillApprovalList(pendingList, pending.map((song) => createApprovalRow(song.title, [song.artist, song.table, song.note && `Note: ${song.note}`], [
+        { label: 'Approve', className: PRIMARY_BUTTON, run: setStatus(song, 'approved') },
+        { label: 'Decline', className: OUTLINE_BUTTON, run: setStatus(song, 'rejected') }
+      ], load)), 'No song requests are waiting.');
+      fillApprovalList(approvedList, approved.map((song) => createApprovalRow(song.title, [song.artist, `${song.votes} ${song.votes === 1 ? 'vote' : 'votes'}`], [
+        { label: 'Mark played', className: OUTLINE_BUTTON, run: setStatus(song, 'played') },
+        {
+          label: 'Remove',
+          className: OUTLINE_BUTTON,
+          run: async () => {
+            if (!window.confirm(`Remove "${song.title}"? This cannot be undone.`)) return '';
+            await request(`/music/requests/${song._id}`, { method: 'DELETE' });
+            return `"${song.title}" removed.`;
+          }
+        }
+      ], load)), 'No approved songs in the queue.');
+    };
+    await load();
+  }
+
+  async function wireReelApprovals() {
+    const list = document.querySelector('#pending-reels');
+    const count = document.querySelector('#pending-reel-count');
+    const setStatus = (reel, status) => async () => {
+      const updated = await request(`/reels/${reel._id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      return status === 'approved' ? `Reel approved (+${updated.pointsAwarded} points).` : 'Reel rejected.';
+    };
+    const load = async () => {
+      let reels;
+      try {
+        reels = await request('/reels');
+      } catch {
+        count.textContent = '';
+        list.textContent = 'Could not load reels.';
+        return;
+      }
+      const pending = reels.filter((reel) => reel.status === 'pending');
+      count.textContent = `${pending.length} waiting`;
+      fillApprovalList(list, pending.map((reel) => createApprovalRow(reel.dishName, [reel.caption, `Sent ${new Date(reel.createdAt).toLocaleString()}`], [
+        { label: 'Approve', className: PRIMARY_BUTTON, run: setStatus(reel, 'approved') },
+        { label: 'Reject', className: OUTLINE_BUTTON, run: setStatus(reel, 'rejected') }
+      ], load)), 'No reels are waiting for approval.');
+    };
+    await load();
+  }
+
+  async function wireReelDishes(onSelect) {
+    const list = document.querySelector('#reel-dishes');
+    let dishes;
+    try {
+      ({ dishes } = await request('/public/menu'));
+    } catch {
+      list.textContent = "We couldn't load the dishes. Please try again.";
+      return;
+    }
+    const render = (selected) => {
+      list.replaceChildren(...dishes.map(({ name }) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(name === selected));
+        button.className = `px-4 py-1.5 rounded-full text-[12.5px] font-semibold border shadow-sm transition-colors ${name === selected
+          ? 'bg-brand-burgundy text-white border-brand-burgundy'
+          : 'bg-white text-[#221f20] border-brand-tagBorder active:bg-neutral-50'}`;
+        button.textContent = name;
+        button.addEventListener('click', () => { onSelect(name); render(name); });
+        return button;
+      }));
+    };
+    if (dishes.length) render('');
+    else list.textContent = 'No dishes on the menu yet.';
   }
 
   function wireRemainingModules() {
@@ -927,43 +1447,11 @@
           } catch (err) { notify(err.message); }
         }, true);
       });
-      request('/reels').then((reels) => {
-        if (!Array.isArray(reels) || !reels.length) return;
-        document.querySelectorAll('button').forEach((btn, idx) => {
-          const txt = btn.textContent.trim();
-          const reel = reels[Math.floor(idx / 2) % reels.length];
-          if (txt.includes('Approve')) {
-            btn.addEventListener('click', () => request(`/reels/${reel._id}`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }) }).then(() => notify('Reel approved (+5 points).')).catch((e) => notify(e.message)));
-          } else if (txt === 'Reject') {
-            btn.addEventListener('click', () => request(`/reels/${reel._id}`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) }).then(() => notify('Reel rejected.')).catch((e) => notify(e.message)));
-          }
-        });
-      }).catch(() => {});
+      wireReelApprovals();
     }
 
     if (folder === 'owner_music_requests' && getToken()) {
-      request('/music/requests').then((requests) => {
-        if (!Array.isArray(requests) || !requests.length) return;
-        let idx = 0;
-        document.querySelectorAll('button').forEach((btn) => {
-          const txt = btn.textContent.trim();
-          if (!['Approve', 'Decline', 'Mark played', 'Remove'].includes(txt)) return;
-          const reqItem = requests[idx % requests.length];
-          idx += 1;
-          btn.addEventListener('click', async () => {
-            try {
-              if (txt === 'Remove') {
-                await request(`/music/requests/${reqItem._id}`, { method: 'DELETE' });
-                notify('Song request removed.');
-              } else {
-                const status = txt === 'Approve' ? 'approved' : txt === 'Decline' ? 'rejected' : 'played';
-                await request(`/music/requests/${reqItem._id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
-                notify(`Song request marked ${status}.`);
-              }
-            } catch (err) { notify(err.message); }
-          });
-        });
-      }).catch(() => {});
+      wireSongApprovals();
     }
 
     if (folder === 'owner_analytics' && getToken()) {
@@ -1025,33 +1513,25 @@
       }).catch(() => {});
     }
 
-    if (folder === 'ai_allergy_assistant' || folder === 'dish_details_paneer_tikka') {
-      const dishName = new URLSearchParams(window.location.search).get('dish') || 'Paneer Tikka';
-      const askAssistant = async (question) => {
-        if (!question) return;
-        try {
-          const res = await request('/public/allergy-assistant', {
-            method: 'POST',
-            body: JSON.stringify({ question, dishName })
-          });
-          notify(res.answer);
-        } catch {}
-      };
-      document.querySelectorAll('button').forEach((btn) => {
-        const txt = btn.textContent.trim();
-        if (txt.includes('spicy') || txt.includes('Ingredients') || txt.includes('nuts') || txt.includes('Gluten') || txt.includes('vegan')) {
-          btn.addEventListener('click', () => askAssistant(txt));
-        }
+    if (folder === 'ai_allergy_assistant') {
+      const dishName = new URLSearchParams(window.location.search).get('dish') || undefined;
+      window.askAllergyAssistant = (question) => request('/public/allergy-assistant', {
+        method: 'POST',
+        body: JSON.stringify({ question, dishName })
       });
+      const dishLabel = document.querySelector('#assistant-dish');
+      if (dishLabel && dishName) dishLabel.textContent = dishName;
     }
 
     if (folder === 'customer_post_a_reel') {
-      let selectedDish = 'Paneer Tikka';
-      ['Mango Lassi', 'Paneer Tikka', 'Garlic Naan', 'Butter Chicken', 'Rose Milk'].forEach((d) => {
-        bindButtonAction(d, () => { selectedDish = d; }, true);
-      });
+      let selectedDish = '';
+      wireReelDishes((name) => { selectedDish = name; });
       bindButtonAction('Submit for approval', async (e) => {
         e.preventDefault();
+        if (!selectedDish) {
+          notify('Choose the dish in your video.');
+          return;
+        }
         try {
           await request('/reels', {
             method: 'POST',
@@ -1064,15 +1544,27 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    if (isCustomerPage()) {
+      saveScannedCode();
+      if (!sessionStorage.getItem(TABLE_KEY)) {
+        showScanMessage();
+        return;
+      }
+      wireVisitDetails();
+    }
     if (requireOwnerSession()) {
       wireLogin();
       wireRestaurantForms();
       wireDishEditor();
       wireMenuManagement();
       wireDashboard();
+      wireAllergenCards();
       wireOwnerProfile();
     }
     wirePublicMenu();
+    wireDishDetails();
+    wireTabletMenu();
+    wireChefPicks();
     wireRecommendations();
     wireMusic();
     wireGames();

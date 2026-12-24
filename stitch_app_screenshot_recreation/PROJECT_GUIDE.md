@@ -134,10 +134,13 @@ Base URL: `http://localhost:5000/api`
 | | `PUT` | `/dishes/:id` | Bearer | Update a dish |
 | | `DELETE` | `/dishes/:id` | Bearer | Delete a dish |
 | **Dashboard** | `GET` | `/dashboard` | Bearer | Load restaurant, dishes, and live menu metrics |
-| **Public Menu** | `GET` | `/public/menu` | Public | Customer-facing menu (supports `?restaurantId=`) |
+| **Public Menu** | `GET` | `/public/menu` | Public | Customer-facing menu for the scanned table |
 | **Recommendations** | `GET` | `/recommendations` | Public | Budget-based dish & combo suggestions (`?budget=`) |
 | **Music** | `GET` | `/music/songs` | Public | Search songs by query, mood, or climate |
 | | `POST` | `/music/requests` | Public | Submit a customer song request |
+
+### Customer requests and QR codes
+Each QR location has its own random code, printed as `<site>/q/<code>`. Opening it stores the code for that browser tab, and every customer request sends it in the `X-Table-Code` header. That code alone selects the restaurant: without an active one, customer endpoints answer `404` with `code: "SCAN_REQUIRED"`. Run `npm run qr-links` to print the links (it also replaces old short codes); add `-- https://your-site` for the live address.
 
 ---
 

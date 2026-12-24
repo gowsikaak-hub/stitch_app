@@ -3,7 +3,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Green Leaf Kitchen - Post a Reel</title>
+<title>Post a Reel</title>
 <!-- Tailwind CSS CDN with plugins -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <!-- Google Fonts: Playfair Display & Inter -->
@@ -56,7 +56,7 @@
 <header class="bg-brand-burgundyDark text-white pt-9 pb-6 px-6 relative" data-purpose="screen-header">
 <!-- Breadcrumb / Location info -->
 <div class="text-[12.5px] font-medium text-[#c99577] tracking-wide mb-1.5 opacity-90">
-        Green Leaf Kitchen Â Â·Â  Table 12
+        <span data-visit="place"></span>
       </div>
 <!-- Screen Heading -->
 <h1 class="text-[31px] font-bold font-serif leading-tight text-white mb-1.5 tracking-tight">
@@ -96,25 +96,7 @@
           Which dish is this?
         </h2>
 <!-- Tags cloud -->
-<div class="flex flex-wrap gap-2 items-center">
-<!-- Active tag -->
-<button class="px-4 py-1.5 rounded-full text-[12.5px] font-semibold bg-brand-burgundy text-white shadow-sm border border-brand-burgundy transition-colors" type="button">
-            Mango Lassi
-          </button>
-<!-- Inactive tags -->
-<button class="px-4 py-1.5 rounded-full text-[12.5px] font-semibold bg-white text-[#221f20] border border-brand-tagBorder shadow-sm active:bg-neutral-50 transition-colors" type="button">
-            Paneer Tikka
-          </button>
-<button class="px-4 py-1.5 rounded-full text-[12.5px] font-semibold bg-white text-[#221f20] border border-brand-tagBorder shadow-sm active:bg-neutral-50 transition-colors" type="button">
-            Garlic Naan
-          </button>
-<button class="px-4 py-1.5 rounded-full text-[12.5px] font-semibold bg-white text-[#221f20] border border-brand-tagBorder shadow-sm active:bg-neutral-50 transition-colors" type="button">
-            Butter Chicken
-          </button>
-<button class="px-4 py-1.5 rounded-full text-[12.5px] font-semibold bg-white text-[#221f20] border border-brand-tagBorder shadow-sm active:bg-neutral-50 transition-colors" type="button">
-            Rose Milk
-          </button>
-</div>
+<div class="flex flex-wrap gap-2 items-center text-[13px]" id="reel-dishes">Loading dishes...</div>
 </section>
 <!-- END: Dish Selector Section -->
 <!-- BEGIN: Caption Input Section -->
@@ -150,11 +132,11 @@
 <div class="px-2.5 py-1 bg-brand-statusBrownBg border border-brand-statusBrownBorder text-brand-statusBrown rounded-md flex-1 text-center shadow-xs">
           1 Under review
         </div>
-<span class="px-1.5 text-neutral-400 font-normal">â€º</span>
+<span class="px-1.5 text-neutral-400 font-normal">›</span>
 <div class="px-2 py-1 bg-brand-statusGreenBg border border-brand-statusGreenBorder text-brand-statusGreen rounded-md flex-1 text-center shadow-xs">
           2 Approved
         </div>
-<span class="px-1.5 text-neutral-400 font-normal">â€º</span>
+<span class="px-1.5 text-neutral-400 font-normal">›</span>
 <div class="px-2 py-1 bg-brand-statusBrownBg border border-brand-statusBrownBorder text-brand-statusBrown rounded-md flex-1 text-center shadow-xs">
           3 Points added
         </div>

@@ -30,6 +30,7 @@ Demo login: `owner@test.com` / `Test@1234`.
 - `GET /api/dishes/:id` - view one dish
 - `PUT /api/dishes/:id` - edit a dish
 - `DELETE /api/dishes/:id` - delete a dish
+- `GET /api/admin/overview` and `PATCH /api/setup/:id` - administrators only; grant access with `npm run make-admin -- someone@example.com`
 - `GET /api/dashboard` - load restaurant, dishes, and live menu metrics
 
 All dish and restaurant endpoints require a bearer token. JSON bodies are validated and passwords are hashed with bcrypt.

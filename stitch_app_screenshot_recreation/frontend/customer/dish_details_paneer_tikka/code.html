@@ -7,61 +7,45 @@
     }
   </style>
   </head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Navigate back to previous screen" class="w-11 h-11 flex items-center justify-center -ml-2 text-primary hover:text-primary-container transition-colors" onclick="window.history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-primary">Dish Details</h1></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 bg-surface"><div class="flex flex-col w-full pb-safe">
-<div class="relative w-full aspect-[4/3] max-h-72 bg-surface-container-high overflow-hidden shadow-sm">
-<img class="w-full h-full object-cover" data-alt="Exquisitely plated skewers of charred Paneer Tikka cubes with charred red and yellow bell peppers and charred onions, dusted with aromatic chaat masala, garnished with fresh cilantro and micro herbs, served on a warm artisanal ceramic platter in an upscale luxury dining setting with soft, warm amber ambient lighting and burgundy accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNWZXUenigq-KCCiEhGnCiR63a88ogYP4phF8ax3tw6w8teAnd6cGTcrPef3egGzPJkjldEnjLAkXM9_UmPDBSp0b1C4Qz3YN9jCzYAO4RrpOhU2sbsfypHTXKkdLmuyrQ_WzFNiMyHhOJl1jKkQ7KKuSom4Ow8eXNsC9Epex18z_jemyXCetgeEpuzMm-4wCBb8WlLus5PQZFlKFhfFaPP5uotwfPzSc8UfId2DfzS_SWSDtkj6vQ"/>
+<p class="px-margin pt-5 font-body-md text-body-md text-on-surface-variant" id="dish-message" role="status">Loading dish details...</p>
+<div class="hidden relative w-full aspect-[4/3] max-h-72 bg-surface-container-high overflow-hidden shadow-sm" id="dish-image">
+<img alt="" class="w-full h-full object-cover"/>
 <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-primary/10 pointer-events-none"></div>
-<div class="absolute bottom-3 left-4 px-3 py-1 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-sm flex items-center gap-1.5">
-<span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
-<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">Chef's Signature</span>
-</div>
 </div>
 <div class="px-margin pt-5 pb-8 flex flex-col gap-5">
+<!-- Filled from the restaurant's saved dish by wireDishDetails in frontend-api.js -->
+<div class="hidden flex-col gap-5" id="dish-content">
 <div class="flex flex-col gap-2">
 <div class="flex items-baseline justify-between gap-3">
-<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Paneer Tikka</h2>
-<span class="font-headline-md-mobile text-headline-md-mobile text-primary-container font-bold">â‚¹320</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight" id="dish-name"></h2>
+<span class="font-headline-md-mobile text-headline-md-mobile text-primary-container font-bold" id="dish-price"></span>
 </div>
 <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
-<div class="flex items-center gap-1 text-secondary font-medium">
-<span class="w-2 h-2 rounded-full bg-secondary"></span>
-<span>Vegetarian</span>
+<div class="flex items-center gap-1 font-medium">
+<span class="w-2 h-2 rounded-full" id="dish-classification-dot"></span>
+<span id="dish-classification"></span>
 </div>
-<span class="text-outline-variant">â€¢</span>
-<span class="text-on-surface-variant">Starters</span>
+<span class="text-outline-variant">•</span>
+<span id="dish-category"></span>
 </div>
-<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
-        Cubes of paneer marinated in spiced yogurt and grilled to gentle smoky perfection in a traditional clay tandoor.
-      </p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed" id="dish-description"></p>
 </div>
-<!-- Card 1: Ingredients -->
-<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
-<div class="flex items-center gap-2 text-on-surface">
-<span class="material-symbols-outlined text-secondary text-[20px]">eco</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Ingredients</h3>
-</div>
-<div class="flex flex-wrap gap-2 pt-1">
-<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-md text-body-md">Paneer</span>
-<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-md text-body-md">Yogurt</span>
-<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-md text-body-md">Bell pepper</span>
-<span class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-body-md text-body-md">Spices</span>
-</div>
-</div>
-<!-- Card 2: Allergen information -->
+<!-- Card 1: Allergen information -->
 <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3.5">
-<div class="flex items-center justify-between">
+<div class="flex flex-wrap items-center justify-between gap-2">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary-container text-[20px]">verified_user</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]">health_and_safety</span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">Allergen information</h3>
 </div>
-<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
-<span class="text-[12px]">âœ“</span>
-<span>Verified by restaurant</span>
+<span id="dish-status"></span>
 </div>
-</div>
+<p class="hidden rounded-lg p-3 bg-error-container text-on-error-container font-body-md text-body-md font-semibold" id="dish-unverified">
+          The restaurant has not verified this dish's allergen information. Please contact the restaurant before ordering.
+        </p>
 <div class="flex flex-col gap-1.5">
-<div class="flex items-center gap-2">
+<div class="flex flex-wrap items-center gap-2">
 <span class="font-body-md text-body-md font-semibold text-on-surface">Listed allergens:</span>
-<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-md text-label-md font-semibold">Milk</span>
+<span class="flex flex-wrap gap-2 font-body-md text-body-md text-on-surface-variant" id="dish-allergens"></span>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant">
           Cross-contact information: not provided by the restaurant.
@@ -74,131 +58,36 @@
         </p>
 </div>
 </div>
+<!-- Card 2: Ingredients -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">eco</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ingredients</h3>
+</div>
+<div class="flex flex-wrap gap-2 pt-1 font-body-md text-body-md text-on-surface-variant" id="dish-ingredients"></div>
+</div>
 <!-- Card 3: Preparation -->
 <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-primary-container text-[20px]">outdoor_grill</span>
 <h3 class="font-headline-sm text-headline-sm text-on-surface">Preparation</h3>
 </div>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-        Marinated for 12 hours and cooked in a clay oven. Provided by the restaurant.
-      </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="dish-preparation"></p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="dish-spice"></p>
 </div>
-<!-- Chef Sommelier Pairings Note -->
-<div class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between gap-3 shadow-sm">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-on-primary-fixed text-[20px]">wine_bar</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md text-primary font-bold">Sommelier recommendation</span>
-<span class="font-body-md text-body-md text-on-surface-variant">Pairs with dry Riesling or crisp Pinot Grigio</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-outline text-[20px]">chevron_right</span>
 </div>
 <!-- Action Buttons -->
 <div class="flex flex-col gap-3 pt-2">
-<button class="w-full py-3.5 px-5 rounded-xl bg-primary-container text-on-primary font-headline-sm text-[16px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all" id="btn-ask-assistant">
+<button class="w-full py-3.5 px-5 rounded-xl bg-primary-container text-on-primary font-headline-sm text-[16px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all" id="btn-ask-assistant" type="button">
 <span class="material-symbols-outlined text-[20px]">forum</span>
 <span>Ask the assistant about this dish</span>
 </button>
-<button class="w-full py-3.5 px-5 rounded-xl bg-surface-container-lowest text-primary-container font-headline-sm text-[16px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all hover:bg-surface-container-low" id="btn-contact-restaurant">
+<a class="hidden w-full py-3.5 px-5 rounded-xl bg-surface-container-lowest text-primary-container font-headline-sm text-[16px] font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-all hover:bg-surface-container-low" data-call-restaurant>
 <span class="material-symbols-outlined text-[20px]">call</span>
 <span>Contact restaurant</span>
-</button>
-</div>
-</div>
-<!-- Interactive AI Assistant Bottom Sheet Modal (Drawer) -->
-<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex flex-col justify-end transition-opacity duration-300 opacity-0 pointer-events-none" id="assistant-sheet">
-<div class="bg-surface rounded-t-2xl p-6 shadow-xl w-full flex flex-col gap-4 transform translate-y-full transition-transform duration-300 max-h-[751px] overflow-y-auto" id="assistant-sheet-panel">
-<div class="w-12 h-1.5 rounded-full bg-outline-variant mx-auto mb-1"></div>
-<div class="flex items-center justify-between pb-2">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
-<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-primary">Dish Sommelier AI</h4>
-</div>
-<button class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors" id="close-assistant-btn">
-<span class="material-symbols-outlined text-[22px]">close</span>
-</button>
-</div>
-<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-2">
-<p class="font-body-md text-body-md text-on-surface">
-          "Paneer Tikka features firm cottage cheese cubes marinated in seasoned dahi (curd), roasted gently over charcoal. How may I assist your dining preferences?"
-        </p>
-</div>
-<div class="flex flex-col gap-2">
-<span class="font-label-md text-label-md text-on-surface-variant uppercase font-semibold">Suggested Questions</span>
-<div class="flex flex-wrap gap-2">
-<button class="suggestion-chip text-left px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm active:bg-surface-container">
-            Can this be made vegan?
-          </button>
-<button class="suggestion-chip text-left px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm active:bg-surface-container">
-            What is the spice level?
-          </button>
-<button class="suggestion-chip text-left px-3.5 py-2 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm active:bg-surface-container">
-            Are the oils gluten-free?
-          </button>
-</div>
-</div>
-<div class="flex items-center gap-2 pt-2">
-<input class="flex-1 bg-surface-container px-4 py-3 rounded-xl font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest" placeholder="Ask anything about Paneer Tikka..." type="text"/>
-<button class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]">send</span>
-</button>
+</a>
 </div>
 </div>
 </div>
-</div>
-<script>
-  (function initDishDetails() {
-    const askBtn = document.getElementById('btn-ask-assistant');
-    const contactBtn = document.getElementById('btn-contact-restaurant');
-    const assistantSheet = document.getElementById('assistant-sheet');
-    const assistantPanel = document.getElementById('assistant-sheet-panel');
-    const closeAssistantBtn = document.getElementById('close-assistant-btn');
-
-    function openAssistant() {
-      if (!assistantSheet || !assistantPanel) return;
-      assistantSheet.classList.remove('opacity-0', 'pointer-events-none');
-      assistantSheet.classList.add('opacity-100', 'pointer-events-auto');
-      assistantPanel.classList.remove('translate-y-full');
-      assistantPanel.classList.add('translate-y-0');
-    }
-
-    function closeAssistant() {
-      if (!assistantSheet || !assistantPanel) return;
-      assistantSheet.classList.add('opacity-0', 'pointer-events-none');
-      assistantSheet.classList.remove('opacity-100', 'pointer-events-auto');
-      assistantPanel.classList.add('translate-y-full');
-      assistantPanel.classList.remove('translate-y-0');
-    }
-
-    if (askBtn) askBtn.addEventListener('click', openAssistant);
-    if (closeAssistantBtn) closeAssistantBtn.addEventListener('click', closeAssistant);
-    if (assistantSheet) {
-      assistantSheet.addEventListener('click', (e) => {
-        if (e.target === assistantSheet) closeAssistant();
-      });
-    }
-
-    if (contactBtn) {
-      contactBtn.addEventListener('click', () => {
-        window.location.href = 'tel:+919876543210';
-      });
-    }
-
-    document.querySelectorAll('.suggestion-chip').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const input = assistantPanel.querySelector('input');
-        if (input) {
-          input.value = this.innerText.trim();
-          input.focus();
-        }
-      });
-    });
-  })();
-</script></main>  <script src="../../frontend-api.js"></script>
+</main>  <script src="../../frontend-api.js"></script>
 </body></html>
