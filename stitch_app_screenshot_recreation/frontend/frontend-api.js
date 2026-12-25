@@ -3,6 +3,7 @@
   const TOKEN_KEY = 'regalDiningToken';
   // Per tab, so two tabs can show two restaurants and closing the tab ends the visit.
   const TABLE_KEY = 'regalDiningTable';
+  const CHOSEN_RESTAURANT_KEY = 'regalDiningChosenRestaurant';
   const FRONTEND_BASE = document.currentScript && document.currentScript.src
     ? new URL('.', document.currentScript.src).href
     : new URL('../../', window.location.href).href;
@@ -59,15 +60,18 @@
     if (token) headers.Authorization = 'Bearer ' + token;
     const tableCode = sessionStorage.getItem(TABLE_KEY);
     if (tableCode) headers['X-Table-Code'] = encodeURIComponent(tableCode);
+    const chosenRestaurant = sessionStorage.getItem(CHOSEN_RESTAURANT_KEY);
+    if (chosenRestaurant) headers['X-Restaurant-Id'] = chosenRestaurant;
 
     const response = await fetch(`${API_BASE}${path}`, { ...config, headers });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) {
-      if (body.code === 'SCAN_REQUIRED') {
-        showScanMessage();
-        const scanError = new Error(body.message);
-        scanError.silent = true;
-        throw scanError;
+      if (body.code === 'QR_NOT_ACTIVE' || body.code === 'CHOOSE_RESTAURANT') {
+        if (body.code === 'QR_NOT_ACTIVE') showInactiveCode();
+        else showRestaurantChoice();
+        const visitError = new Error(body.message);
+        visitError.silent = true;
+        throw visitError;
       }
       if (response.status === 401) {
         localStorage.removeItem(TOKEN_KEY);
@@ -88,7 +92,7 @@
     window.alert(message);
   }
 
-  // Customer pages show one restaurant only: the one whose QR code was scanned in this tab.
+  // A QR code is a link to this website that also says which table the customer is at.
   function isCustomerPage() {
     return window.location.pathname.includes('/customer/') || getCurrentFolder() === 'tablet_customer_menu';
   }
@@ -97,20 +101,55 @@
     const url = new URL(window.location.href);
     if (!url.searchParams.has('table')) return;
     sessionStorage.setItem(TABLE_KEY, url.searchParams.get('table'));
+    sessionStorage.removeItem(CHOSEN_RESTAURANT_KEY);
     url.searchParams.delete('table');
     window.history.replaceState(null, '', url);
   }
 
-  function showScanMessage() {
-    if (document.querySelector('#scan-message')) return;
+  // Covers the page with a heading and buttons. Returns nothing if it is already showing.
+  function showVisitPanel(title, text) {
+    if (document.querySelector('#visit-panel')) return null;
     // Hide instead of remove: other page code may still be updating these elements.
     Array.from(document.body.children).forEach((element) => { element.style.display = 'none'; });
-    const message = document.createElement('div');
-    message.id = 'scan-message';
-    message.setAttribute('role', 'alert');
-    message.className = 'min-h-screen w-full flex flex-col items-center justify-center text-center px-6';
-    message.innerHTML = '<h1 class="text-2xl font-bold mb-2">Please scan the QR code at your table</h1><p>If you already did, ask a member of staff for the menu and allergen information.</p>';
-    document.body.appendChild(message);
+    const panel = document.createElement('div');
+    panel.id = 'visit-panel';
+    panel.setAttribute('role', 'alert');
+    panel.className = 'min-h-screen w-full flex flex-col items-center justify-center text-center px-6 gap-3';
+    panel.innerHTML = '<h1 class="text-2xl font-bold"></h1><p></p>';
+    panel.querySelector('h1').textContent = title;
+    panel.querySelector('p').textContent = text;
+    document.body.appendChild(panel);
+    return (label, onClick) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'w-full max-w-xs px-5 py-3 rounded-lg bg-[#641E35] text-white font-semibold';
+      button.textContent = label;
+      button.addEventListener('click', onClick);
+      panel.appendChild(button);
+    };
+  }
+
+  function showInactiveCode() {
+    const addButton = showVisitPanel('This QR code is no longer active', 'You can still open the menu on our website.');
+    addButton?.('Open the menu', () => {
+      sessionStorage.removeItem(TABLE_KEY);
+      redirectTo('digital_menu');
+    });
+  }
+
+  async function showRestaurantChoice() {
+    const addButton = showVisitPanel('Choose your restaurant', 'Each restaurant has its own menu and allergen information.');
+    if (!addButton) return;
+    try {
+      (await request('/public/restaurants')).forEach(({ _id, name, address }) => {
+        addButton(address ? `${name} · ${address}` : name, () => {
+          sessionStorage.setItem(CHOSEN_RESTAURANT_KEY, _id);
+          window.location.reload();
+        });
+      });
+    } catch {
+      document.querySelector('#visit-panel p').textContent = MENU_ERROR;
+    }
   }
 
   async function wireVisitDetails() {
@@ -124,12 +163,18 @@
     const values = {
       name: restaurant.name,
       table,
-      place: `${restaurant.name} · ${table}`,
+      place: table ? `${restaurant.name} · ${table}` : restaurant.name,
       initials: restaurant.name.split(/\s+/).map((word) => word[0]).slice(0, 2).join('').toUpperCase(),
       tagline: restaurant.tagline,
       phone: restaurant.phone
     };
     document.querySelectorAll('[data-visit]').forEach((element) => { element.textContent = values[element.dataset.visit]; });
+    if (!table) {
+      document.querySelectorAll('[data-visit="table"]').forEach((element) => {
+        const separator = element.previousElementSibling;
+        if (separator?.textContent.trim() === '·') separator.remove();
+      });
+    }
     if (getCurrentFolder() === 'green_leaf_kitchen_restaurant_landing') document.title = restaurant.name;
     if (restaurant.phone) {
       document.querySelectorAll('[data-call-restaurant]').forEach((link) => {
@@ -139,15 +184,12 @@
     }
   }
 
-  // Lets an owner open the customer pages without scanning, using one of their own codes.
+  // Opens the customer pages for the signed-in owner's own restaurant.
   async function previewAsCustomer(page) {
     try {
-      const location = (await request('/restaurants/me/qr')).find((item) => item.active);
-      if (!location) {
-        notify('Add a QR location first, then you can preview your menu.');
-        return;
-      }
-      sessionStorage.setItem(TABLE_KEY, location.tableCode);
+      const { _id } = await request('/restaurants/me');
+      sessionStorage.removeItem(TABLE_KEY);
+      sessionStorage.setItem(CHOSEN_RESTAURANT_KEY, _id);
       redirectTo(page);
     } catch (error) {
       notify(error.message);
@@ -1546,10 +1588,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (isCustomerPage()) {
       saveScannedCode();
-      if (!sessionStorage.getItem(TABLE_KEY)) {
-        showScanMessage();
-        return;
-      }
       wireVisitDetails();
     }
     if (requireOwnerSession()) {

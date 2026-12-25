@@ -1,15 +1,24 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Dish = require('../models/Dish');
+const Restaurant = require('../models/Restaurant');
 const { requireTable, publicRestaurant } = require('../middleware/table');
 
 const router = express.Router();
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// Every route here answers for the restaurant whose QR code was scanned.
+router.get('/restaurants', async (req, res, next) => {
+  try {
+    return res.json(await Restaurant.find().select('name address').sort({ name: 1 }).lean());
+  } catch (error) {
+    return next(error);
+  }
+});
+
+// Every route below answers for one restaurant.
 router.use(requireTable);
 
-router.get('/table', (req, res) => res.json({ restaurant: publicRestaurant(req.restaurant), table: req.table.label }));
+router.get('/table', (req, res) => res.json({ restaurant: publicRestaurant(req.restaurant), table: req.table }));
 
 router.get('/menu', async (req, res, next) => {
   try {

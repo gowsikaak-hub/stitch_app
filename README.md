@@ -20,7 +20,8 @@ npm run dev
 
 Open **http://localhost:5000/**.
 
-Customer pages need a table's QR code. To print the link for each table:
+The menu opens without a QR code. Each table's QR code is a link that also tells the restaurant
+which table the customer is at. To print the link for each table:
 
 ```powershell
 npm run qr-links
