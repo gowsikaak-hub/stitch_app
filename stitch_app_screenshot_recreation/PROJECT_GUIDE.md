@@ -142,6 +142,8 @@ Base URL: `http://localhost:5000/api`
 ### Customer requests and QR codes
 Each QR location has its own random code, printed as `<site>/q/<code>`. The QR code is a link to the website that also tells it the table: opening it stores the code for that browser tab, and customer requests send it in the `X-Table-Code` header. No scan is needed to see a menu. Without a code, the only restaurant is shown; if there are several, the customer picks one (`GET /public/restaurants`, then the `X-Restaurant-Id` header). An unknown or disabled code answers `404` with `code: "QR_NOT_ACTIVE"`. Run `npm run qr-links` to print the links (it also replaces old short codes); add `-- https://your-site` for the live address.
 
+To fill a new live site, run `npm run copy-to-live`. It copies the restaurant, dishes, songs and owner login from this computer, asks for the live MongoDB address and a new owner password, and stops if the live database already has data.
+
 ---
 
 ## 5. Design System (`Regal Dining QR System`)

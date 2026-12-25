@@ -138,18 +138,30 @@
   }
 
   async function showRestaurantChoice() {
-    const addButton = showVisitPanel('Choose your restaurant', 'Each restaurant has its own menu and allergen information.');
-    if (!addButton) return;
+    let restaurants;
     try {
-      (await request('/public/restaurants')).forEach(({ _id, name, address }) => {
-        addButton(address ? `${name} · ${address}` : name, () => {
-          sessionStorage.setItem(CHOSEN_RESTAURANT_KEY, _id);
-          window.location.reload();
-        });
-      });
+      restaurants = await request('/public/restaurants');
     } catch {
-      document.querySelector('#visit-panel p').textContent = MENU_ERROR;
+      showVisitPanel('Menu unavailable', MENU_ERROR);
+      return;
     }
+    if (!restaurants.length) {
+      showVisitPanel("The menu isn't ready yet", 'Please ask the restaurant for dishes and allergen information.');
+      return;
+    }
+    const choose = (id) => {
+      sessionStorage.setItem(CHOSEN_RESTAURANT_KEY, id);
+      window.location.reload();
+    };
+    // Only an earlier choice that no longer exists leads here with one restaurant: there is nothing to ask.
+    if (restaurants.length === 1) {
+      choose(restaurants[0]._id);
+      return;
+    }
+    const addButton = showVisitPanel('Choose your restaurant', 'Each restaurant has its own menu and allergen information.');
+    restaurants.forEach(({ _id, name, address }) => {
+      addButton?.(address ? `${name} · ${address}` : name, () => choose(_id));
+    });
   }
 
   async function wireVisitDetails() {

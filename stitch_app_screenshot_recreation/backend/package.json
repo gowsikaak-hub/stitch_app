@@ -11,7 +11,8 @@
     "db:stop": "node scripts/local-db.js stop",
     "seed": "node scripts/local-db.js && node src/seed.js",
     "make-admin": "node src/make-admin.js",
-    "qr-links": "node src/qr-links.js"
+    "qr-links": "node src/qr-links.js",
+    "copy-to-live": "node scripts/local-db.js && node src/copy-to-live.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",

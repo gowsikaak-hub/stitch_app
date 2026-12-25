@@ -11,6 +11,7 @@
     "db:stop": "npm run db:stop --workspace=regal-dining-backend",
     "seed": "npm run seed --workspace=regal-dining-backend",
     "make-admin": "npm run make-admin --workspace=regal-dining-backend --",
-    "qr-links": "npm run qr-links --workspace=regal-dining-backend --"
+    "qr-links": "npm run qr-links --workspace=regal-dining-backend --",
+    "copy-to-live": "npm run copy-to-live --workspace=regal-dining-backend"
   }
 }
