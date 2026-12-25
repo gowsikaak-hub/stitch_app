@@ -34,7 +34,7 @@ router.post('/requests', requireTable, async (req, res, next) => {
     if (typeof title !== 'string' || title.trim().length < 1 || title.trim().length > 200) {
       return res.status(400).json({ message: 'Song title is required' });
     }
-    const request = await SongRequest.create({ restaurant: req.restaurant._id, table: req.table.label, title, artist, note, mood, climate });
+    const request = await SongRequest.create({ restaurant: req.restaurant._id, table: req.table, title, artist, note, mood, climate });
     return res.status(201).json(request);
   } catch (error) {
     return next(error);

@@ -140,7 +140,7 @@ Base URL: `http://localhost:5000/api`
 | | `POST` | `/music/requests` | Public | Submit a customer song request |
 
 ### Customer requests and QR codes
-Each QR location has its own random code, printed as `<site>/q/<code>`. Opening it stores the code for that browser tab, and every customer request sends it in the `X-Table-Code` header. That code alone selects the restaurant: without an active one, customer endpoints answer `404` with `code: "SCAN_REQUIRED"`. Run `npm run qr-links` to print the links (it also replaces old short codes); add `-- https://your-site` for the live address.
+Each QR location has its own random code, printed as `<site>/q/<code>`. The QR code is a link to the website that also tells it the table: opening it stores the code for that browser tab, and customer requests send it in the `X-Table-Code` header. No scan is needed to see a menu. Without a code, the only restaurant is shown; if there are several, the customer picks one (`GET /public/restaurants`, then the `X-Restaurant-Id` header). An unknown or disabled code answers `404` with `code: "QR_NOT_ACTIVE"`. Run `npm run qr-links` to print the links (it also replaces old short codes); add `-- https://your-site` for the live address.
 
 ---
 
